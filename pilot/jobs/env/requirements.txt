@@ -1,0 +1,2 @@
+# Only what job_entry.sh needs before setup_renku.sh. torch and vLLM come from pilot/requirements.lock.txt.
+uv==0.12.15

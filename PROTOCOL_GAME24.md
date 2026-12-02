@@ -99,4 +99,4 @@ Kept unchanged, so memory is the only difference from C1. **Declared**: the inst
 
 ## Later changes
 
-None.
+**2026-12-02, before any run that counts: GPU runs move to Renku jobs.** They are submitted from a job launcher ([pilot/jobs/README.md](pilot/jobs/README.md)), not run in a session, so "one 2g.20gb slice" under Settings no longer holds for them. Each run records its slice. The first job is C1 in bf16 on the 40 GB class: [decision note](journal/2026-12-02_job_c1_bf16_seed0.md).
