@@ -1,6 +1,6 @@
 # Renku jobs
 
-GPU runs are Renku jobs, not sessions. One file per job in `jobs/`, without parameters. `job_entry.sh NAME` starts one.
+GPU runs are Renku jobs, not sessions. One file per job in `jobs/`, without parameters. `job_entry.sh NAME` starts one. **For the night run there is one script, without parameters: `night_test_c1_bf16_seed0.sh` in the repository root.**
 
 | Job | What | Expected time |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ GPU runs are Renku jobs, not sessions. One file per job in `jobs/`, without para
 ## What a job does
 
 1. **Diagnostics**: stops if there is no GPU or it is too small, no writable SwitchDrive (`fuse.rclone` mount), or under 40 GB free.
-2. **Checkout** of the pinned commit (`GAME24_COMMIT`, in the launcher's command).
+2. **Pinned code**: the night script stops if the code is not the tested one (a hash of the files that matter), so a later commit on `main` cannot change the run unnoticed.
 3. **Setup** on the local disk: pinned environment, model at a fixed revision, checksums.
 4. **Resume**: results of an earlier submission are restored from SwitchDrive. **Submitting the same job again continues it.** Never submit it twice at the same time: both would write the same folder.
 5. **Run**: after every round, a copy to `<SwitchDrive>/icrl-game24/results/<run>/`, the primary copy, and one `ROUND` line in the log. Every 5 rounds and at the end, a commit to the branch `results/<run>`, if pushing is possible.
@@ -23,7 +23,8 @@ The image is built by Renku with a Python version we do not choose. torch and vL
 
 | File | Use |
 | --- | --- |
-| `job_entry.sh`, `job_common.sh`, `jobs/` | Renku jobs |
+| `night_test_c1_bf16_seed0.sh` (repository root) | The night run, everything in one command |
+| `job_entry.sh`, `job_common.sh`, `jobs/` | What it calls |
 | `run_queue.sh`, `status.sh`, `queue_*.txt` | Queue in a session (label and model fixed for the 2g.20gb slice) |
 
 ## Checked on 2026-12-02, without a job
