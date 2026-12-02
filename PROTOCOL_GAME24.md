@@ -33,11 +33,11 @@ One patched code path ([pilot/patches.py](pilot/patches.py), targets matched exa
 | C2 | Last 3 | Memory is the last 3 attempts |
 | C3 | None | ICRL path with empty memory, same template, judge skipped. Not `--method best-of-n` |
 | C4 | Successes only | Memory keeps attempts whose judge answer score is 10. Memory length is logged |
-| C5 | Rewards removed | No reward values or totals rendered, judge skipped |
+| C5 | Rewards removed | No reward values or totals rendered, including the demos' `Reward: 0` line; judge skipped |
 | C6 | Sorted | By judge total, best last, ties chronological |
-| C7 | Epsilon-greedy | Explore with probability max(0.1, 1 - m/R), m attempts in memory, m = 0 always explores. Draw from `random.Random(f"{seed}-{round}-{problem}")`. Fig. 4/5 texts |
-| W1 | Regret | Same information as step regret 3-s, answer regret 10-a, total 19-T, labelled "Regret"; "higher rewards" becomes "lower regret". Out-of-range scores are transformed as they are, and logged |
-| W2 | Autonomous | The Fig. 6 instruction as written, every round |
+| C7 | Epsilon-greedy | Explore with probability max(0.1, 1 - m/R), m attempts in memory, m = 0 always explores. Draw from `random.Random(f"{seed}-{round}-{problem}")`. C1's own texts |
+| W1 | Regret | Same information as step regret 3-s, answer regret 10-a, total 19-T, labelled "Regret"; "higher rewards" becomes "lower regret". The demos' `Reward: 0` becomes 19. Out-of-range scores are transformed as they are, and logged |
+| W2 | Autonomous | The code's explore-or-exploit text (`icrl:64`), every round |
 | W3 | Autonomous, neutral | W2 with "exploration"/"exploitation" and inflections renamed "Option A"/"Option B" |
 
 - **C7's expected explore share**: 52.3% (R = 25) or 53.6% (R = 15). C1 alternates from an explore round, so it has 52.0% (13 of 25) or 53.3% (8 of 15), not 50%: C7 changes the timing, not the amount.
@@ -49,7 +49,7 @@ Ground truth: an independent strict checker (Fraction arithmetic, only + - * / a
 
 - Success per round, split into explore and exploit rounds.
 - Running max: share of problems solved at least once; mean ± SE over seeds.
-- Against C1: paired bootstrap over problems (10,000 resamples, seeds averaged per problem), 95% CI of the difference at the final round. Ten conditions are compared without correction: CIs are descriptive.
+- Against C1: paired bootstrap over problems (10,000 resamples, seeds averaged per problem), 95% CI of the difference at the final round. **H6 compares W3 with W2 only**, with the same bootstrap. Ten conditions are compared without correction: CIs are descriptive.
 - Judge precision and recall against strict solved. Not defined for C3 and C5 (no judge).
 - Novelty: share of attempts whose Step1 never appeared earlier for that problem.
 - Imitation direction: when a new Step1 repeats an earlier attempt's, the rank by reward of that attempt. Regret order for W1.
@@ -57,10 +57,46 @@ Ground truth: an independent strict checker (Fraction arithmetic, only + - * / a
 
 Records: `pilot/results/<run>/attempts.jsonl`, one line per attempt, written every round.
 
-## Open points: rule needed before step 3 is merged
+## Hypotheses
 
-Defaults below apply unless overruled. None affects the timing run.
+H1 = C2, C3. H2 = C4, C5. H3 = C6. H4 = C7. H5 = W1. H6 = W2, W3. All except H6 are compared with C1.
 
-1. **Which instruction text.** C1 uses the code's texts, which differ from Figs. 4-6. If C7 and W2 used the figures' wording, they would change two things. Default: C7 uses C1's own texts. W2 follows your wording, Fig. 6 as written, so it differs from C1 in wording too; the alternative is the code's own explore-or-exploit text (`icrl:64`).
-2. **The demos' `Reward: 0`** (5 correct solutions, every condition). W1: 0 becomes regret 19 by the same rule, or it would become "regret 0", the best value. C5: the line is removed. Both follow your text for W1 and C5; C1 keeps it.
-3. **C3's instructions** mention past attempts while only the demos are there. Kept, as specified.
+## Resolved before step 3 (2026-12-02)
+
+### 1. Instruction texts
+
+- C7 uses C1's own texts, the code's Preset texts (`icrl:60`, `icrl:62`).
+- W2 uses the code's own explore-or-exploit text (`icrl:64`), not the Fig. 6 wording: it is the authors' real Autonomous implementation.
+- W3 is that same text with explore, exploit, exploration, exploitation (and inflections) renamed "Option A" / "Option B". Nothing else changes.
+- **H6 compares W3 with W2 only.** W2 and W3 also differ from C1 in the instruction, so neither is compared with C1 for H6.
+
+Differences between the code's texts and the paper's Figs. 4-6 (arXiv 2506.06303v6, p. 16). Backticks around tags and the ellipsis character are not counted. Everything else is identical, word for word.
+
+| Text | Paper | Code |
+| --- | --- | --- |
+| Fig. 4, `icrl:62` | "..., **and the Rewards** for each step of the Response." | "..., **the Reward** for each step of the Response**, and a total Return of the steps**." |
+| Fig. 4, `icrl:62` | ends "...demonstrated in the context." | "...demonstrated in the context**, while making sure it correctly follows the task instruction. Make sure the response correctly follows the task instruction, and put it in `<answer>**Response** Step1: ... Step2: ... Step3: ... **Answer**: <math operations of the 4 input numbers = 24></answer>` format.**" |
+| Fig. 5, `icrl:60` | ends "...achieve higher rewards." | "...achieve higher rewards**, and put it in `<answer>**Response** Step1: ... Step2: ... Step3: ... **Answer**: <math operations of the 4 input numbers = 24></answer>` format.**" |
+| Fig. 6, `icrl:64` | "You have two options**:** exploration or exploitation." | "You have two options**,** exploration or exploitation." |
+| Fig. 6, `icrl:64` | exploration part ends "...follows the task instruction." | adds "**Make sure the response correctly follows the task instruction, and put it in `<answer>**Response** Step1: ... Step2: ... Step3: ... **Answer**: <math operations of the 4 input numbers = 24></answer>` format.**" |
+| Fig. 6, `icrl:64` | exploitation part ends "...achieve higher rewards." | "...achieve higher rewards**, and put it in `<answer>...= 24></answer>` format, while making sure it correctly follows the task instruction, and put it in `<answer>…</answer>` format.**" (the first `...` stands for the same format as above) |
+| None, `icrl:57` | no figure | no-reward exploration text, not used in any condition here |
+| All, `icrl:224` | Fig. 7 states the format in the task, before the question | a suffix after every instruction: "Only make one attempt, and put your answer in ... format. Whether the Answer is correct or incorrect, do not try again." then `/no_think` |
+
+### 2. The demos' `Reward: 0`
+
+- W1: transformed by the same rule as every other reward: total regret 19 - 0 = 19. C5: the line is removed. C1 and all other conditions: kept.
+- **Flaw 2, declared**: the 5 correct demo solutions carry the worst reward. Not in the paper, whose Fig. 7 demos show no reward.
+
+### 3. C3's instructions
+
+Kept unchanged, so memory is the only difference from C1. **Declared**: the instructions mention past attempts while only the demos are present.
+
+### Notes that follow from the code
+
+- The answer reward is not written next to the answer (`icrl:179`), only inside the total. W1's "answer regret 10-a" is therefore visible only through 19-T.
+- The exploration text says "a total Return of the steps" (`icrl:62`); the total is labelled `**Reward**`. Whether W1 also renames "Return" is not decided; default: "a total Regret of the steps", since the instruction's wording is to match the label. To be confirmed before W1 is implemented.
+
+## Later changes
+
+None.
