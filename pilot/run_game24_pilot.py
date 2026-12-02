@@ -8,9 +8,9 @@ GPU count and seed, and times every generate call. After the import, the module'
 Measurements are flushed after every call, so they survive a killed session.
 """
 import argparse
+import ast
 import contextlib
 import hashlib
-import importlib.util
 import json
 import builtins
 import os
@@ -33,6 +33,8 @@ except ImportError:  # Windows, for --dry-run only
 PILOT = Path(__file__).resolve().parent
 ROOT = PILOT.parent
 sys.path.insert(0, str(PILOT))
+import attempts  # noqa: E402
+import patches  # noqa: E402
 import probe_system  # noqa: E402
 
 AUTHORS_DIR = ROOT / "authors" / "experiments" / "game24"
@@ -118,16 +120,18 @@ def write_prompt_md(prompts_dir, run_id, round_index, phase, i, finish, prompt, 
 class Recorder:
     """Collect one record per generate call, into rounds.jsonl."""
 
-    def __init__(self, path, raw_dir, prompts_dir, run_id, start, max_seconds):
-        self.file = builtins.open(path, "w")
-        self.generations = builtins.open(raw_dir / "generations.log", "w")  # .log: not in raw_bytes
+    def __init__(self, path, raw_dir, prompts_dir, run_id, start, max_seconds, start_round):
+        mode = "a" if start_round else "w"
+        self.file = builtins.open(path, mode)
+        self.generations = builtins.open(raw_dir / "generations.log", mode)  # .log: not in raw_bytes
+        self.last_policy = []
         self.prompts_dir = prompts_dir
-        self.prompts_cleared = False
+        self.prompts_cleared = start_round > 0  # a resumed run keeps its earlier prompts
         self.run_id = run_id
         self.raw_dir = raw_dir
         self.start = start
         self.max_seconds = max_seconds
-        self.round = -1
+        self.round = start_round - 1
         self.last_end = None
         self.metrics_error = None
 
@@ -192,6 +196,8 @@ class InstrumentedLLM:
     def _save_and_clean(self, prompts, outputs, phase):
         """Keep the raw text, which the authors overwrite before saving, and hide thinking from their parser."""
         rec = self.recorder
+        if phase == "policy":
+            rec.last_policy = [(o.outputs[0].text, o.outputs[0].finish_reason) for o in outputs]
         for i, (prompt, output) in enumerate(zip(prompts, outputs)):
             completion = output.outputs[0]
             rec.generations.write(json.dumps({
@@ -276,7 +282,7 @@ class InstrumentedLLM:
         return outputs
 
 
-def patch_llm(args, recorder, run_info):
+def patch_llm(args, recorder, run_info, engine_seed):
     """Replace vllm.LLM, recording the values the authors hard-coded and what we used instead."""
     import vllm
 
@@ -288,7 +294,7 @@ def patch_llm(args, recorder, run_info):
             model=args.model,
             tensor_parallel_size=args.gpus,
             gpu_memory_utilization=args.gpu_mem_util,
-            seed=args.seed,
+            seed=engine_seed,
             disable_log_stats=False,  # needed by get_metrics()
         )
         if args.max_model_len is not None:
@@ -305,11 +311,29 @@ def patch_llm(args, recorder, run_info):
     vllm.LLM = make_llm
 
 
-def import_authors_module():
-    spec = importlib.util.spec_from_file_location("game24_icrl", AUTHORS_FILE)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+def import_authors_module(source, **names):
+    """Run the patched source as a module. `names` are the globals the patches refer to."""
+    module = types.ModuleType("game24_icrl")
+    module.__file__ = str(AUTHORS_FILE)
+    module.__dict__.update(names)
+    exec(compile(source, str(AUTHORS_FILE), "exec"), module.__dict__)
     return module
+
+
+def record_attempts(module, path, problems, questions, run_info, recorder):
+    """The authors save all rounds once per round: keep the new one, one line per problem."""
+    def dump(output_list, file):
+        json.dump(output_list, file)
+        lines = [
+            json.dumps(attempts.record(entries[-1], problem, questions[problem], run_info, *raw))
+            for problem, entries, raw in zip(problems, output_list, recorder.last_policy)
+        ]
+        with builtins.open(path, "a", encoding="utf-8") as f:
+            f.write("".join(line + "\n" for line in lines))
+            f.flush()
+            os.fsync(f.fileno())
+
+    module.json = types.SimpleNamespace(dump=dump)
 
 
 def redirect_writes(module, raw_dir):
@@ -320,6 +344,30 @@ def redirect_writes(module, raw_dir):
 
     module.open = redirected_open
     module.os = types.SimpleNamespace(makedirs=lambda *_, **__: None)
+
+
+SAME_WHEN_RESUMED = [
+    "model", "model_revision", "seed", "method", "prompt_format", "judge_thinking", "judge_max_tokens", "condition",
+    "problems", "overrides", "gpu_mem_util", "max_model_len", "rounds_requested", "dry_run",
+    "authors_file_sha256", "patched_source_sha256",
+]
+
+
+def check_same_settings(results_dir, run_info):
+    previous = json.loads((results_dir / "run.json").read_text())
+    changed = [k for k in SAME_WHEN_RESUMED if previous.get(k) != run_info[k]]
+    if changed:
+        sys.exit(f"Not resumed, settings differ from the interrupted run: {', '.join(changed)}")
+    return previous
+
+
+def code_version():
+    """The commit, and whether code (not results) differs from it."""
+    def git(*words):
+        return probe_system.run(["git", "-C", str(ROOT), *words])
+
+    changed = git("status", "--porcelain", "--", ".", ":(exclude)pilot/results")
+    return {"commit": git("rev-parse", "HEAD"), "dirty": bool(changed) if changed is not None else None, "changed": changed}
 
 
 def write_run_info(results_dir, run_info):
@@ -345,6 +393,12 @@ def parse_args():
     parser.add_argument("--max-minutes", type=float, default=float("inf"), help="stop cleanly at the next round")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--tot-path", type=Path, default=DEFAULT_TOT, help="tree-of-thought-llm/src")
+    parser.add_argument("--condition", choices=sorted(patches.CONDITIONS), default="C1", help="see PROTOCOL_GAME24.md")
+    parser.add_argument("--problems", choices=["even", "odd", "all"], default="all",
+                        help="even: batch A (900, 902, ...), odd: batch B")
+    parser.add_argument("--set", dest="overrides", action="append", default=[], metavar="NAME=VALUE",
+                        help="set one of the authors' module settings, such as num_weak_demo=3")
+    parser.add_argument("--run-id", default=None, help="fixed folder name: rerunning the same id resumes it")
     parser.add_argument("--dry-run", action="store_true", help="fake backend, no GPU, nothing for git")
     return parser.parse_args()
 
@@ -362,14 +416,35 @@ def main():
     stamp = datetime.now().strftime("%Y%m%d-%H%M")
     model_slug = args.model.rstrip("/").split("/")[-1].lower()
     label = f"_{args.label}" if args.label else ""
-    run_id = f"{stamp}_{probe_system.gpu_slug(system)}_{model_slug}{label}_s{args.seed}"
+    run_id = args.run_id or f"{stamp}_{probe_system.gpu_slug(system)}_{model_slug}{label}_s{args.seed}"
     raw_dir = PILOT / "runs" / run_id
     # A dry run is only a test of this tool: it stays out of the folder committed to git.
     args.results_dir = (raw_dir / "results") if args.dry_run else (PILOT / "results" / run_id)
-    prompts_dir = (raw_dir / "prompts") if args.dry_run else (ROOT / "ignored" / "game24" / f"{model_slug}{label}")
+    prompts_dir = (raw_dir / "prompts") if args.dry_run else (ROOT / "ignored" / "game24" / (args.run_id or f"{model_slug}{label}"))
     raw_dir.mkdir(parents=True, exist_ok=True)
     args.results_dir.mkdir(parents=True, exist_ok=True)
-    (args.results_dir / "system.json").write_text(json.dumps(system, indent=2) + "\n")
+
+    offsets = list(range(0, 100))[{"even": slice(0, None, 2), "odd": slice(1, None, 2), "all": slice(None)}[args.problems]]
+    problems = [900 + offset for offset in offsets]
+    attempts_path, rounds_path = args.results_dir / "attempts.jsonl", args.results_dir / "rounds.jsonl"
+    complete = attempts.load_complete_rounds(attempts_path, problems) if args.run_id else []
+    start_round = len(complete)
+    # A new engine restarts its random stream: without an offset, conditions with a fixed prompt
+    # would repeat the samples of round 0.
+    engine_seed = args.seed + 1_000_003 * start_round
+    source, patched_sha = patches.patched_source(
+        AUTHORS_FILE.read_bytes().replace(b"\r\n", b"\n").decode("utf-8"), args.condition)
+    overrides = {}
+    for item in args.overrides:
+        name, _, value = item.partition("=")
+        overrides[name] = ast.literal_eval(value)
+    session = {
+        "started": datetime.now().isoformat(timespec="seconds"),
+        "start_round": start_round, "engine_seed": engine_seed,
+        "git": code_version(),
+    }
+    (args.results_dir / f"system{'' if not start_round else f'_resumed_{start_round}'}.json").write_text(
+        json.dumps(system, indent=2) + "\n")
 
     revision = Path(args.model) / "REVISION"  # written next to a model kept as a plain folder
     run_info = {
@@ -387,15 +462,33 @@ def main():
         "prompt_format": args.prompt_format,
         "judge_thinking": args.judge_thinking,
         "judge_max_tokens": args.judge_max_tokens,
+        "condition": args.condition,
+        "problems": args.problems,
+        "problem_indices": problems,
+        "overrides": overrides,
+        "gpu_mem_util": args.gpu_mem_util,
+        "max_model_len": args.max_model_len,
+        "patched_source_sha256": patched_sha,
+        "git_commit": session["git"]["commit"],
+        "git_dirty": session["git"]["dirty"],
+        "sessions": [session],
         "raw_dir": raw_dir.relative_to(ROOT).as_posix(),
         # LF first: the same file must give the same hash on a Windows checkout.
         "authors_file_sha256": hashlib.sha256(AUTHORS_FILE.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
     }
+    previous = check_same_settings(args.results_dir, run_info) if start_round else None
+    if previous:
+        run_info["started"] = previous["started"]
+        run_info["sessions"] = previous["sessions"] + [session]
+        run_info["resumed"] = previous.get("resumed", []) + [f"resumed at round {start_round}"]
+    if args.run_id:
+        attempts.keep_complete(attempts_path, rounds_path, complete)
     write_run_info(args.results_dir, run_info)
-    progress(f"run {run_id}, results in {args.results_dir}")
+    progress(f"run {run_id}, results in {args.results_dir}"
+             + (f", resumed at round {start_round}" if start_round else ""))
 
-    recorder = Recorder(args.results_dir / "rounds.jsonl", raw_dir, prompts_dir, run_id, start, args.max_minutes * 60)
-    sampler = GpuSampler(args.results_dir / "gpu_samples.jsonl")
+    recorder = Recorder(rounds_path, raw_dir, prompts_dir, run_id, start, args.max_minutes * 60, start_round)
+    sampler = GpuSampler(args.results_dir / f"gpu_samples{'' if not start_round else f'_resumed_{start_round}'}.jsonl")
     sampler.start()
 
     os.environ.setdefault("VLLM_LOGGING_LEVEL", "WARNING")
@@ -408,12 +501,24 @@ def main():
 
     try:
         # Explicit encoding: the authors print non-ASCII characters and the locale may not be UTF-8.
-        with builtins.open(raw_dir / "authors_output.log", "w", encoding="utf-8", errors="replace") as log:
+        with builtins.open(raw_dir / "authors_output.log", "a" if start_round else "w", encoding="utf-8", errors="replace") as log:
             with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-                patch_llm(args, recorder, run_info)
-                module = import_authors_module()
+                patch_llm(args, recorder, run_info, engine_seed)
+                questions = {}
+
+                def restore(samples):
+                    questions.update(zip(problems, (s["question"] for s in samples)))
+                    attempts.restore_memory(samples, complete)
+
+                module = import_authors_module(
+                    source, PROBLEM_OFFSETS=offsets, START_ROUND=start_round, RESTORE_MEMORY=restore)
                 redirect_writes(module, raw_dir)
+                record_attempts(module, attempts_path, problems, questions, run_info, recorder)
                 module.rejection_sampling = int(args.method == "best-of-n")
+                for name, value in overrides.items():
+                    if not hasattr(module, name):
+                        raise ValueError(f"--set {name}: the authors' module has no such setting")
+                    setattr(module, name, value)
                 module.evaluate_checkpoint(base_model_id=args.model, n=args.rounds)
         run_info["status"] = "completed"
     except BudgetReached:
