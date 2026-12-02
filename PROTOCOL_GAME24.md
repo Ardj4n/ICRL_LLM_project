@@ -4,11 +4,11 @@ Fixed on 2026-12-02, before any run that counts. Changes after this commit go in
 
 ## Settings
 
-- **Model**: Qwen3-8B-AWQ, revision `4da05a8`, policy and judge. `--prompt-format chat`, thinking off, `--gpu-mem-util 0.90`, `--max-model-len 24000` (the settings of 3 November).
+- **Model**: Qwen/Qwen3-8B (bf16), revision `b968826`, or Qwen3-8B-AWQ, revision `4da05a8`, by the model rule under [Later changes](#later-changes); the same model is policy and judge. `--prompt-format chat`, thinking off, `--gpu-mem-util 0.90`, `--max-model-len 24000` (the settings of 3 November). The authors' code names Qwen3-32B, not quantized, so both models differ from theirs.
 - **Sampling**: the authors'. Policy T 0.6, top_p 0.95, 1000 tokens; judge T 0, top_p 1, 1024 tokens.
 - **Seeds**: 0, 1, 2. Seed 99 is for timing only and is never counted. A resumed run uses seed + 1,000,003 × start round for the engine, or a fixed prompt would repeat round 0's samples; the engine seed is in `run.json`.
 - **Reward pipeline**: unchanged in every condition. Flaws 1-5 and 10-12 of [the checks](journal/2026-12-02_game24_checks.md) are declared, and their rates measured.
-- **Where**: one 2g.20gb slice of an A100, vLLM 0.10.0.
+- **Where**: Renku jobs on one 3g.40gb slice of an A100 (until 2 December: one 2g.20gb slice), vLLM 0.10.0.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Fixed on 2026-12-02, before any run that counts. Changes after this commit go in
 
 ## Rounds
 
-R = 25 if the full batch-A queue (10 conditions × 3 seeds) fits in 3 days (72 h) of GPU time on the slice, else 15. The time comes from the timing run (C1, seed 99, 5 rounds). The rule is fixed now.
+R = 25 if the full batch-A queue (10 conditions × 3 seeds) fits in 3 days (72 h) of GPU time on the slice, else 15. The time comes from the timing run (C1, seed 99, 5 rounds). The rule is fixed now. **Source of the time and model: changed on 2 December, see [Later changes](#later-changes).**
 
 ## Conditions
 
@@ -99,4 +99,14 @@ Kept unchanged, so memory is the only difference from C1. **Declared**: the inst
 
 ## Later changes
 
-**2026-12-02, before any run that counts: GPU runs move to Renku jobs.** They are submitted from a job launcher ([pilot/jobs/README.md](pilot/jobs/README.md)), not run in a session, so "one 2g.20gb slice" under Settings no longer holds for them. Each run records its slice. The first job is C1 in bf16 on the 40 GB class: [decision note](journal/2026-12-02_job_c1_bf16_seed0.md).
+**2026-12-02, before any run that counts: Renku jobs, model rule, R rule.**
+
+- **GPU runs move to Renku jobs** on the 40 GB class (3g.40gb), submitted from a job launcher ([pilot/jobs/README.md](pilot/jobs/README.md)). Each run records its slice. Reason: unattended runs, and the bf16 weights (16.4 GB) leave almost no cache on 20 GB.
+- **Model rule**: Qwen/Qwen3-8B (bf16), unless the full batch-A queue (10 conditions × 3 seeds) at R = 25 exceeds 72 h of GPU time with bf16; then Qwen3-8B-AWQ. Judge quality is not a criterion. Only bf16 timing is needed to apply it.
+- **R rule**: R = 25 if the full batch-A queue fits in 72 h with the chosen model, else 15. If AWQ is chosen, an AWQ timing run (C1, seed 99, 5 rounds) sets R.
+- **Timing source**: rounds 0-4 of the job `c1-bf16-seed0`. Only its runtime is read (`rounds.jsonl`), never its results. This replaces the separate seed-99 bf16 timing run.
+- **Status of that run**: counted as C1 seed 0 if the rule selects bf16. Otherwise kept as a quantization check, not counted.
+- **If the R rule selects 15**: rounds 0-14 are analysed, and later runs use 15.
+- **How the hours are computed**: [pilot/cost_rule.py](pilot/cost_rule.py), committed with this text. It extrapolates with two estimates of the policy's time, by tokens and by seconds, and **the larger of each condition decides**: late rounds may be slower than either (full cache). C2 has 3 attempts in memory; C4 keeps 11% ([checks](journal/2026-12-02_game24_checks.md), section 9); C3 and C5 have no judge. GPU time includes imports and model loading for 30 runs, but not a job's installation and download, about 3 min each. Exactly 72 h counts as fitting.
+- **Follows from the two rules**: both use the same 72 h at R = 25, so if bf16 is chosen, R is 25. R = 15 is possible only with AWQ.
+- The decision note was committed before: [journal/2026-12-02_job_c1_bf16_seed0.md](journal/2026-12-02_job_c1_bf16_seed0.md).
