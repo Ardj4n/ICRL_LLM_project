@@ -9,6 +9,7 @@ import sys
 import time
 import types
 
+BY_ROUND = os.environ.get("FAKE_BY_ROUND") == "1"
 GOOD = "(6 - 4) * (4 + 8) = 24"
 BAD = "(6 + 4) * (4 + 8) = 24"
 STEPS = "**Response** Step1: 4 + 8 = 12 (left: 4 6 12) Step2: 6 - 4 = 2 (left: 2 12) Step3: 2 * 12 = 24 (left: 24)"
@@ -47,7 +48,7 @@ class SamplingParams:
 class LLM:
     def __init__(self, **kwargs):
         self.kwargs = kwargs
-        self.preemptions = 0
+        self.preemptions = self.policy_calls = self.judge_calls = 0
 
     def get_tokenizer(self):
         return types.SimpleNamespace(apply_chat_template=lambda messages, **_: f"<user>{messages[0]['content']}<assistant>")
@@ -60,8 +61,10 @@ class LLM:
         outputs = []
         # Answers depend only on the prompt, so a resumed run must match an uninterrupted one exactly.
         if sampling_params.temperature > 0:
+            self.policy_calls += 1
             for i, prompt in enumerate(prompts):
-                pick = digest(prompt)
+                # FAKE_BY_ROUND: the same answers for every condition, to compare their prompts.
+                pick = digest(f"{self.policy_calls}-{i}" if BY_ROUND else prompt)
                 answer = GOOD if pick % 3 == 0 else BAD
                 steps = STEPS if pick % 2 else STEPS.replace("12", str(pick % 50))
                 text = f"<answer>{steps} **Answer**: {answer}</answer>" if pick % 7 else "no tags"
@@ -70,7 +73,11 @@ class LLM:
             time.sleep(0.01 + sum(len(p) for p in prompts) * 1e-8)
         else:
             replies = ["**Answer**: 3.", "**Answer**: 1.", "**Answer**: 0.", "**Answer**: 10.", "no score"]
-            outputs = [RequestOutput(p, replies[digest(p) % len(replies)], "stop") for p in prompts]
+            self.judge_calls += 1
+            outputs = [
+                RequestOutput(p, replies[digest(f"j{self.judge_calls}-{i}" if BY_ROUND else p) % len(replies)], "stop")
+                for i, p in enumerate(prompts)
+            ]
             time.sleep(0.01)
         time.sleep(float(os.environ.get("FAKE_SLEEP", "0")))
         return outputs
@@ -78,7 +85,7 @@ class LLM:
 
 class Task:
     def get_input(self, idx):
-        return f"{idx % 13 + 1} 4 6 8"
+        return f"{idx % 13 + 1} {idx // 13 % 13 + 1} 6 8"  # all different for 900-999
 
 
 def module(name, **attributes):

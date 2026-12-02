@@ -34,6 +34,7 @@ PILOT = Path(__file__).resolve().parent
 ROOT = PILOT.parent
 sys.path.insert(0, str(PILOT))
 import attempts  # noqa: E402
+import conditions  # noqa: E402
 import patches  # noqa: E402
 import probe_system  # noqa: E402
 
@@ -210,6 +211,19 @@ class InstrumentedLLM:
                 completion.text = completion.text.split("</think>")[-1] if "</think>" in completion.text else ""
         rec.generations.flush()
 
+    def _skip_judge(self, prompts, sampling_params):
+        """The policy never sees these scores: empty replies, which the authors' parser turns into 0."""
+        rec = self.recorder
+        rec.last_end = time.monotonic()
+        rec.write({
+            "round": rec.round, "phase": "judge", "skipped": True, "elapsed_s": round(rec.last_end - rec.start, 2),
+            "seconds": 0.0, "gap_before_s": None, "n_prompts": len(prompts), "max_tokens": sampling_params.max_tokens,
+            "prompt_tokens_sum": 0, "prompt_tokens_max": 0, "gen_tokens_sum": 0, "gen_tokens_max": 0,
+            "gen_tok_per_s": None, "finish_length": 0, "finish_stop": 0, "preemptions": 0, "kv_cache_peak": None,
+            "peak_rss_gb": None, "raw_output_bytes": rec.raw_bytes(),
+        })
+        return [types.SimpleNamespace(outputs=[types.SimpleNamespace(text="")]) for _ in prompts]
+
     def generate(self, prompts, sampling_params, **kwargs):
         rec = self.recorder
         # The authors use temperature 0.6 for the policy and 0.0 for the judge.
@@ -222,6 +236,8 @@ class InstrumentedLLM:
             sampling_params.max_tokens = 1  # Best-of-N never shows the judge's scores to the policy
         elif self.args.judge_max_tokens is not None:
             sampling_params.max_tokens = self.args.judge_max_tokens
+        if phase == "judge" and self.args.condition in patches.NO_JUDGE:
+            return self._skip_judge(prompts, sampling_params)
         prompts = self._format_prompts(prompts, phase)
 
         begin = time.monotonic()
@@ -320,12 +336,12 @@ def import_authors_module(source, **names):
     return module
 
 
-def record_attempts(module, path, problems, questions, run_info, recorder):
+def record_attempts(module, path, problems, questions, run_info, recorder, hooks):
     """The authors save all rounds once per round: keep the new one, one line per problem."""
     def dump(output_list, file):
         json.dump(output_list, file)
         lines = [
-            json.dumps(attempts.record(entries[-1], problem, questions[problem], run_info, *raw))
+            json.dumps(attempts.record(entries[-1], problem, questions[problem], run_info, hooks.log.get(problem, {"mode": None, "memory_len": None}), *raw))
             for problem, entries, raw in zip(problems, output_list, recorder.last_policy)
         ]
         with builtins.open(path, "a", encoding="utf-8") as f:
@@ -349,7 +365,7 @@ def redirect_writes(module, raw_dir):
 SAME_WHEN_RESUMED = [
     "model", "model_revision", "seed", "method", "prompt_format", "judge_thinking", "judge_max_tokens", "condition",
     "problems", "overrides", "gpu_mem_util", "max_model_len", "rounds_requested", "dry_run",
-    "authors_file_sha256", "patched_source_sha256",
+    "authors_file_sha256", "patched_source_sha256", "conditions_sha256",
 ]
 
 
@@ -394,8 +410,8 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--tot-path", type=Path, default=DEFAULT_TOT, help="tree-of-thought-llm/src")
     parser.add_argument("--condition", choices=sorted(patches.CONDITIONS), default="C1", help="see PROTOCOL_GAME24.md")
-    parser.add_argument("--problems", choices=["even", "odd", "all"], default="all",
-                        help="even: batch A (900, 902, ...), odd: batch B")
+    parser.add_argument("--problems", choices=["even", "odd", "all", "tiny"], default="all",
+                        help="even: batch A (900, 902, ...), odd: batch B, tiny: 3 problems, with --dry-run only")
     parser.add_argument("--set", dest="overrides", action="append", default=[], metavar="NAME=VALUE",
                         help="set one of the authors' module settings, such as num_weak_demo=3")
     parser.add_argument("--run-id", default=None, help="fixed folder name: rerunning the same id resumes it")
@@ -408,6 +424,8 @@ def main():
     # Otherwise a new terminal without HF_HOME silently downloads the model again into ~/.cache.
     if not args.dry_run and "HF_HOME" not in os.environ and not Path(args.model).exists():
         sys.exit("Set HF_HOME, or pass a local folder as --model: see 'Where the model lives' in pilot/README.md")
+    if args.problems == "tiny" and not args.dry_run:
+        sys.exit("--problems tiny is for --dry-run only")
     start = time.monotonic()
     system = probe_system.collect(disk_test_mb=0 if args.dry_run else 256, query_network=False)
     if args.gpus is None:
@@ -424,7 +442,7 @@ def main():
     raw_dir.mkdir(parents=True, exist_ok=True)
     args.results_dir.mkdir(parents=True, exist_ok=True)
 
-    offsets = list(range(0, 100))[{"even": slice(0, None, 2), "odd": slice(1, None, 2), "all": slice(None)}[args.problems]]
+    offsets = list(range(0, 100))[{"even": slice(0, None, 2), "odd": slice(1, None, 2), "all": slice(None), "tiny": slice(0, 3)}[args.problems]]
     problems = [900 + offset for offset in offsets]
     attempts_path, rounds_path = args.results_dir / "attempts.jsonl", args.results_dir / "rounds.jsonl"
     complete = attempts.load_complete_rounds(attempts_path, problems) if args.run_id else []
@@ -463,12 +481,14 @@ def main():
         "judge_thinking": args.judge_thinking,
         "judge_max_tokens": args.judge_max_tokens,
         "condition": args.condition,
+        "judge_skipped": args.condition in patches.NO_JUDGE,
         "problems": args.problems,
         "problem_indices": problems,
         "overrides": overrides,
         "gpu_mem_util": args.gpu_mem_util,
         "max_model_len": args.max_model_len,
         "patched_source_sha256": patched_sha,
+        "conditions_sha256": hashlib.sha256((PILOT / "conditions.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "git_commit": session["git"]["commit"],
         "git_dirty": session["git"]["dirty"],
         "sessions": [session],
@@ -505,15 +525,18 @@ def main():
             with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                 patch_llm(args, recorder, run_info, engine_seed)
                 questions = {}
+                hooks = conditions.Hooks(args.condition, args.seed, args.rounds)
 
                 def restore(samples):
                     questions.update(zip(problems, (s["question"] for s in samples)))
+                    hooks.problem_of.update((q, p) for p, q in questions.items())
+                    assert len(hooks.problem_of) == len(problems), "two problems have the same numbers"
                     attempts.restore_memory(samples, complete)
 
                 module = import_authors_module(
-                    source, PROBLEM_OFFSETS=offsets, START_ROUND=start_round, RESTORE_MEMORY=restore)
+                    source, PROBLEM_OFFSETS=offsets, START_ROUND=start_round, RESTORE_MEMORY=restore, HOOKS=hooks)
                 redirect_writes(module, raw_dir)
-                record_attempts(module, attempts_path, problems, questions, run_info, recorder)
+                record_attempts(module, attempts_path, problems, questions, run_info, recorder, hooks)
                 module.rejection_sampling = int(args.method == "best-of-n")
                 for name, value in overrides.items():
                     if not hasattr(module, name):

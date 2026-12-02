@@ -11,13 +11,14 @@ import re
 SCORE = re.compile(r"\*\*Answer\*\*\s*:\s*([+-]?\d+)")  # the authors' parser
 
 
-def record(entry, problem, question, run, raw_text, finish):
+def record(entry, problem, question, run, hook_log, raw_text, finish):
     return {
         "round": entry["round"], "problem": problem, "question": question,
         "condition": run["condition"], "seed": run["seed"],
+        "mode": hook_log["mode"], "memory_len": hook_log["memory_len"],
         "answer": entry["model_answer"],
         "scores": entry["gpt_eval_reward_list"], "total": entry["gpt_eval_return"],
-        "judged": run["method"] != "best-of-n",  # otherwise the scores are placeholders
+        "judged": run["method"] != "best-of-n" and not run["judge_skipped"],  # otherwise the scores are placeholders
         "judge_gave_score": [bool(SCORE.search(t)) for t in entry["gpt_eval_response"]],
         "accuracy_reward": entry["accuracy_reward"], "format_reward": entry["format_reward"],
         "solved_authors_strict": float(entry["accuracy_reward"]) == 0 and float(entry["format_reward"]) == 0,

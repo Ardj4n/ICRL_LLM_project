@@ -94,9 +94,15 @@ Kept unchanged, so memory is the only difference from C1. **Declared**: the inst
 
 ### Notes that follow from the code
 
-- The answer reward is not written next to the answer (`icrl:179`), only inside the total. W1's "answer regret 10-a" is therefore visible only through 19-T.
-- The exploration text says "a total Return of the steps" (`icrl:62`); the total is labelled `**Reward**`. Whether W1 also renames "Return" is not decided; default: "a total Regret of the steps", since the instruction's wording is to match the label. To be confirmed before W1 is implemented.
+- The answer reward is not written next to the answer (`icrl:179`), only inside the total. W1's "answer regret 10-a" is therefore visible only through 19-T. Accepted: C1 does the same with the reward.
+- The exploration text says "a total Return of the steps" (`icrl:62`); the total is labelled `**Reward**`. **Decided (2026-12-02)**: in W1 it becomes "a total Regret of the steps".
 
 ## Later changes
 
-None.
+**2026-12-02, before any run that counts: metric definitions made exact** ([pilot/analyse.py](pilot/analyse.py)). Found by testing on a reward-blind fake policy.
+
+- **Step1** is the text after `Step1:` up to "(left" or Step2, spaces removed. Attempts without one are left out of novelty and imitation, and counted. Reason: they score low and can never be repeated, which alone lifts every rank.
+- **Imitation** is the percentile rank by judge total, ties in the middle, among all earlier readable attempts of the problem, also those the condition hides. If several earlier attempts share the Step1, their ranks are averaged.
+- **Baseline added**: the same with each problem's attempt order permuted (100 times). Only the excess over it counts. Reason: the rank is not 50% for a reward-blind policy, because a popular Step1 may also earn more. Imitation itself changes popularity, so the excess is conservative.
+- **Explore and exploit** success: not defined for W2 and W3, whose rounds have no mode.
+- **Expression checked**: the text after the last `**Answer**:`, up to the first `=`.
