@@ -236,27 +236,31 @@ restore() {
     say "d. Resume: $have complete rounds restored from SwitchDrive, next is round $have"
 }
 
-progress_line() {   # seconds and cache of the last round, and an estimate of the rest
-    "$PY" -I - "$RUN_DIR/rounds.jsonl" "$1" "$ROUNDS" "$LAST_COPY" <<'P'
+progress_lines() {   # from to: one line per round completed since the last call, and the cut answers so far
+    "$PY" -I - "$RUN_DIR/rounds.jsonl" "$1" "$2" "$ROUNDS" "$LAST_COPY" <<'P'
 import json, sys
 rows = [json.loads(line) for line in open(sys.argv[1]) if line.strip().endswith("}")]
-done, total = int(sys.argv[2]), int(sys.argv[3])
+first, done, total = int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 by = {}
 for r in rows:
     by.setdefault(r["round"], {})[r["phase"]] = r
 full = [k for k in sorted(by) if len(by[k]) == 2 and k < done]
+cut = {k: by[k]["policy"]["finish_length"] for k in full}
+for k in full:
+    if k < first:
+        continue
+    policy, judge = by[k]["policy"], by[k]["judge"]
+    cost = [sum(x["seconds"] for x in by[j].values()) for j in full if j <= k][-3:]
+    eta = sum(cost) / len(cost) * (total - k - 1) / 60
+    peaks = [x["kv_cache_peak"] for x in (policy, judge) if x["kv_cache_peak"] is not None]
+    print(f"ROUND {k} done ({k + 1} of {total}): policy {policy['seconds']:.0f} s, judge {judge['seconds']:.0f} s, "
+          f"policy hit max_tokens {cut[k]}/{policy['n_prompts']}, "
+          f"KV peak {max(peaks) if peaks else 'n/a'}, preemptions {sum(x['preemptions'] or 0 for x in (policy, judge))}, "
+          f"ETA {eta:.0f} min (or more, prompts grow), backup {sys.argv[5]}", flush=True)
+hits = " ".join(f"r{k}:{n}" for k, n in cut.items() if n) or "none"
 if full:
-    last = by[full[-1]]
-    cost = [sum(x["seconds"] for x in by[k].values()) for k in full][-3:]
-    eta = sum(cost) / len(cost) * (total - done) / 60
-    peaks = [x["kv_cache_peak"] for x in last.values() if x["kv_cache_peak"] is not None]
-    cut = {k: by[k]["policy"]["finish_length"] for k in full}
-    hits = " ".join(f"r{k}:{n}" for k, n in cut.items() if n) or "none"
-    print(f"ROUND {full[-1]} done ({done} of {total}): policy {last['policy']['seconds']:.0f} s, judge {last['judge']['seconds']:.0f} s, "
-          f"policy hit max_tokens {cut[full[-1]]}/{last['policy']['n_prompts']}, "
-          f"KV peak {max(peaks) if peaks else 'n/a'}, preemptions {sum(x['preemptions'] or 0 for x in last.values())}, "
-          f"ETA {eta:.0f} min (or more, prompts grow), backup {sys.argv[4]}", flush=True)
-    print(f"      policy hit max_tokens, all rounds so far: {hits}; total {sum(cut.values())} of {sum(by[k]['policy']['n_prompts'] for k in full)}", flush=True)
+    print(f"      policy hit max_tokens, all rounds so far: {hits}; total {sum(cut.values())} of "
+          f"{sum(by[k]['policy']['n_prompts'] for k in full)}", flush=True)
 P
 }
 
@@ -273,12 +277,14 @@ run_once() {   # condition seed problems rounds
         now="$(rounds_in "$RUN_DIR")"
         if [ "$now" -gt "$saved" ]; then
             backup
-            progress_line "$now"
+            progress_lines "$saved" "$now"
             [ $((now / 5)) -gt $((saved / 5)) ] && push "Run $RUN: $now rounds"
             saved=$now
         fi
     done
     wait "$RUN_PID"; code=$?; RUN_PID=""
+    now="$(rounds_in "$RUN_DIR")"   # rounds that ended during the last backup; final_save copies them
+    [ "$now" -le "$saved" ] || progress_lines "$saved" "$now"
     return "$code"
 }
 
