@@ -365,7 +365,7 @@ def redirect_writes(module, raw_dir):
 SAME_WHEN_RESUMED = [
     "model", "model_revision", "seed", "method", "prompt_format", "judge_thinking", "judge_max_tokens", "condition",
     "problems", "overrides", "gpu_mem_util", "max_model_len", "rounds_requested", "dry_run",
-    "authors_file_sha256", "patched_source_sha256", "conditions_sha256",
+    "authors_file_sha256", "patched_source_sha256", "conditions_sha256", "epsilon_rounds",
 ]
 
 
@@ -482,6 +482,7 @@ def main():
         "judge_max_tokens": args.judge_max_tokens,
         "condition": args.condition,
         "judge_skipped": args.condition in patches.NO_JUDGE,
+        "epsilon_rounds": min(args.rounds, conditions.PRIMARY_ROUNDS),  # C7 only; rounds 0-24 do not depend on --rounds
         "problems": args.problems,
         "problem_indices": problems,
         "overrides": overrides,
@@ -525,7 +526,7 @@ def main():
             with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
                 patch_llm(args, recorder, run_info, engine_seed)
                 questions = {}
-                hooks = conditions.Hooks(args.condition, args.seed, args.rounds)
+                hooks = conditions.Hooks(args.condition, args.seed, run_info["epsilon_rounds"])
 
                 def restore(samples):
                     questions.update(zip(problems, (s["question"] for s in samples)))

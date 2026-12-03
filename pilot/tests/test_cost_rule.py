@@ -70,6 +70,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert abs(cost_rule.condition_hours(m, "C2", 25)[1] - (25 * 70 + 2 * (0 + 1 + 2 + 3 * 22)) / 3600) < 1e-9
     assert abs(cost_rule.condition_hours(m, "C5", 25)[1] - (25 * 10 + 2 * 300) / 3600) < 1e-9
     assert abs(m["load"] - 100) < 1e-9
+    assert abs(cost_rule.condition_hours(m, "C1", 50)[1] - (50 * 70 + 2 * 1225) / 3600) < 1e-9
+    low, high = cost_rule.experiment_hours(m, "h1-memory", 50)
+    c2, c3 = (50 * 70 + 2 * (0 + 1 + 2 + 3 * 47)) / 3600, 50 * 10 / 3600
+    assert abs(high - 3 * (c2 + c3) - 6 * 100 / 3600) < 1e-9 and low <= high
     # 100 problems cost half as much per 50.
     half = cost_rule.fit(*cost_rule.load(made_up(tmp, 10, 2, 60, count=100), 5)[:2])
     assert abs(cost_rule.condition_hours(half, "C1", 25)[1] * 2 - cost_rule.condition_hours(m, "C1", 25)[1]) < 1e-9
@@ -88,5 +92,13 @@ with tempfile.TemporaryDirectory() as tmp:
     stops(lambda: report(made_up(tmp, 10, 2, 60, skipped=True)), "skipped")
     # Exactly at the limit counts as fitting.
     assert "(bf16)" in cost_rule.decide(72.0, False)[0] and "AWQ" in cost_rule.decide(72.01, False)[0]
-print(text)
+# The bf16 job run: the default, the rule's decision, and one job's hours.
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    cost_rule.main([])
+    cost_rule.main(["--experiment", "h4-epsilon"])
+out = out.getvalue()
+assert "-> Qwen3-8B (bf16)" in out and "NOT A DECISION" not in out and "fitted on rounds 0-24" in out
+assert all(f"| {name} |" in out for name in cost_rule.EXPERIMENTS) and "h at 25 rounds" in out and "h at 50 rounds" in out
+print(out)
 print("all passed")

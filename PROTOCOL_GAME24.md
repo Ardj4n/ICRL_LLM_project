@@ -118,3 +118,14 @@ Kept unchanged, so memory is the only difference from C1. **Declared**: the inst
 - **Baseline added**: the same with each problem's attempt order permuted (100 times). Only the excess over it counts. Reason: the rank is not 50% for a reward-blind policy, because a popular Step1 may also earn more. Imitation itself changes popularity, so the excess is conservative.
 - **Explore and exploit** success: not defined for W2 and W3, whose rounds have no mode.
 - **Expression checked**: the text after the last `**Answer**:`, up to the first `=`.
+
+**2026-12-03, before any outcome was inspected: rounds amendment.**
+
+- **Runs now go to 50 rounds**, to match the paper's 50 trials for Game of 24.
+- **R = 25 stays the pre-registered primary analysis**: rounds 0-24 of each run (`analyse.py --rounds 50 --horizon 25`). 50 rounds are reported as the paper's horizon (`--rounds 50`).
+- **Decided from the runtime of `game24_qwen3-8b-bf16_C1_even_s0_r25` only.** No success, solved or judge-accuracy field of that run was read before this commit. The runtime data used are in [pilot/cost_fit](pilot/cost_fit).
+- **C1 seed 0 is rerun at 50 rounds as a new run**, which is the one counted. This replaces "Status of that run" above. The r25 run is kept as a check: its rounds 0-24 are compared with the r50 run's (same seed), and how far sampling is reproducible is reported ([pilot/compare_runs.py](pilot/compare_runs.py), equality only). The r25 run used main `48af796`, before the conditions were merged; C1's prompts are the same (byte-identical to the authors' code in [test_conditions.py](pilot/tests/test_conditions.py)).
+- **Batch B**: decided later, from remaining time only.
+- **The rules**: rounds 0-4 of the r25 run give 12.6 h for the full queue at R = 25, so bf16 and R = 25 ([pilot/cost_rule.py](pilot/cost_rule.py)). It now reports 25 and 50 rounds, and hours per experiment fitted on all 25 rounds.
+- **C7's schedule keeps R = 25** in `max(0.1, 1 - m/R)`. Chosen when implementing this amendment, because R stays 25. The code took R from the number of rounds run; at 50, rounds 0-24 would have been another condition than the pre-registered one, with about 76% exploring instead of 52%. Now `epsilon_rounds` in `run.json`. **Declared**: rounds 25-49 explore with probability 0.1, so over 50 rounds C7 explores 31% against C1's 50%. At the 50-round horizon C7 changes the amount of exploration too, not only its timing.
+- **Known before the runs**: at round 20 of the r25 run 8 of 50 policy answers hit `max_tokens` (1000), at every other round none. The count is printed every round, and `finish` in `attempts.jsonl` records it per attempt.

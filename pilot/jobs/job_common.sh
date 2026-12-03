@@ -97,7 +97,7 @@ checkout() {
     if [ "$have" != "$want" ]; then
         [ -z "${GAME24_REENTERED:-}" ] || die "commit $have, expected $want"
         git -C "$ROOT" cat-file -e "$want^{commit}" 2>/dev/null ||
-            timeout 180 git -C "$ROOT" fetch -q origin pilot-compute 2>&1 | hide
+            timeout 180 git -C "$ROOT" fetch -q origin main 2>&1 | hide
         git -C "$ROOT" checkout -q --detach "$want" 2>&1 | hide || die "cannot check out $want"
         say "   checked out $want, starting again from it"
         GAME24_REENTERED=1 exec bash "$ROOT/pilot/jobs/job_entry.sh" "$NAME"
@@ -250,9 +250,13 @@ if full:
     cost = [sum(x["seconds"] for x in by[k].values()) for k in full][-3:]
     eta = sum(cost) / len(cost) * (total - done) / 60
     peaks = [x["kv_cache_peak"] for x in last.values() if x["kv_cache_peak"] is not None]
+    cut = {k: by[k]["policy"]["finish_length"] for k in full}
+    hits = " ".join(f"r{k}:{n}" for k, n in cut.items() if n) or "none"
     print(f"ROUND {full[-1]} done ({done} of {total}): policy {last['policy']['seconds']:.0f} s, judge {last['judge']['seconds']:.0f} s, "
+          f"policy hit max_tokens {cut[full[-1]]}/{last['policy']['n_prompts']}, "
           f"KV peak {max(peaks) if peaks else 'n/a'}, preemptions {sum(x['preemptions'] or 0 for x in last.values())}, "
           f"ETA {eta:.0f} min (or more, prompts grow), backup {sys.argv[4]}", flush=True)
+    print(f"      policy hit max_tokens, all rounds so far: {hits}; total {sum(cut.values())} of {sum(by[k]['policy']['n_prompts'] for k in full)}", flush=True)
 P
 }
 
@@ -335,6 +339,8 @@ main() {
     diagnostics
     checkout
     setup
+    say "Expected time, from the bf16 cost fit (pilot/cost_rule.py)"
+    "$PY" -I "$ROOT/pilot/cost_rule.py" --experiment "$NAME" || echo "no estimate for $NAME"
     trap stopped TERM INT
     if run_queue; then say "JOB DONE in $(( (SECONDS - begin) / 60 )) min"; exit 0; fi
     say "JOB FAILED after $(( (SECONDS - begin) / 60 )) min"; exit 1

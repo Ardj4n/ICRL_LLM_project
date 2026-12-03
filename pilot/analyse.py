@@ -1,5 +1,6 @@
 """Every metric of PROTOCOL_GAME24.md, from the committed attempts.jsonl files.
-    python pilot/analyse.py [--results DIR] [--out DIR] [--problems even] [--rounds N]
+    python pilot/analyse.py [--results DIR] [--out DIR] [--problems even] [--rounds N] [--horizon H]
+--rounds keeps the runs of N rounds, --horizon only their first H. Primary: --rounds 50 --horizon 25; the paper's: --rounds 50.
 Standard library only. Writes metrics.json, summary.md and running_max.svg.
 Only completed runs count. Seeds above 2 (timing) are left out.
 """
@@ -26,7 +27,7 @@ PERMUTATIONS = 100
 STEP1 = re.compile(r"Step\s*1\s*:(.*?)(?:\(left|Step\s*2)", re.S)
 
 
-def load(results, problems, rounds, include_timing):
+def load(results, problems, rounds, include_timing, horizon=None):
     runs = {}
     for folder in sorted(Path(results).glob("game24_*")):
         info_path, path = folder / "run.json", folder / "attempts.jsonl"
@@ -43,6 +44,7 @@ def load(results, problems, rounds, include_timing):
         if key in runs:
             sys.exit(f"Two runs for {key}: give --rounds to choose")
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+        rows = [r for r in rows if horizon is None or r["round"] < horizon]
         for r in rows:
             r["strict"] = solved(r["answer"], r["question"])
             match = STEP1.search(r["answer"])
@@ -334,9 +336,10 @@ def main():
     parser.add_argument("--out", default=str(ROOT / "pilot" / "results" / "analysis"))
     parser.add_argument("--problems", default="even", choices=["even", "odd", "all", "tiny"])
     parser.add_argument("--rounds", type=int, default=None)
+    parser.add_argument("--horizon", type=int, default=None, help="count only rounds 0 to H-1 of each run")
     parser.add_argument("--include-timing", action="store_true", help="also seeds above 2; for testing only")
     args = parser.parse_args()
-    runs = load(args.results, args.problems, args.rounds, args.include_timing)
+    runs = load(args.results, args.problems, args.rounds, args.include_timing, args.horizon)
     if not runs:
         sys.exit("No completed runs found")
     lengths = {max(r["round"] for r in rows) + 1 for rows in runs.values()}

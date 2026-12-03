@@ -2,6 +2,8 @@
 import random
 import re
 
+# R of C7's max(0.1, 1 - m/R): the primary horizon, also in 50-round runs (PROTOCOL_GAME24.md, 2026-12-03).
+PRIMARY_ROUNDS = 25
 DEMO_REWARD = re.compile(r"\*\*Reward\*\*: 0 *\n")
 
 

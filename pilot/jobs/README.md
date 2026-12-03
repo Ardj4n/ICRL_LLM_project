@@ -1,18 +1,27 @@
 # Renku jobs
 
-GPU runs are Renku jobs, not sessions. One file per job in `jobs/`, without parameters. `job_entry.sh NAME` starts one. **For the night run there is one script, without parameters: `night_test_c1_bf16_seed0.sh` in the repository root.**
+GPU runs are Renku jobs, not sessions. **One job per experiment**: `bash run_experiment.sh NAME`, in the repository root of `main`. The name is the only argument. Each job runs its conditions with seeds 0, 1, 2, batch A, 50 rounds, Qwen3-8B bf16, setup once.
 
-| Job | What | Expected time |
-| --- | --- | --- |
-| `c1-bf16-seed0` | C1, seed 0, batch A, 25 rounds, Qwen3-8B bf16 | Unknown for bf16 on 3g.40gb. For scale: the 3060 cost model gives 1.3-1.8 h for one AWQ seed, plus loading. The log prints an ETA after round 0 |
+| Job | Conditions | Hours at 25 rounds | Hours at 50 rounds |
+| --- | --- | --- | --- |
+| `c1-reference` | C1 | 1.5 | 3.7-3.8 |
+| `h1-memory` | C2, C3 | 1.4-1.5 | 2.6-2.8 |
+| `h2-rewards` | C4, C5 | 1.7-1.9 | 4.1-4.4 |
+| `h3-order` | C6 | 1.5 | 3.7-3.8 |
+| `h4-epsilon` | C7 | 1.5 | 3.7-3.8 |
+| `h5-regret` | W1 | 1.5 | 3.7-3.8 |
+| `h6-rl-words` | W2, W3 | 3.0-3.1 | 7.3-7.6 |
+| All | | 12.2-12.6 | 28.6-29.9 |
+
+From `python pilot/cost_rule.py`, fitted on all 25 rounds of the bf16 job run (runtime only, [cost_fit](../cost_fit)). With model loading, without installation and download. Rounds 25-49 are extrapolated. Every condition is costed from C1's prompt lengths; C4 assumes 11% of attempts kept. If every round after 24 had an answer cut off as at round 20 of that run, a seed would take about 10-15 minutes more.
 
 ## What a job does
 
 1. **Diagnostics**: stops if there is no GPU or it is too small, no writable SwitchDrive (`fuse.rclone` mount), or under 40 GB free.
-2. **Pinned code**: the night script stops if the code is not the tested one (a hash of the files that matter), so a later commit on `main` cannot change the run unnoticed.
+2. **Pinned code**: `run_experiment.sh` reads the commit from `pilot/jobs/PINNED_COMMIT` on `main`, prints it, and runs that commit's code, so later commits on `main` cannot change a run. The file is updated whenever the run code changes; it is always committed after the commit it names.
 3. **Setup** on the local disk: pinned environment, model at a fixed revision, checksums.
-4. **Resume**: results of an earlier submission are restored from SwitchDrive. **Submitting the same job again continues it.** Never submit it twice at the same time: both would write the same folder.
-5. **Run**: after every round, a copy to `<SwitchDrive>/icrl-game24/results/<run>/`, the primary copy, and one `ROUND` line in the log. Every 5 rounds and at the end, a commit to the branch `results/<run>`, if pushing is possible.
+4. **Resume**: results of an earlier submission are restored from SwitchDrive, and completed runs are skipped. **Submitting the same job again continues it.** Different jobs never write the same run folder, so they can run at the same time. Never submit it twice at the same time: both would write the same folder.
+5. **Run**: after every round, a copy to `<SwitchDrive>/icrl-game24/results/<run>/`, the primary copy, and a `ROUND` line in the log with how many policy answers hit `max_tokens`, that round and in every round so far. Every 5 rounds and at the end, a commit to the branch `results/<run>`, if pushing is possible.
 6. **Exit code** 0 only if the run is completed and the last copy to SwitchDrive worked. If neither the copy nor the push worked, the results are printed in the log as base64.
 
 ## Why `env/requirements.txt` holds only uv
@@ -23,12 +32,17 @@ The image is built by Renku with a Python version we do not choose. torch and vL
 
 | File | Use |
 | --- | --- |
-| `night_test_c1_bf16_seed0.sh` (repository root) | The night run, everything in one command |
-| `job_entry.sh`, `job_common.sh`, `jobs/` | What it calls |
+| `run_experiment.sh` (repository root), `PINNED_COMMIT` | One experiment, everything in one command |
+| `job_entry.sh`, `job_common.sh`, `model_bf16.sh`, `jobs/` | What it calls |
+| `night_test_c1_bf16_seed0.sh` (repository root) | The r25 run, completed. Refuses to start: the code has changed |
 | `run_queue.sh`, `status.sh`, `queue_*.txt` | Queue in a session (label and model fixed for the 2g.20gb slice) |
 
-## Checked on 2026-12-02, without a job
+## Checked without a job
+
+- 2026-12-03, fake model (`pilot/tests/test_jobs.py`): the wrapper runs the pinned commit although `main` moved on, a killed job resumes to identical records, completed runs are skipped, no run folder belongs to two jobs.
+
+### On 2026-12-02
 
 - C1's prompts are byte-identical to those of the `conditions` branch: its `prompt_examples/C1.txt`, and all 6,250 prompts of 25 rounds on the 50 real questions with Qwen's chat template, for each of seeds 0-2. Sampling settings and engine seeds are equal too. Qwen3-8B and Qwen3-8B-AWQ have the same tokenizer files.
 - Fake model: a killed job, submitted again in a new container, gives the same `attempts.jsonl` as an uninterrupted one.
-- Not tested: a real Renku job, SwitchDrive's rclone mount, git push from a job, and bf16 on the GPU.
+- The r25 run of 2 December then worked in a real job: SwitchDrive, push to its branch, bf16 on 3g.40gb. Not tested in a job: the wrapper, and several runs after one setup.

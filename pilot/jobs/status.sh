@@ -23,7 +23,7 @@ judged = {r["round"] for r in rows if r["phase"] == "judge"}
 print(f"Rounds done: {len(judged)} of {info.get('rounds_requested')} (numbered from 0)")
 for r in rows[-6:]:
     print(f"  round {r['round']} {r['phase']:6} {r['seconds']:7.1f} s  cache peak {r['kv_cache_peak']}  "
-          f"preemptions {r['preemptions']}")
+          f"preemptions {r['preemptions']}  hit max_tokens {r['finish_length']}/{r['n_prompts']}")
 P
 echo "Last push:   $(cat "$STATE/queue.push" 2>/dev/null || echo none yet)"
 if [ -s "$STATE/queue.heartbeat" ]; then
