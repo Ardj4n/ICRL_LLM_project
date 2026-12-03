@@ -124,6 +124,60 @@ with tempfile.TemporaryDirectory() as tmp:
         assert (drive / run / "attempts.jsonl").read_text() == (reference / run / "attempts.jsonl").read_text(), seed
         info = json.loads((drive / run / "run.json").read_text())
         assert info["status"] == "completed" and info["epsilon_rounds"] == 25 and info["git_commit"] == pin
+    # The same container started again, now at the pinned commit: still skips everything.
+    env = {**os.environ, "PATH": f"{stub}:{os.environ['PATH']}", "JOB_FAKE": "1", "JOB_DRIVE": str(drive), "JOB_POLL": "0.5", "GAME24_PY": sys.executable}
+    again = subprocess.run(["bash", "run_experiment.sh", "h4-epsilon"], cwd=tmp / "container3", env=env, capture_output=True, text=True)
+    assert again.returncode == 0 and again.stdout.count("already completed, skipped") == 3, again.stdout[-3000:]
+    print("ok  the same container started again")
+
+    # The checkout changes the running wrapper: the pinned commit has another one, or none.
+    wrapper = (ROOT / "run_experiment.sh").read_text()
+    other = "echo OTHER WRAPPER; exit 9\n" * 400  # longer than the real one: whatever the offset, reading on runs it
+    # git replaces a file, so a running bash keeps the old one. The stub writes into the same file instead, the worst case.
+    real_git = sh(["bash", "-c", "command -v git"]).strip()
+    worst = tmp / "worst"
+    worst.mkdir()
+    (worst / "git").write_text(f"""#!/bin/bash
+if [ "$1" = checkout ]; then
+    {real_git} show "${{@: -1}}:run_experiment.sh" > run_experiment.sh 2>/dev/null
+    shift; exec {real_git} checkout -f "$@"
+fi
+exec {real_git} "$@"
+""")
+    (worst / "git").chmod(0o755)
+    flat = wrapper.replace("main() {\n", "").replace("    local name=", "    name=").replace("\n}\nmain \"$@\"; exit\n", "\n")
+    assert flat != wrapper and "main" not in re.sub(r"#.*|[\w/]*main[\w/:$ ]*", "", flat) and "exec bash" in flat
+    subprocess.run(["bash", "-n"], input=flat, text=True, check=True)
+
+    def on_main(name, text, pinned_wrapper, git_first=False):
+        """main has this wrapper; the pinned commit has another one, or none. Runs it in a new container."""
+        sh(["git", "checkout", "-q", "-B", "main", pin], dev)
+        path = dev / "run_experiment.sh"
+        path.write_text(pinned_wrapper) if pinned_wrapper is not None else path.unlink()
+        commit = ["bash", "-c", f"git add -A && git -c user.name=t -c user.email=t@localhost commit -q -m '{name}'"]
+        sh(commit, dev)
+        pinned = sh(["git", "rev-parse", "HEAD"], dev).strip()
+        path.write_text(text)
+        (dev / "pilot/jobs/PINNED_COMMIT").write_text(pinned + "\n")
+        sh(commit, dev)
+        sh(["git", "push", "-q", "-f", "origin", "main"], dev)
+        clone = tmp / f"container-{name}"
+        sh(["git", "clone", "-q", "--branch", "main", str(tmp / "origin.git"), str(clone)])
+        path_env = f"{worst}:{env['PATH']}" if git_first else env["PATH"]
+        done = subprocess.run(["bash", "run_experiment.sh", "h4-epsilon"], cwd=clone, env={**env, "PATH": path_env}, capture_output=True, text=True)
+        now = clone / "run_experiment.sh"
+        # The checkout really replaced the file that was running.
+        assert (now.read_text() == pinned_wrapper) if pinned_wrapper is not None else not (now.exists() and now.read_text()), name
+        assert f"PINNED COMMIT: {pinned}" in done.stdout, done.stdout[-2000:]
+        return done
+
+    for name, pinned_wrapper, git_first in (("different", other, False), ("missing", None, False), ("inplace", other, True)):
+        done = on_main(name, wrapper, pinned_wrapper, git_first)
+        assert done.returncode == 0 and "OTHER WRAPPER" not in done.stdout and "JOB DONE" in done.stdout, (name, done.stdout[-3000:])
+    done = on_main("control", flat, other, True)
+    assert done.returncode == 9 and "OTHER WRAPPER" in done.stdout, done.stdout[-3000:]
+    print("ok  the checkout changes, removes or overwrites the running wrapper: the job goes on; without the function it breaks")
+
     # A bad pin, and a name that is not an experiment, stop before anything runs.
     process, log = submit("bad name", 5, drive, job="no-such-job")
     assert process.returncode == 2 and "no job named" in log.read_text()

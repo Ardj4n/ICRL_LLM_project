@@ -7,7 +7,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
 PIN_FILE=pilot/jobs/PINNED_COMMIT
 
-# In a function: bash has then read everything before the checkout replaces this file.
+# Bash reads a script while running it, and the checkout changes this file. So everything is in one function,
+# read whole before it starts, and the call and the exit are on one line. Nothing is sourced.
 main() {
     local name="${1:-}" pin
     # From main itself, never from the checkout: after a restart this clone is at an older commit.
@@ -29,5 +30,4 @@ main() {
     git log -1 --format='               %cd  %s'
     GAME24_COMMIT="$pin" exec bash pilot/jobs/job_entry.sh "$name"
 }
-main "$@"
-exit
+main "$@"; exit
