@@ -111,8 +111,8 @@ with tempfile.TemporaryDirectory() as tmp:
     assert f"PINNED COMMIT: {pin}" in text and "LATER CODE" not in text
     assert f"{killed_at} complete rounds restored" in text or "complete rounds restored" in text
     assert "h4-epsilon (C7; 3 seeds)" in text and "h at 50 rounds" in text
-    reported = [int(x) for x in re.findall(r"^ROUND (\d+) done .*policy hit max_tokens \d+/50", text, re.M)]
-    assert reported == [*range(killed_at, 50), *range(50), *range(50)], reported  # every round of every run, once
+    reported = [int(x) for x in re.findall(r"ROUND (\d+) done .*policy hit max_tokens \d+/50", text, re.M)]
+    assert reported == [*range(killed_at, 50), *range(50), *range(50)], reported  # every round of every run, once; not always at a line start, two processes write the log
     assert "policy hit max_tokens, all rounds so far:" in text
     process, log = submit("third", 3, drive)
     text = log.read_text()
