@@ -131,3 +131,20 @@ Kept unchanged, so memory is the only difference from C1. **Declared**: the inst
 - **What H4 tests at each horizon**: rounds 0-24 test the timing of exploration, with the amount matched to C1 (52%). Rounds 0-49 test classic decaying epsilon-greedy (31% against C1's 50%), which matches H4's wording "Exploring less as the memory grows".
 - **Source of that wording**: our group's hypothesis sheet, [docs/p56_claim2_rl.pdf](docs/p56_claim2_rl.pdf) (PDF dated 2026-11-16), page 2, "H4 – Behaviour policy": "Exploring less as the memory grows (as in ε-greedy) works at least as well as always alternating explore and exploit." [PROPOSAL.md](PROPOSAL.md) states the same idea in other words: "the model explores more when few attempts are available and exploits more as the history grows (epsilon-greedy)".
 - **Known before the runs**: at round 20 of the r25 run 8 of 50 policy answers hit `max_tokens` (1000), at every other round none. The count is printed every round, and `finish` in `attempts.jsonl` records it per attempt.
+
+**2026-12-03, before any outcome was inspected: H4 analysis.**
+
+H4 compares C7 with C1: paired bootstrap over problems (10,000 resamples, seeds averaged per problem), 95% CI of C7 - C1. Primary horizon 25, secondary 50. Implemented in [pilot/analyse.py](pilot/analyse.py) (`h4`), tested on fake data. The sheet's H4: "Expected: same best result, higher success in later episodes. Refuted if ε-greedy performs worse."
+
+1. **"Same best result"**: share of problems solved at least once by the final round of the horizon.
+   - Refuted if the whole CI is below 0.
+   - If the CI contains 0: "no detectable difference" and the CI. Equivalence is not claimed; the smallest difference the CI rules out is stated, in each direction.
+2. **"Higher success in later episodes"**: strict success per round over the second half of the horizon (rounds 13-24 at 25, rounds 25-49 at 50), per problem, averaged over the window and the seeds. Supported if the whole CI is above 0.
+3. **Control for the schedule** (C7 explores less late, and explore rounds have lower success by design): the comparison of 2 on exploit rounds only, and the share of explore rounds of each condition in the window. Descriptive, not part of the verdict. Per problem: mean over the exploit rounds of each seed, then over the seeds that have one; a problem without any in either condition is left out, and the number kept is reported.
+4. **Verdict**:
+   - supported: 1 not refuted and 2 supported;
+   - refuted: 1 refuted;
+   - otherwise "partly supported", with the part that failed.
+   - At horizon 50, the declared caveat is added: C7 also explores less in total (31% against 50%).
+
+A bound that is exactly 0 counts as containing 0. With fewer than seeds 0, 1, 2 the result is marked preliminary.

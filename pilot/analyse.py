@@ -1,6 +1,7 @@
 """Every metric of PROTOCOL_GAME24.md, from the committed attempts.jsonl files.
     python pilot/analyse.py [--results DIR] [--out DIR] [--problems even] [--rounds N] [--horizon H]
 --rounds keeps the runs of N rounds, --horizon only their first H. Primary: --rounds 50 --horizon 25; the paper's: --rounds 50.
+Give each its own --out, or the second overwrites the first.
 Standard library only. Writes metrics.json, summary.md and running_max.svg.
 Only completed runs count. Seeds above 2 (timing) are left out.
 """
@@ -95,12 +96,89 @@ def bootstrap(runs, a, b):
     seeds = sorted({s for c, s in runs if c == a} & {s for c, s in runs if c == b})
     if not seeds:
         return None
-    fa, fb = final_by_problem(runs, a, seeds), final_by_problem(runs, b, seeds)
+    return {"against": b, "seeds": seeds, **paired(final_by_problem(runs, a, seeds), final_by_problem(runs, b, seeds))}
+
+
+def paired(fa, fb):
+    """problem -> value, for two conditions: the mean difference and its bootstrap CI over problems."""
     diff = [fa[p] - fb[p] for p in sorted(set(fa) & set(fb))]
+    if not diff:
+        return None
     rng = random.Random(0)
     means = sorted(statistics.fmean(rng.choices(diff, k=len(diff))) for _ in range(RESAMPLES))
-    return {"against": b, "seeds": seeds, "problems": len(diff), "difference": statistics.fmean(diff),
+    return {"problems": len(diff), "difference": statistics.fmean(diff),
             "ci95": [means[int(0.025 * RESAMPLES)], means[int(0.975 * RESAMPLES) - 1]]}
+
+
+# ---- H4, PROTOCOL_GAME24.md, 2026-12-03 ------------------------------------------------------------
+
+def late_by_problem(runs, condition, seeds, start, mode=None):
+    """problem -> strict success over the rounds from `start` on (of one mode), mean over rounds, then over seeds.
+    A seed without such a round for the problem is left out; a problem without any is missing."""
+    out = defaultdict(list)
+    for s in seeds:
+        for p, rounds in grid(runs[condition, s]).items():
+            values = [r["strict"] for k, r in rounds.items() if k >= start and mode in (None, r["mode"])]
+            if values:
+                out[p].append(statistics.fmean(values))
+    return {p: statistics.fmean(v) for p, v in out.items()}
+
+
+def side(ci):
+    """Where the whole CI is. Rounded: a bound that is 0 up to floating point contains 0."""
+    low, high = (round(x, 9) for x in ci)
+    return "below" if high < 0 else "above" if low > 0 else "contains 0"
+
+
+def h4(runs):
+    seeds = sorted({s for c, s in runs if c == "C7"} & {s for c, s in runs if c == "C1"})
+    if not seeds:
+        return None
+    n = max(r["round"] for r in runs["C7", seeds[0]]) + 1
+    start = (n + 1) // 2  # 13 of 25, 25 of 50
+    best = bootstrap(runs, "C7", "C1")
+    late, exploit = (paired(*(late_by_problem(runs, c, seeds, start, mode) for c in ("C7", "C1"))) for mode in (None, "exploit"))
+    share = {c: statistics.fmean(r["mode"] == "explore" for s in seeds for r in runs[c, s] if r["round"] >= start) for c in ("C7", "C1")}
+    refuted, better_late = side(best["ci95"]) == "below", side(late["ci95"]) == "above"
+    if refuted:
+        verdict = "refuted"
+    elif better_late:
+        verdict = "supported"
+    else:
+        where = "is entirely below 0" if side(late["ci95"]) == "below" else "contains 0"
+        verdict = f"partly supported: part 1 not refuted; part 2 failed, its CI {where}"
+    return {"horizon": n, "window": [start, n - 1], "seeds": seeds, "best": best, "late": late, "late_exploit_only": exploit,
+            "explore_share_in_window": share, "verdict": verdict}
+
+
+def h4_report(h):
+    def ci(x):
+        return f"{100 * x['difference']:+.1f} ({100 * x['ci95'][0]:+.1f} to {100 * x['ci95'][1]:+.1f})"
+
+    low, high = h["best"]["ci95"]
+    where = side(h["best"]["ci95"])
+    if where == "contains 0":
+        reading = (f"no detectable difference, which is not equivalence. The CI rules out C7 being worse by more than "
+                   f"{100 * max(-low, 0):.1f} points, or better by more than {100 * max(high, 0):.1f}")
+    else:
+        reading = "refuted, C7 is worse" if where == "below" else "not refuted, C7 is better"
+    name = {25: "primary horizon", 50: "secondary horizon"}.get(h["horizon"], "NOT A PRE-REGISTERED HORIZON")
+    first, last = h["window"]
+    late = {"above": "supported", "below": "not supported, the whole CI is below 0"}.get(side(h["late"]["ci95"]), "not supported, the CI contains 0")
+    exploit = h["late_exploit_only"]
+    lines = ["", f"## H4: C7 against C1, {h['horizon']} rounds ({name})", "",
+             f"C7 - C1 in points, 95% CI, bootstrap over problems ({RESAMPLES:,} resamples, seeds {h['seeds']} averaged per problem).", ""]
+    if h["seeds"] != [0, 1, 2]:
+        lines += ["**PRELIMINARY: not all of seeds 0, 1, 2.**", ""]
+    lines += [f"1. Same best result, solved at least once by round {last}: {ci(h['best'])}: {reading}.",
+              f"2. Higher success in later episodes, rounds {first}-{last}: {ci(h['late'])}: {late}.",
+              f"3. Descriptive, not part of the verdict. The same on exploit rounds only: "
+              + (f"{ci(exploit)}, {exploit['problems']} of {h['best']['problems']} problems." if exploit else "no exploit round in both conditions.")
+              + f" Explore rounds in {first}-{last}: C7 {pct(h['explore_share_in_window']['C7'])}%, C1 {pct(h['explore_share_in_window']['C1'])}%.",
+              f"4. **Verdict: {h['verdict']}.**"]
+    if h["horizon"] == 50:
+        lines += ["", "Declared caveat at 50 rounds: C7 also explores less in total (31% against C1's 50%)."]
+    return "\n".join(lines) + "\n"
 
 
 def imitation(attempts):
@@ -346,12 +424,14 @@ def main():
     if len(lengths) > 1:
         sys.exit(f"Runs with different numbers of rounds: {sorted(lengths)}. Give --rounds")
     out, comparisons = analyse(runs)
+    h = h4(runs)
+    text = report(out, comparisons) + (h4_report(h) if h else "")
     folder = Path(args.out)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "metrics.json").write_text(json.dumps({"conditions": out, "paired": comparisons}, indent=1) + "\n")
-    (folder / "summary.md").write_text(report(out, comparisons), encoding="utf-8")
+    (folder / "metrics.json").write_text(json.dumps({"conditions": out, "paired": comparisons, "h4": h}, indent=1) + "\n")
+    (folder / "summary.md").write_text(text, encoding="utf-8")
     (folder / "running_max.svg").write_text(svg(out), encoding="utf-8")
-    print(report(out, comparisons))
+    print(text)
 
 
 if __name__ == "__main__":
