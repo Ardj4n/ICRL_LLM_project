@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-12-04T04:39:37+00:00",
+  "manual": {},
+  "gpu": {
+    "available": true,
+    "count": 1,
+    "cuda_driver_max": "13.0",
+    "total_memory_mib": 0,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA A100 80GB PCIe",
+        "memory_total_mib": "[Insufficient Permissions]",
+        "memory_used_at_probe_mib": "[Insufficient Permissions]",
+        "driver": "580.159.04",
+        "mig_mode": "Enabled"
+      }
+    ]
+  },
+  "torch": {
+    "cuda_build": "12.6",
+    "cuda_available": true,
+    "device_count": 1,
+    "bf16_supported": true
+  },
+  "cpu": {
+    "model": "AMD EPYC 7V13 64-Core Processor",
+    "host_visible_cores": 24,
+    "affinity_cores": 24,
+    "cgroup_core_limit": null
+  },
+  "memory": {
+    "host_total_gb": 216.26,
+    "host_available_gb": 202.14,
+    "cgroup_limit_gb": 90.0,
+    "shm_gb": 0.93
+  },
+  "disk": {
+    "project": {
+      "path": "/home/renku/work/ICRL_LLM_project",
+      "free_gb": 98.5,
+      "total_gb": 98.7,
+      "mount": "/home/renku/work",
+      "fstype": "ext4",
+      "write_mb_s": 128.5
+    },
+    "hf_cache": {
+      "path": "/home/renku/game24_local/hf/hub",
+      "free_gb": 458.8,
+      "total_gb": 532.6,
+      "mount": "/",
+      "fstype": "overlay",
+      "write_mb_s": 145.9
+    },
+    "tmp": {
+      "path": "/tmp",
+      "free_gb": 458.8,
+      "total_gb": 532.6,
+      "mount": "/",
+      "fstype": "overlay",
+      "write_mb_s": 146.4
+    }
+  },
+  "os": {
+    "platform": "Linux-5.15.0-1123-azure-x86_64-with-glibc2.39",
+    "python": "3.11.16"
+  },
+  "packages": {
+    "torch": "2.7.1",
+    "vllm": "0.10.0",
+    "transformers": "4.54.0",
+    "datasets": "3.3.2",
+    "numpy": "1.26.4",
+    "sympy": "1.13.3",
+    "openai": "1.90.0"
+  },
+  "git": {
+    "commit": "3b3a4b17125c3a684f400db47f0c6808aad6dad7",
+    "branch": "HEAD",
+    "dirty": true
+  },
+  "env": {
+    "NVIDIA_VISIBLE_DEVICES": "void",
+    "HF_HOME": "/home/renku/game24_local/hf"
+  }
+}
