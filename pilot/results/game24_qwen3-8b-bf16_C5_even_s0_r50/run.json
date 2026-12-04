@@ -1,6 +1,6 @@
 {
   "run_id": "game24_qwen3-8b-bf16_C5_even_s0_r50",
-  "status": "running",
+  "status": "completed",
   "dry_run": false,
   "argv": [
     "/home/renku/work/ICRL_LLM_project/pilot/run_game24_pilot.py",
@@ -125,5 +125,12 @@
     "disable_log_stats": false,
     "max_model_len": 24000
   },
-  "model_load_s": 53.2
+  "model_load_s": 53.2,
+  "finished": "2026-12-04T23:55:43",
+  "total_seconds": 1404.7,
+  "rounds_completed": 50,
+  "last_round_started": 49,
+  "tail_seconds_after_last_generate": 1.32,
+  "metrics_error": null,
+  "raw_output_bytes": 51709536
 }
