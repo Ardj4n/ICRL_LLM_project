@@ -1,0 +1,41 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C3}
+
+\twocolumn[{%
+\section{C3 -- Memory: none}\label{exp:C3}
+\begin{prompttable}{Ours: C3}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \chg{All previous attempts} at this problem (0 to 49)
+                      & \chg{None}: the prompt holds the 5 demos only, every round \\
+  Memory order        & \PaperOrder    & \same{} (nothing to order) \\
+  Each past attempt   & \PaperRender   & \same{} (none shown) \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \chg{Skipped}: its scores could never reach the prompt \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H1, memory size).} Performance increases with the number of past
+attempts kept in memory. Expected: all $>$ last 3 $>$ none. Refuted if last 3 or none
+perform as well as all. C3 gives independent tries, like Best-of-N.
+
+\paragraph{What changes.} The memory is empty, through the same ICRL code path and
+template as C1 (not the authors' \texttt{best-of-n} method, which also drops the
+instructions). Skipping the judge changes nothing the policy sees.
+
+\paragraph{Declared.} The instructions are kept word for word, so they still mention
+past attempts and their rewards while only the demos are present.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C3 against C1:
+\resulttable{C3}{C1}
+
+\plots{C3}
+
+\end{document}

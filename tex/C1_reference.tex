@@ -1,0 +1,38 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C1}
+
+\twocolumn[{%
+\section{C1 -- Reference: the paper's ICRL Preset}\label{exp:C1}
+\begin{prompttable}{Ours: C1}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Role.} The reference every other condition is compared with (except W3, which
+is compared with W2). Nothing is highlighted: C1's prompts are byte-identical to the
+authors' code, checked on all 6,250 prompts of 25 rounds for seeds 0--2.
+
+\paragraph{Differences from the paper that hold for every condition.} The model is
+Qwen3-8B instead of GPT-4.1 (the authors' code names Qwen3-32B); the code's instruction
+texts differ slightly from the paper's Figs.~4--6 (format clauses added); the 5 correct
+demos carry the worst reward, \texttt{Reward: 0} (declared flaw).
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once:
+\resulttablesingle{C1}
+
+\plots{C1}
+
+\end{document}

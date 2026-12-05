@@ -1,0 +1,59 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/W1}
+
+\twocolumn[{%
+\section{W1 -- Rewards shown as regret}\label{exp:W1}
+\begin{prompttable}{Ours: W1}
+  Demos               & 5 solved examples, each ending with the line \texttt{**\chg{Reward}**: \chg{0}}
+                      & 5 solved examples, each ending with the line \texttt{**\chg{Regret}**: \chg{19}} \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \texttt{Step1: ... <\chg{Reward}: \chg{s1}> Step2: ... <\chg{Reward}: \chg{s2}>
+                        Step3: ... <\chg{Reward}: \chg{s3}> **Answer**: ... **\chg{Reward}**: \chg{T}.}
+                      & \texttt{Step1: ... <\chg{Regret}: \chg{3-s1}> Step2: ... <\chg{Regret}: \chg{3-s2}>
+                        Step3: ... <\chg{Regret}: \chg{3-s3}> **Answer**: ... **\chg{Regret}**: \chg{19-T}.} \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & Examine all the <attempt>...</attempt> examples, each showing a candidate Response,
+                        the \chg{Reward} for each step of the Response, and a total \chg{Return} of the steps.
+                        Provide a response that is completely different for any steps from every single one
+                        of the previous attempts demonstrated in the context, while making sure it correctly
+                        follows the task instruction. Make sure the response correctly follows the task
+                        instruction, \fmt.
+                      & Examine all the <attempt>...</attempt> examples, each showing a candidate Response,
+                        the \chg{Regret} for each step of the Response, and a total \chg{Regret} of the steps.
+                        Provide a response that is completely different for any steps from every single one
+                        of the previous attempts demonstrated in the context, while making sure it correctly
+                        follows the task instruction. Make sure the response correctly follows the task
+                        instruction, \fmt. \\
+  Instruction, exploit & You will be given multiple <attempt>...</attempt> examples, each showing a candidate
+                        Response, and the \chg{Rewards} for each step of the Response. Your task: Based on the
+                        previous attempts, try your best to produce a response that can achieve
+                        \chg{higher rewards}, \fmt.
+                      & You will be given multiple <attempt>...</attempt> examples, each showing a candidate
+                        Response, and the \chg{Regrets} for each step of the Response. Your task: Based on the
+                        previous attempts, try your best to produce a response that can achieve
+                        \chg{lower regret}, \fmt. \\
+  Judge               & \PaperJudge    & \same{} (its scores are transformed before display) \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H5, regret).} The same information shown as regret, where lower is
+better. If the model still moves toward the best attempts, it uses the meaning of the
+numbers; if it does not, it follows a ``higher number is better'' pattern.
+
+\paragraph{What changes.} Step regret $3 - s$, total regret $19 - T$, labelled
+``Regret''; ``higher rewards'' becomes ``lower regret''. The answer score is visible only
+through the total, as in C1. Out-of-range judge scores are transformed as they are.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, W1 against C1:
+\resulttable{W1}{C1}
+
+\plots{W1}
+
+\end{document}

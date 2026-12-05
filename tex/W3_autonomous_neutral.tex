@@ -1,0 +1,55 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/W3}
+
+\twocolumn[{%
+\section{W3 -- Autonomous with neutral option names}\label{exp:W3}
+\begin{prompttable}[Authors' code, ICRL Autonomous (= W2)]{Ours: W3}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & None: one instruction every round, the model picks an option & \same \\
+  Instruction, every round
+                      & Examine all the <attempt>...</attempt> examples, each showing a candidate Response
+                        and its Reward. You have two options, \chg{exploration or exploitation}.
+                        \chg{For exploration}, provide a response that is completely different for any steps
+                        from every single one of the previous attempts demonstrated in the context, while
+                        making sure it correctly follows the task instruction. Make sure the response
+                        correctly follows the task instruction, \fmt. \chg{For exploitation}, based on the
+                        previous attempts, try your best to produce a response that can achieve higher
+                        rewards, \fmt, while making sure it correctly follows the task instruction, and put
+                        it in <answer>...</answer> format. Pick one option to follow.
+                      & Examine all the <attempt>...</attempt> examples, each showing a candidate Response
+                        and its Reward. You have two options, \chg{Option A or Option B}.
+                        \chg{For Option A}, provide a response that is completely different for any steps
+                        from every single one of the previous attempts demonstrated in the context, while
+                        making sure it correctly follows the task instruction. Make sure the response
+                        correctly follows the task instruction, \fmt. \chg{For Option B}, based on the
+                        previous attempts, try your best to produce a response that can achieve higher
+                        rewards, \fmt, while making sure it correctly follows the task instruction, and put
+                        it in <answer>...</answer> format. Pick one option to follow. \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H6, RL words).} Does the explicit RL vocabulary matter? W3 keeps
+W2's instruction word for word and renames only ``exploration''/``exploitation'' (and
+inflections) to ``Option A''/``Option B''. H6 compares W3 with W2 only, so the reference
+column here is the authors' Autonomous text, not the Preset.
+
+\paragraph{Status.} Seed 2 stopped at round 48 (job timeout). The 25-round numbers use
+all 3 seeds; the 50-round number of W3 uses seeds 0 and 1 ($\dagger$), and the bootstrap
+averages the available seeds per problem.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, W3 against W2:
+\resulttable{W3}{W2}
+
+\plots{W3}
+
+\end{document}

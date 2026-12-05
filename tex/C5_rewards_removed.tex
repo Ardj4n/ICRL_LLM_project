@@ -1,0 +1,43 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C5}
+
+\twocolumn[{%
+\section{C5 -- Rewards removed}\label{exp:C5}
+\begin{prompttable}{Ours: C5}
+  Demos               & 5 solved examples, each ending with the line \chg{\texttt{**Reward**: 0}}
+                      & 5 solved examples, \chg{without the Reward line} \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \texttt{Step1: ...} \chg{\texttt{<Reward: s1>}} \texttt{Step2: ...} \chg{\texttt{<Reward: s2>}}
+                        \texttt{Step3: ...} \chg{\texttt{<Reward: s3>}} \texttt{**Answer**: ...} \chg{\texttt{**Reward**: T.}}
+                      & \texttt{Step1: ... Step2: ... Step3: ... **Answer**: ...} \newline
+                        \chg{no step rewards, no total} \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \chg{Skipped}: no score reaches the prompt \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H2, rewards and failures).} The model learns from both successful
+and failed attempts, as an RL agent does, not only by copying its successes. Expected:
+keeping all attempts but removing the reward values performs worse than C1.
+
+\paragraph{What changes.} Every reward value and total is removed from the prompt,
+including the demos' \texttt{Reward: 0} line. The past attempts themselves are all kept.
+
+\paragraph{Declared.} The instructions are kept word for word, so they still refer to
+rewards that the prompt no longer shows.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C5 against C1:
+\resulttable{C5}{C1}
+
+\plots{C5}
+
+\end{document}

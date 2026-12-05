@@ -1,0 +1,37 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C2}
+
+\twocolumn[{%
+\section{C2 -- Memory: last 3 attempts}\label{exp:C2}
+\begin{prompttable}{Ours: C2}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \chg{All previous attempts} at this problem (0 to 49)
+                      & \chg{Only the last 3} previous attempts at this problem (0 to 3) \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H1, memory size).} Performance increases with the number of past
+attempts kept in memory. Expected: all $>$ last 3 $>$ none. Refuted if last 3 or none
+perform as well as all. C2 reproduces the paper's own ablation (``last three attempts'').
+
+\paragraph{What changes.} Only which attempts enter the prompt: the slice
+\texttt{weak\_demos[-3:]}. Up to round 3 the prompt is identical to C1's.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C2 against C1:
+\resulttable{C2}{C1}
+
+\plots{C2}
+
+\end{document}

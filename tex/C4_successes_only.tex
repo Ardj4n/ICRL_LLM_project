@@ -1,0 +1,43 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C4}
+
+\twocolumn[{%
+\section{C4 -- Memory: judged successes only}\label{exp:C4}
+\begin{prompttable}{Ours: C4}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \chg{All previous attempts} at this problem (0 to 49)
+                      & \chg{Only previous attempts whose judge answer score is 10}
+                        (judged successful); memory length logged \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H2, rewards and failures).} The model learns from both successful
+and failed attempts, as an RL agent does, not only by copying its successes. Expected:
+C4 performs worse than C1. Refuted if keeping only successes performs as well or better:
+then the model mainly imitates successes.
+
+\paragraph{What changes.} Failed attempts (by the judge's answer score) are dropped from
+the prompt. Success is still the strict checker, so a judged success may be wrong.
+
+\paragraph{Declared.} C4 also shortens the memory (about 11\% of attempts kept in the
+pre-run estimate), so it is not a pure test of ``successes only''; compare with C2's
+memory length.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C4 against C1:
+\resulttable{C4}{C1}
+
+\plots{C4}
+
+\end{document}

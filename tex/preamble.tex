@@ -1,0 +1,115 @@
+% Shared preamble of docs/ablations: used by main.tex and, through subfiles, by every experiment file.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1.6cm,vmargin=1.3cm,columnsep=0.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{amsmath}
+\usepackage[font=footnotesize,labelfont=bf,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+% "==highlight==": text that differs from the paper's prompt.
+\definecolor{hlyellow}{HTML}{FFE873}
+\sethlcolor{hlyellow}
+\newcommand{\chg}[1]{\hl{#1}}
+% Rows that do not change in this experiment.
+\newcommand{\same}{\textcolor{black!45}{\itshape unchanged}}
+% Placeholder for the answer-format clause that every instruction repeats.
+\newcommand{\fmt}{[\textit{format}]}
+
+\soulregister{\texttt}{1}
+\soulregister{\textit}{1}
+\soulregister{\fmt}{0}
+
+% ---- The paper's prompt, component by component (authors' game24_icrl.py; C1 is byte-identical) ----
+\newcommand{\PaperDemos}{5 solved examples, each ending with the line \texttt{**Reward**: 0}}
+\newcommand{\PaperMemory}{All previous attempts at this problem (0 to 49)}
+\newcommand{\PaperOrder}{Chronological, oldest first}
+\newcommand{\PaperRender}{\texttt{Step1: ... <Reward: s1> Step2: ... <Reward: s2> Step3: ... <Reward: s3> **Answer**: ... **Reward**: T.} \newline
+  steps scored 0/1/3, answer 0/10, total T in 0--19}
+\newcommand{\PaperSchedule}{Fixed alternation: explore on even rounds, exploit on odd rounds (ICRL Preset)}
+\newcommand{\PaperJudge}{Same model scores every step and the answer (self-judge) each round}
+\newcommand{\PaperExplore}{Examine all the <attempt>...</attempt> examples, each showing a candidate Response,
+  the Reward for each step of the Response, and a total Return of the steps. Provide a response that is
+  completely different for any steps from every single one of the previous attempts demonstrated in the
+  context, while making sure it correctly follows the task instruction. Make sure the response correctly
+  follows the task instruction, \fmt.}
+\newcommand{\PaperExploit}{You will be given multiple <attempt>...</attempt> examples, each showing a candidate
+  Response, and the Rewards for each step of the Response. Your task: Based on the previous attempts, try your
+  best to produce a response that can achieve higher rewards, \fmt.}
+
+% Header of every comparison table. #1 (optional) = label of the reference column, #2 = of ours.
+\newenvironment{prompttable}[2][Paper (authors' code)]{%
+  \footnotesize
+  \def\prompttablehead{\toprule Prompt component & #1 & #2 \\ \midrule}%
+  \tabularx{\textwidth}{@{}L{2.3cm}YY@{}}\prompttablehead}{%
+  \bottomrule\endtabularx}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Numbers of each experiment: stats/<COND>.tex redefines these.
+\newcommand{\StatSeeds}{}
+\newcommand{\StatCondA}{}\newcommand{\StatCondB}{}
+\newcommand{\StatRefA}{}\newcommand{\StatRefB}{}
+\newcommand{\StatDiffA}{}\newcommand{\StatDiffB}{}
+
+% Note under every comparison table.
+\newcommand{\tablenote}{%
+  \par\smallskip\footnotesize\textcolor{black!65}{%
+  \chg{Highlighted}: differs from the paper's prompt. \fmt{} stands for ``and put it in
+  \texttt{<answer>**Response** Step1: ... Step2: ... Step3: ... **Answer**: <math operations of the 4 input numbers = 24></answer>}
+  format''. Every instruction is followed by the same suffix in all experiments
+  (``Only make one attempt, \ldots{} Whether the Answer is correct or incorrect, do not try again.'' then \texttt{/no\_think}).}}
+
+% Result block: final share (%) of the 50 problems solved at least once, mean over seeds,
+% and the paired bootstrap difference (10,000 resamples over problems, seeds averaged per problem).
+\newcommand{\resulttable}[2]{% #1 = condition label, #2 = comparator label
+  \begin{center}\footnotesize
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Solved, \% & #1 & #2 & #1 $-$ #2 [95\% CI] \\
+    \midrule
+    25 rounds (primary) & \StatCondA & \StatRefA & \StatDiffA \\
+    50 rounds (paper)   & \StatCondB & \StatRefB & \StatDiffB \\
+    \bottomrule
+  \end{tabular}\par\smallskip
+  \parbox{\columnwidth}{\scriptsize\textcolor{black!65}{Mean over seeds. Difference in points,
+    paired bootstrap over problems. $^\dagger$: fewer than 3 seeds reached this round.
+    n/a: no seed reached it yet.}}
+  \end{center}}
+% For the reference experiment, which has no comparator.
+\newcommand{\resulttablesingle}[1]{%
+  \begin{center}\footnotesize
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Solved, \% & #1 \\
+    \midrule
+    25 rounds (primary) & \StatCondA \\
+    50 rounds (paper)   & \StatCondB \\
+    \bottomrule
+  \end{tabular}
+  \end{center}}
+
+% The two plots, stacked in the right-hand column (not floats, so they stay on this page).
+\newcommand{\plots}[1]{%
+  \newpage % column break
+  \noindent\includegraphics[width=\columnwidth]{#1_runmax.pdf}
+  \captionof{figure}{Share of the 50 problems solved at least once by each round (strict
+    checker), mean $\pm$ SE over seeds. Dashed: the primary horizon (round 25).}
+  \vspace{0.3em}
+  \noindent\includegraphics[width=\columnwidth]{#1_perround.pdf}
+  \captionof{figure}{Share of the problems solved in each round, mean $\pm$ SE over seeds.}}
+
+% Common setup, identical for every experiment (PROTOCOL_GAME24.md).
+\newcommand{\commonsetup}{Qwen3-8B (bf16) as policy and self-judge, chat template, thinking off;
+  50 problems (indices 900, 902, \ldots, 998); 50 rounds; seeds 0, 1, 2.
+  Success is always the independent strict checker, never the judge's score.}

@@ -1,0 +1,66 @@
+\documentclass[10pt,twocolumn]{article}
+\input{preamble}
+\usepackage{subfiles}
+
+\title{ICRL on Game of 24: ablations of Claim 2}
+\author{P56}
+\date{Runs of 3--5 December 2026}
+
+\begin{document}
+
+\twocolumn[{%
+\maketitle
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  Experiment & Condition & Hypothesis & What changes in the prompt & Compared with \\
+  \midrule
+  \ref{exp:C1} & C1 & -- & Nothing (reference, paper's ICRL Preset) & -- \\
+  \ref{exp:C2} & C2 & H1 memory size & Memory: last 3 attempts & C1 \\
+  \ref{exp:C3} & C3 & H1 memory size & Memory: empty; judge skipped & C1 \\
+  \ref{exp:C4} & C4 & H2 rewards and failures & Memory: judged successes only & C1 \\
+  \ref{exp:C5} & C5 & H2 rewards and failures & Rewards removed; judge skipped & C1 \\
+  \ref{exp:C6} & C6 & H3 order of memory & Memory sorted by reward, best last & C1 \\
+  \ref{exp:C7} & C7 & H4 behaviour policy & Epsilon-greedy explore/exploit schedule & C1 \\
+  \ref{exp:W1} & W1 & H5 regret & Rewards shown as regret, ``lower regret'' & C1 \\
+  \ref{exp:W2} & W2 & H6 RL words & Autonomous: the model picks explore or exploit & C1 \\
+  \ref{exp:W3} & W3 & H6 RL words & W2 with ``Option A / Option B'' & W2 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{1em}}]
+
+\section*{How to read the pages}
+Each experiment starts on a new page. The table on top compares the paper's prompt (the
+authors' code, which our reference C1 reproduces byte for byte) with ours, one row per
+prompt component; highlighted text is what changes. Below it are the setup, the result
+and two plots: the share of problems solved at least once by each round (the paper's main
+metric) and the share solved in each round.
+
+\paragraph{Setup, common to all.} \commonsetup{} Protocol, conditions and metrics are
+pre-registered in \texttt{PROTOCOL\_GAME24.md}.
+
+\paragraph{Numbers.} Final share of the 50 problems solved at least once, mean over seeds,
+at the primary horizon (25 rounds) and at the paper's (50). The difference is the paired
+bootstrap of the protocol: 10,000 resamples over problems, seeds averaged per problem,
+95\% interval. Ten conditions are compared without correction, so the intervals are
+descriptive.
+
+\paragraph{Status of the runs.} C6 (sorted memory) is still running: its page shows the
+rounds of seed 0 available when the figures were made. W3 seed 2 stopped at round 48
+(job timeout), so W3's 50-round numbers use seeds 0 and 1. All other runs are complete.
+To refresh the plots and numbers, run \texttt{scripts/make\_figures.py} on the results
+folder and recompile.
+
+\subfile{C1_reference}
+\subfile{C2_last3}
+\subfile{C3_no_memory}
+\subfile{C4_successes_only}
+\subfile{C5_rewards_removed}
+\subfile{C6_sorted}
+\subfile{C7_epsilon_greedy}
+\subfile{W1_regret}
+\subfile{W2_autonomous}
+\subfile{W3_autonomous_neutral}
+
+\end{document}

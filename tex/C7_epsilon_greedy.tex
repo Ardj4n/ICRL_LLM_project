@@ -1,0 +1,40 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C7}
+
+\twocolumn[{%
+\section{C7 -- Epsilon-greedy explore/exploit schedule}\label{exp:C7}
+\begin{prompttable}{Ours: C7}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & \chg{Fixed alternation}: explore on even rounds, exploit on odd rounds (ICRL Preset)
+                      & \chg{Epsilon-greedy}: explore with probability $\max(0.1,\ 1 - m/25)$, $m$ = attempts
+                        in memory ($m = 0$ always explores); one seeded draw per seed, round and problem \\
+  Instruction, explore & \PaperExplore & \same{} (used when the draw says explore) \\
+  Instruction, exploit & \PaperExploit & \same{} (used when the draw says exploit) \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H4, behaviour policy).} Exploring less as the memory grows works at
+least as well as always alternating. Expected: same best result, higher success in later
+episodes. Refuted if epsilon-greedy performs worse.
+
+\paragraph{What changes.} Only when each instruction is used; the texts are C1's own.
+Over rounds 0--24 C7 explores 52\% of the time, as C1 does, so the primary horizon tests
+the \emph{timing} of exploration. Over rounds 0--49 it explores 31\% against C1's 50\%
+(rounds 25--49 explore with probability 0.1): classic decaying epsilon-greedy.
+
+\paragraph{Setup.} \commonsetup
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C7 against C1:
+\resulttable{C7}{C1}
+
+\plots{C7}
+
+\end{document}

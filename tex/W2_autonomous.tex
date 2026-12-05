@@ -1,0 +1,56 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/W2}
+
+\twocolumn[{%
+\section{W2 -- Autonomous: the model chooses explore or exploit}\label{exp:W2}
+\begin{prompttable}{Ours: W2 (authors' ICRL Autonomous)}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same \\
+  Schedule            & \chg{Fixed alternation: explore on even rounds, exploit on odd rounds} (ICRL Preset)
+                      & \chg{None: one instruction every round, the model picks an option} \\
+  Instruction, even rounds
+                      & Examine all the <attempt>...</attempt> examples, each showing a candidate
+                        Response\chg{, the Reward for each step of the Response, and a total Return of
+                        the steps. Provide} a response that is completely different for any steps from
+                        every single one of the previous attempts demonstrated in the context, while
+                        making sure it correctly follows the task instruction. Make sure the response
+                        correctly follows the task instruction, \fmt.
+                      & Examine all the <attempt>...</attempt> examples, each showing a candidate
+                        Response \chg{and its Reward. You have two options, exploration or exploitation.
+                        For exploration, provide} a response that is completely different for any steps
+                        from every single one of the previous attempts demonstrated in the context, while
+                        making sure it correctly follows the task instruction. Make sure the response
+                        correctly follows the task instruction, \fmt. \chg{For exploitation,} based on
+                        the previous attempts, try your best to produce a response that can achieve higher
+                        rewards, \fmt\chg{, while making sure it correctly follows the task instruction,
+                        and put it in <answer>...</answer> format. Pick one option to follow.} \\
+  Instruction, odd rounds
+                      & \chg{You will be given multiple <attempt>...</attempt> examples, each showing a
+                        candidate Response, and the Rewards for each step of the Response. Your task:
+                        Based} on the previous attempts, try your best to produce a response that can
+                        achieve higher rewards, \fmt.
+                      & \chg{Same as even rounds} \\
+  Judge               & \PaperJudge    & \same \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H6, RL words).} Does the RL vocabulary (``exploration'',
+``exploitation'') matter? W2, the authors' own Autonomous text, is the reference for W3,
+which renames those words. W2 against C1 is context only: it changes both schedule and
+instruction.
+
+\paragraph{What changes.} The code's explore-or-exploit text (\texttt{icrl:64}) replaces
+both Preset instructions in every round; unhighlighted text is shared with them.
+
+\paragraph{Setup.} \commonsetup{} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, W2 against C1:
+\resulttable{W2}{C1}
+
+\plots{W2}
+
+\end{document}
