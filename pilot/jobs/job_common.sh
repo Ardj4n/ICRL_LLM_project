@@ -8,6 +8,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 NAME="$1"
 FAKE="${JOB_FAKE:-}"
 COPY_TIMEOUT="${JOB_COPY_TIMEOUT:-120}" POLL="${JOB_POLL:-5}" RETRY_PAUSE="${JOB_RETRY_PAUSE:-30}"
+# SwitchDrive is an rclone mount that uploads after cp returns. A job that ended seconds after its final copy
+# lost it with the container (2026-12-05: the last run of every job). Copies survived when the job went on
+# for 85 s or more, so the job waits this long before it ends.
+SETTLE="${JOB_SETTLE:-$([ -n "$FAKE" ] && echo 0 || echo 300)}"
 . "$ROOT/pilot/jobs/jobs/$NAME.sh"
 # The image's own Python must not leak into the pinned environment. git never asks, and trusts this clone.
 unset PYTHONPATH PYTHONHOME VIRTUAL_ENV UV_PROJECT_ENVIRONMENT
@@ -340,6 +344,11 @@ run_queue() {
     return "$failed"
 }
 
+settle() {   # before the job ends: let the mount upload the last copies
+    say "Waiting $SETTLE s for SwitchDrive to upload the last copies (the copy returns before the upload ends)"
+    sleep "$SETTLE"
+}
+
 main() {
     local begin=$SECONDS
     diagnostics
@@ -348,8 +357,11 @@ main() {
     say "Expected time, from the bf16 cost fit (pilot/cost_rule.py)"
     "$PY" -I "$ROOT/pilot/cost_rule.py" --experiment "$NAME" || echo "no estimate for $NAME"
     trap stopped TERM INT
-    if run_queue; then say "JOB DONE in $(( (SECONDS - begin) / 60 )) min"; exit 0; fi
-    say "JOB FAILED after $(( (SECONDS - begin) / 60 )) min"; exit 1
+    # A job file may define its own work instead of a queue of runs (attention-heads.sh).
+    local work=run_queue
+    declare -F job_work > /dev/null && work=job_work
+    if "$work"; then settle; say "JOB DONE in $(( (SECONDS - begin) / 60 )) min"; exit 0; fi
+    settle; say "JOB FAILED after $(( (SECONDS - begin) / 60 )) min"; exit 1
 }
 main
 exit

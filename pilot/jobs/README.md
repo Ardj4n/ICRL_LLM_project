@@ -15,6 +15,12 @@ GPU runs are Renku jobs, not sessions. **One job per experiment**: `bash run_exp
 
 From `python pilot/cost_rule.py`, fitted on all 25 rounds of the bf16 job run (runtime only, [cost_fit](../cost_fit)). With model loading, without installation and download. Rounds 25-49 are extrapolated. Every condition is costed from C1's prompt lengths; C4 assumes 11% of attempts kept. If every round after 24 had an answer cut off as at round 20 of that run, a seed would take about 10-15 minutes more.
 
+## Maximum duration
+
+**Renku stops a job after a maximum duration** with "DeadlineExceeded". The observed limit is **7 h 53 min**: the log of `h6-rl-words` (Renku job `j-ardjan-doc-7104ca4838ab`, 2026-12-04) starts at 12:49:31 (git clone) and gets SIGTERM at 20:42:16 UTC. That is consistent with 8 h from pod creation. The job ended with "SIGNAL RECEIVED: saving what is there", after the SwitchDrive copy of round 48 of W3 seed 2.
+
+**Rule: any job expected to take more than 80% of the limit (6 h 18 min) must be split.** Count setup and model download too: the hours in the table above leave them out, and the download alone took 23 min in h6. Among the jobs above, only `h6-rl-words` breaks the rule at 50 rounds. Split it by seed, or put W2 and W3 in separate jobs, before running it again from scratch. Resuming a killed job is fine: it continues from the last copied round.
+
 ## What a job does
 
 1. **Diagnostics**: stops if there is no GPU or it is too small, no writable SwitchDrive (`fuse.rclone` mount), or under 40 GB free.
@@ -22,7 +28,8 @@ From `python pilot/cost_rule.py`, fitted on all 25 rounds of the bf16 job run (r
 3. **Setup** on the local disk: pinned environment, model at a fixed revision, checksums.
 4. **Resume**: results of an earlier submission are restored from SwitchDrive, and completed runs are skipped. **Submitting the same job again continues it.** Different jobs never write the same run folder, so they can run at the same time. Never submit it twice at the same time: both would write the same folder.
 5. **Run**: after every round, a copy to `<SwitchDrive>/icrl-game24/results/<run>/`, the primary copy, and a `ROUND` line in the log with how many policy answers hit `max_tokens`, that round and in every round so far. Every 5 rounds and at the end, a commit to the branch `results/<run>`, if pushing is possible.
-6. **Exit code** 0 only if the run is completed and the last copy to SwitchDrive worked. If neither the copy nor the push worked, the results are printed in the log as base64.
+6. **Before it ends**, the job waits 5 min: SwitchDrive uploads after the copy returns, and until 2026-12-05 the last copy of every job was lost with the container (the run was left with one round less, or a cut file, and status `running`). The branch was always complete. `python pilot/jobs/check_drive.py` compares every run on SwitchDrive with its branch; `--recover` replaces stale copies of completed runs from the branch and moves the old files to `icrl-game24/stale/`.
+7. **Exit code** 0 only if the run is completed and the last copy to SwitchDrive worked. If neither the copy nor the push worked, the results are printed in the log as base64.
 
 ## Why `env/requirements.txt` holds only uv
 
@@ -35,6 +42,7 @@ The image is built by Renku with a Python version we do not choose. torch and vL
 | `run_experiment.sh` (repository root), `PINNED_COMMIT` | One experiment, everything in one command |
 | `job_entry.sh`, `job_common.sh`, `model_bf16.sh`, `jobs/` | What it calls |
 | `night_test_c1_bf16_seed0.sh` (repository root) | The r25 run, completed. Refuses to start: the code has changed |
+| `check_drive.py` | SwitchDrive against the `results/<run>` branches; `--recover` |
 | `run_queue.sh`, `status.sh`, `queue_*.txt` | Queue in a session (label and model fixed for the 2g.20gb slice) |
 
 ## Checked without a job

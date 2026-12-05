@@ -148,3 +148,9 @@ H4 compares C7 with C1: paired bootstrap over problems (10,000 resamples, seeds 
    - At horizon 50, the declared caveat is added: C7 also explores less in total (31% against 50%).
 
 A bound that is exactly 0 counts as containing 0. With fewer than seeds 0, 1, 2 the result is marked preliminary.
+
+**2026-12-05: Renku jobs have a maximum duration.**
+
+- **Observed**: job `h6-rl-words` (Renku job `j-ardjan-doc-7104ca4838ab`) was stopped by Renku with "DeadlineExceeded". Its log ([pilot/jobs/README.md](pilot/jobs/README.md), "Maximum duration") runs from 12:49:31 (first line, git clone) to 20:42:16 UTC on 2026-12-04 (SIGTERM). That is **7 h 53 min**, so the limit is at least that, which is consistent with 8 h counted from when the pod was created. The kill came in round 49 of the last run, W3 seed 2, after the copy of round 48.
+- **Rule**: a job expected to take more than 80% of the observed limit, i.e. **more than 6 h 18 min** including setup and model download, must be split into several jobs. The expected hours come from [pilot/cost_rule.py](pilot/cost_rule.py), which leaves out installation and download (23 min for h6).
+- **h6-rl-words** (7.3-7.6 h at 50 rounds) breaks the rule. It is not split now: only W3 seed 2 is missing, and resubmitting the same job continues it from round 49.

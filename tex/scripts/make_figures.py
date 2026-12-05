@@ -1,13 +1,15 @@
-"""Figures and numbers for docs/ablations, from attempts.jsonl files.
+"""Figures and numbers for tex/, from attempts.jsonl files.
 
-    python docs/ablations/scripts/make_figures.py RESULTS_DIR
+    python tex/scripts/make_figures.py RESULTS_DIR [FIGURES_DIR]
 
 RESULTS_DIR holds one folder per run (game24_*_<COND>_even_s<SEED>_r50/ with
 attempts.jsonl and run.json), e.g. the SwitchDrive copy or folders exported from the
 results/<run> branches. Incomplete runs are used up to the last round they reached.
+Check the SwitchDrive copy against the branches first: python pilot/jobs/check_drive.py
 
-Writes docs/ablations/figures/<COND>_runmax.pdf, <COND>_perround.pdf and
-docs/ablations/stats/<COND>.tex (LaTeX macros used by the experiment files).
+Writes FIGURES_DIR/<COND>_runmax.pdf, <COND>_perround.pdf (default tex/figures; the PDFs are
+kept on SwitchDrive, icrl-game24/ablations/figures) and tex/stats/<COND>.tex (LaTeX macros
+used by the experiment files).
 Success is the strict checker of pilot/strict_checker.py (imported, not modified).
 Needs matplotlib and numpy.
 """
@@ -21,7 +23,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # leave pilot/ untouched
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent
-ROOT = DOCS.parent.parent
+ROOT = DOCS.parent  # tex/scripts/ -> tex/ -> repository
 sys.path.insert(0, str(ROOT / "pilot"))
 from strict_checker import solved  # noqa: E402
 
@@ -167,15 +169,16 @@ def stats(cond, ref, runs):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     runs = load(sys.argv[1])
-    (DOCS / "figures").mkdir(exist_ok=True)
+    figures = Path(sys.argv[2]) if len(sys.argv) == 3 else DOCS / "figures"
+    figures.mkdir(parents=True, exist_ok=True)
     (DOCS / "stats").mkdir(exist_ok=True)
     ymax = top(runs)
     for cond, ref in COMPARE.items():
-        plot(cond, ref, runs, 0, "Solved at least once (%)", DOCS / "figures" / f"{cond}_runmax.pdf", ymax)
-        plot(cond, ref, runs, 1, "Solved in this round (%)", DOCS / "figures" / f"{cond}_perround.pdf", ymax)
+        plot(cond, ref, runs, 0, "Solved at least once (%)", figures / f"{cond}_runmax.pdf", ymax)
+        plot(cond, ref, runs, 1, "Solved in this round (%)", figures / f"{cond}_perround.pdf", ymax)
         (DOCS / "stats" / f"{cond}.tex").write_text(stats(cond, ref, runs))
         print(cond, {s: len(next(iter(by.values()))) for s, by in runs.get(cond, {}).items()})
 
