@@ -1,0 +1,16 @@
+{
+  "run_id": "attention-heads_qwen3-8b-bf16_C1_even_s012",
+  "status": "completed",
+  "kind": "attention_heads",
+  "started": "2026-12-05T14:30:47",
+  "argv": [
+    "/home/renku/work/ICRL_LLM_project/pilot/attention_heads.py",
+    "--model",
+    "/tmp/game24-models/qwen3-8b",
+    "--out",
+    "/home/renku/work/ICRL_LLM_project/pilot/results/attention-heads_qwen3-8b-bf16_C1_even_s012"
+  ],
+  "git_commit": "9e17c9c3c089f73022eb28bd544bbcfcaee0a95f",
+  "git_dirty": false,
+  "finished": "2026-12-05T14:33:15"
+}

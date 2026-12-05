@@ -1,0 +1,2916 @@
+{
+  "paper": "Appendix C.2, Fig. 16: reward-sensitive heads, authors/analysis/attention_analysis",
+  "model": "/tmp/game24-models/qwen3-8b",
+  "layers": 36,
+  "heads_per_layer": 32,
+  "last_half": "-1 to -18",
+  "alpha": 0.05,
+  "nominal_heads_per_layer": 1.6,
+  "questions": 150,
+  "skipped_questions": [],
+  "trials_per_question": 5,
+  "observations_per_head": 750,
+  "last_half_layers": {
+    "labels": {
+      "heads": 576,
+      "significant": 254,
+      "positive": 41,
+      "negative": 213,
+      "share_significant": 0.4409722222222222
+    },
+    "null": {
+      "heads": 576,
+      "significant": 29,
+      "positive": 26,
+      "negative": 3,
+      "share_significant": 0.050347222222222224
+    }
+  },
+  "all_layers": {
+    "labels": {
+      "heads": 1152,
+      "significant": 694,
+      "positive": 145,
+      "negative": 549,
+      "share_significant": 0.6024305555555556
+    },
+    "null": {
+      "heads": 1152,
+      "significant": 55,
+      "positive": 41,
+      "negative": 14,
+      "share_significant": 0.04774305555555555
+    }
+  },
+  "label_seed": 0,
+  "null_seed": 1,
+  "high_reward_share": 0.5186666666666667,
+  "trial_boundaries_off_by_tokens": {
+    "aligned_questions": 150,
+    "max": 0,
+    "min": 0
+  },
+  "source_runs": {
+    "game24_qwen3-8b-bf16_C1_even_s0_r50": "a730f19c694710fe829bc10d93e7b6a383aaf515",
+    "game24_qwen3-8b-bf16_C1_even_s1_r50": "714b96ee9ca4a5b2b172d3bcf347b2b22f02a69e",
+    "game24_qwen3-8b-bf16_C1_even_s2_r50": "6e7dbf8c7ab2d7eeb95298243de20acf1d9a99ea"
+  },
+  "questions_list": [
+    {
+      "seed": 0,
+      "problem": 900,
+      "question": "4 5 6 10",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 902,
+      "question": "2 5 8 11",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 904,
+      "question": "6 7 8 9",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 906,
+      "question": "1 8 10 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 908,
+      "question": "1 3 5 9",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 910,
+      "question": "4 5 7 9",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 912,
+      "question": "4 6 6 9",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 914,
+      "question": "1 5 10 11",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 916,
+      "question": "2 4 8 9",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 918,
+      "question": "2 2 7 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 920,
+      "question": "1 5 9 13",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 922,
+      "question": "5 5 8 10",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 924,
+      "question": "6 7 8 11",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 926,
+      "question": "3 6 9 12",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 928,
+      "question": "4 7 9 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 930,
+      "question": "2 4 6 7",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 932,
+      "question": "6 6 7 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 934,
+      "question": "5 8 11 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 936,
+      "question": "6 11 12 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 938,
+      "question": "2 7 12 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 940,
+      "question": "3 4 9 13",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 942,
+      "question": "1 2 7 11",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 944,
+      "question": "6 10 12 13",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 946,
+      "question": "1 4 4 11",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 948,
+      "question": "1 2 3 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 950,
+      "question": "1 2 2 9",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 952,
+      "question": "5 10 12 13",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 954,
+      "question": "6 7 10 12",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 956,
+      "question": "3 4 6 8",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 958,
+      "question": "2 3 6 13",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 960,
+      "question": "2 6 8 13",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 962,
+      "question": "1 3 8 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 964,
+      "question": "1 7 10 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 966,
+      "question": "3 3 4 11",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 968,
+      "question": "3 9 10 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 970,
+      "question": "4 4 8 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 972,
+      "question": "1 5 12 12",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 974,
+      "question": "7 7 8 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 976,
+      "question": "3 3 9 12",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 978,
+      "question": "4 10 12 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 980,
+      "question": "3 4 6 6",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 982,
+      "question": "6 8 8 12",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 984,
+      "question": "2 6 7 11",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 986,
+      "question": "1 2 7 12",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 988,
+      "question": "5 5 8 13",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 990,
+      "question": "3 4 8 12",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 992,
+      "question": "2 2 8 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 994,
+      "question": "5 8 10 11",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 996,
+      "question": "2 5 6 6",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 0,
+      "problem": 998,
+      "question": "4 8 11 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 900,
+      "question": "4 5 6 10",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 902,
+      "question": "2 5 8 11",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 904,
+      "question": "6 7 8 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 906,
+      "question": "1 8 10 11",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 908,
+      "question": "1 3 5 9",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 910,
+      "question": "4 5 7 9",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 912,
+      "question": "4 6 6 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 914,
+      "question": "1 5 10 11",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 916,
+      "question": "2 4 8 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 918,
+      "question": "2 2 7 12",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 920,
+      "question": "1 5 9 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 922,
+      "question": "5 5 8 10",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 924,
+      "question": "6 7 8 11",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 926,
+      "question": "3 6 9 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 928,
+      "question": "4 7 9 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 930,
+      "question": "2 4 6 7",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 932,
+      "question": "6 6 7 12",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 934,
+      "question": "5 8 11 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 936,
+      "question": "6 11 12 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 938,
+      "question": "2 7 12 13",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 940,
+      "question": "3 4 9 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 942,
+      "question": "1 2 7 11",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 944,
+      "question": "6 10 12 13",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 946,
+      "question": "1 4 4 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 948,
+      "question": "1 2 3 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 950,
+      "question": "1 2 2 9",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 952,
+      "question": "5 10 12 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 954,
+      "question": "6 7 10 12",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 956,
+      "question": "3 4 6 8",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 958,
+      "question": "2 3 6 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 960,
+      "question": "2 6 8 13",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 962,
+      "question": "1 3 8 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 964,
+      "question": "1 7 10 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 966,
+      "question": "3 3 4 11",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 968,
+      "question": "3 9 10 13",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 970,
+      "question": "4 4 8 12",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 972,
+      "question": "1 5 12 12",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 974,
+      "question": "7 7 8 11",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 976,
+      "question": "3 3 9 12",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 978,
+      "question": "4 10 12 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 980,
+      "question": "3 4 6 6",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 982,
+      "question": "6 8 8 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 984,
+      "question": "2 6 7 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 986,
+      "question": "1 2 7 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 988,
+      "question": "5 5 8 13",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 990,
+      "question": "3 4 8 12",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 992,
+      "question": "2 2 8 9",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 994,
+      "question": "5 8 10 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 996,
+      "question": "2 5 6 6",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "problem": 998,
+      "question": "4 8 11 13",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 900,
+      "question": "4 5 6 10",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 902,
+      "question": "2 5 8 11",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 904,
+      "question": "6 7 8 9",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 906,
+      "question": "1 8 10 11",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 908,
+      "question": "1 3 5 9",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 910,
+      "question": "4 5 7 9",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 912,
+      "question": "4 6 6 9",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 914,
+      "question": "1 5 10 11",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 916,
+      "question": "2 4 8 9",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 918,
+      "question": "2 2 7 12",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 920,
+      "question": "1 5 9 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 922,
+      "question": "5 5 8 10",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 924,
+      "question": "6 7 8 11",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 926,
+      "question": "3 6 9 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 928,
+      "question": "4 7 9 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 930,
+      "question": "2 4 6 7",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 932,
+      "question": "6 6 7 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 934,
+      "question": "5 8 11 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 936,
+      "question": "6 11 12 13",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 938,
+      "question": "2 7 12 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 940,
+      "question": "3 4 9 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 942,
+      "question": "1 2 7 11",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 944,
+      "question": "6 10 12 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 946,
+      "question": "1 4 4 11",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 948,
+      "question": "1 2 3 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 950,
+      "question": "1 2 2 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 952,
+      "question": "5 10 12 13",
+      "test_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 954,
+      "question": "6 7 10 12",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 956,
+      "question": "3 4 6 8",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 958,
+      "question": "2 3 6 13",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 960,
+      "question": "2 6 8 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 962,
+      "question": "1 3 8 13",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 964,
+      "question": "1 7 10 13",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 966,
+      "question": "3 3 4 11",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 968,
+      "question": "3 9 10 13",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 970,
+      "question": "4 4 8 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 972,
+      "question": "1 5 12 12",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 974,
+      "question": "7 7 8 11",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 976,
+      "question": "3 3 9 12",
+      "test_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 978,
+      "question": "4 10 12 13",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        10,
+        1,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 980,
+      "question": "3 4 6 6",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 982,
+      "question": "6 8 8 12",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        10
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 984,
+      "question": "2 6 7 11",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        10,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 986,
+      "question": "1 2 7 12",
+      "test_rewards": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 988,
+      "question": "5 5 8 13",
+      "test_rewards": [
+        10,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 990,
+      "question": "3 4 8 12",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        10,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 992,
+      "question": "2 2 8 9",
+      "test_rewards": [
+        10,
+        10,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 994,
+      "question": "5 8 10 11",
+      "test_rewards": [
+        1,
+        1,
+        1,
+        10,
+        1
+      ],
+      "null_rewards": [
+        1,
+        1,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 996,
+      "question": "2 5 6 6",
+      "test_rewards": [
+        1,
+        10,
+        1,
+        1,
+        1
+      ],
+      "null_rewards": [
+        10,
+        10,
+        1,
+        1,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "problem": 998,
+      "question": "4 8 11 13",
+      "test_rewards": [
+        10,
+        1,
+        10,
+        1,
+        1
+      ],
+      "null_rewards": [
+        1,
+        10,
+        1,
+        1,
+        10
+      ]
+    }
+  ],
+  "model_load_s": 5.3,
+  "forward_s": 126.6,
+  "gpu": "NVIDIA A100 80GB PCIe MIG 3g.40gb",
+  "torch": "2.7.1+cu126",
+  "transformers": "4.54.0",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}
