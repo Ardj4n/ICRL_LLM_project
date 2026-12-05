@@ -154,3 +154,27 @@ A bound that is exactly 0 counts as containing 0. With fewer than seeds 0, 1, 2 
 - **Observed**: job `h6-rl-words` (Renku job `j-ardjan-doc-7104ca4838ab`) was stopped by Renku with "DeadlineExceeded". Its log ([pilot/jobs/README.md](pilot/jobs/README.md), "Maximum duration") runs from 12:49:31 (first line, git clone) to 20:42:16 UTC on 2026-12-04 (SIGTERM). That is **7 h 53 min**, so the limit is at least that, which is consistent with 8 h counted from when the pod was created. The kill came in round 49 of the last run, W3 seed 2, after the copy of round 48.
 - **Rule**: a job expected to take more than 80% of the observed limit, i.e. **more than 6 h 18 min** including setup and model download, must be split into several jobs. The expected hours come from [pilot/cost_rule.py](pilot/cost_rule.py), which leaves out installation and download (23 min for h6).
 - **h6-rl-words** (7.3-7.6 h at 50 rounds) breaks the rule. It is not split now: only W3 seed 2 is missing, and resubmitting the same job continues it from round 49.
+
+**2026-12-05, before the run: Attention heads (reproduction of the paper's Appendix C.2).**
+
+The paper's claim: some attention heads attend more to high-reward attempts in the context than to low-reward ones (Fig. 16). We run the authors' own code ([authors/analysis/attention_analysis](authors/analysis/attention_analysis)) on our Game of 24 attempts: [pilot/attention_heads.py](pilot/attention_heads.py) imports their functions unchanged and replaces only what their scripts hard-code; [pilot/attention_heads_plot.py](pilot/attention_heads_plot.py) is their bar plot. Forward passes only, no generation. Job: `attention-heads`.
+
+What their code does, and so what we do (A = `analyze_all_questions.py`, V = `visualize_qwen3_attention.py`, P = `plot_significant_heads_bar.py`):
+
+- **Trials**: per question, every round's text in order, those under 10 characters left out, the first 5 kept (A:45-51, A:161, A:204). A question with fewer than 5 is skipped (A:193).
+- **Prompt**: only the 5 trials, `<attempt>{text}**Reward**: {r}</attempt>` concatenated (A:101-103), tokenized as is (V:95). No instruction, no demos, no question, no chat template.
+- **Labels**: test rewards drawn 1 or 10 per trial (A:198); baseline all 1 (A:199).
+- **Attention**: eager attention on the target layers (V:137-161); per trial, the row of the trial's own last token, mean over the trial's tokens, reward included (A:83-85). Trial boundaries from each trial tokenized alone (A:56-73); we report whether they match the whole prompt.
+- **Baseline subtraction**: test minus baseline, per trial (A:225).
+- **Statistic**: per head, Pearson r over all questions x trials, significant if p < 0.05, positive if r > 0, otherwise negative (P:22-44, P:73-80); chance line heads x 0.05 (P:93).
+
+Declared deviations:
+
+1. **Model**: Qwen3-8B in bf16, not Qwen3-32B in 4-bit bitsandbytes (A:176-179). Loaded with `device_map=None`, then moved to the GPU: V's default `"auto"` needs `accelerate`, which the pinned environment lacks.
+2. **Task and data**: Game of 24, not creative writing. A question is one problem x seed of C1 (batch A, seeds 0-2, from the `results/<run>` branches): 150 questions, 750 observations per head. The trial text is the policy's answer as the memory shows it.
+3. **Layers**: all 36 layers. The paper's last 32 of 64 becomes the last 18 of 36, reported as primary; all 36 are reported too.
+4. **Seeded labels**: `np.random.seed(0)` before the loop; A draws unseeded.
+5. **Added, not in the paper**: an empirical chance level. Per question, a second label vector (seed 1) that never enters a prompt; the same statistic against it. Its share of significant heads is reported next to the nominal 5%.
+6. **Not done**: the Regret version (H5) and prompts built with C1's own prompt builder (instruction, demos, step rewards). Their code has no such layout; this run reproduces theirs only.
+
+Outputs (branch `results/attention-heads_qwen3-8b-bf16_C1_even_s012` and SwitchDrive): `heads.csv`, `heads_null.csv`, `summary.json`, their per-head JSON files in `per_head_json.tar.gz`, and `attention_heads.pdf` (from `attention_heads_plot.py`, kept with the other figures).
