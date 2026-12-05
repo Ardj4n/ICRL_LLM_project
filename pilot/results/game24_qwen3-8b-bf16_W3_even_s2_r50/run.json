@@ -1,6 +1,6 @@
 {
   "run_id": "game24_qwen3-8b-bf16_W3_even_s2_r50",
-  "status": "running",
+  "status": "completed",
   "dry_run": false,
   "argv": [
     "/home/renku/work/ICRL_LLM_project/pilot/run_game24_pilot.py",
@@ -96,7 +96,7 @@
   "max_model_len": 24000,
   "patched_source_sha256": "6b5e58adb31288b7e69ae521039d298cfc36ae2a4d734b8a57f8791fa75c368c",
   "conditions_sha256": "8d100d35236dd1c16fa6fe1d9cd42880d517294acf3e89e55c3d1897a83c18d0",
-  "git_commit": "3b3a4b17125c3a684f400db47f0c6808aad6dad7",
+  "git_commit": "b344e17d7663ffb44b38997e25bd92793a8aa9b8",
   "git_dirty": false,
   "sessions": [
     {
@@ -108,10 +108,23 @@
         "dirty": false,
         "changed": ""
       }
+    },
+    {
+      "started": "2026-12-05T13:37:15",
+      "start_round": 49,
+      "engine_seed": 49000149,
+      "git": {
+        "commit": "b344e17d7663ffb44b38997e25bd92793a8aa9b8",
+        "dirty": false,
+        "changed": ""
+      }
     }
   ],
   "raw_dir": "pilot/runs/game24_qwen3-8b-bf16_W3_even_s2_r50",
   "authors_file_sha256": "5a382aa1d0ce2105ec4f75750d836ff2d40b3a4917b4723d414bd5f29f92d0f3",
+  "resumed": [
+    "resumed at round 49"
+  ],
   "authors_llm_kwargs": {
     "model": "Qwen/Qwen3-32B",
     "tensor_parallel_size": 2,
@@ -121,9 +134,16 @@
     "model": "/tmp/game24-models/qwen3-8b",
     "tensor_parallel_size": 1,
     "gpu_memory_utilization": 0.9,
-    "seed": 2,
+    "seed": 49000149,
     "disable_log_stats": false,
     "max_model_len": 24000
   },
-  "model_load_s": 53.8
+  "model_load_s": 103.3,
+  "finished": "2026-12-05T13:41:19",
+  "total_seconds": 254.5,
+  "rounds_completed": 50,
+  "last_round_started": 49,
+  "tail_seconds_after_last_generate": 0.96,
+  "metrics_error": null,
+  "raw_output_bytes": 2983182
 }
