@@ -3,7 +3,7 @@
 \input{stats/C6}
 
 \twocolumn[{%
-\section{C6 -- Memory sorted by reward, best last \textmd{\normalsize(in progress)}}\label{exp:C6}
+\section{C6 -- Memory sorted by reward, best last}\label{exp:C6}
 \begin{prompttable}{Ours: C6}
   Demos               & \PaperDemos    & \same \\
   Memory              & \PaperMemory   & \same \\
@@ -24,10 +24,6 @@ changes performance.
 
 \paragraph{What changes.} Only the order of the same past attempts: a stable sort by the
 judge's total, so the best-rewarded attempt sits right before the instruction.
-
-\paragraph{Status.} This run is still in progress: only seed 0 had started when the
-figures were made, so the numbers are not yet comparable with C1 (n/a below). Re-run
-\texttt{scripts/make\_figures.py} when the job ends.
 
 \paragraph{Setup.} \commonsetup
 
