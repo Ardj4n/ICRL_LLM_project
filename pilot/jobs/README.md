@@ -14,6 +14,7 @@ GPU runs are Renku jobs, not sessions. **One job per experiment**: `bash run_exp
 | `h7-oracle` | C8 (extension of 10 Dec: exact oracle, no judge phase) | 0.6 | 1.8-1.9 (about 2.4 h with setup and the final wait) |
 | `attention-heads` | C1's attempts, forward passes only (App. C.2) | | about 2 h in all, measured (150 x 31 s, setup) |
 | `attention-highlight` | 3 examples of `attention-heads`, token-level attention, forward passes only | | about 35 min in all, almost all setup (estimate) |
+| `attention-minimal-pair` | The poster's minimal pair: head (-18, 26), one trial with label 1 and 10, 2 forward passes | | about 35 min in all, almost all setup (estimate) |
 | All | | 12.8-13.2 | 30.4-31.8 |
 
 From `python pilot/cost_rule.py`, fitted on all 25 rounds of the bf16 job run (runtime only, [cost_fit](../cost_fit)). With model loading, without installation and download. Rounds 25-49 are extrapolated. Every condition is costed from C1's prompt lengths; C4 assumes 11% of attempts kept. If every round after 24 had an answer cut off as at round 20 of that run, a seed would take about 10-15 minutes more.
