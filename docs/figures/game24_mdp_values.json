@@ -1,0 +1,342 @@
+{
+ "sources": {
+  "V": "pilot/oracle.py: oracle.reachable (= pilot/judge_quality.py reachable), Fraction states",
+  "24.csv": {
+   "repo": "https://github.com/princeton-nlp/tree-of-thought-llm",
+   "commit": "8050e67d0e3a0fddc424d7fa5801538722a4c4cc",
+   "path": "src/tot/data/24/24.csv",
+   "sha256": "b9f12b3e36d987a3c714c4cef17d89a137d7c59da26532fcfb93b4821d8111b5"
+  },
+  "repo_commit": "9b0aa61a3ce60ed36540da9a6e5561326a2a2d4f"
+ },
+ "example": {
+  "run": "game24_qwen3-8b-bf16_C1_even_s0_r50",
+  "problem": 902,
+  "question": "2 5 8 11",
+  "red": {
+   "round": 0,
+   "mode": "explore",
+   "answer": "**Response** Step1: 11 - 8 = 3 (left: 2 5 3) Step2: 5 - 2 = 3 (left: 3 3) Step3: 3 * 3 = 9 (left: 9) **Answer**: (11 - 8) * (5 - 2) = 9",
+   "first_step": "11 - 8 = 3",
+   "judge_scores": [
+    "0.00",
+    "1.00",
+    "0.00",
+    "0.00"
+   ],
+   "judge_gave_score": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "judge_step1": 0.0,
+   "judge_step1_given": false,
+   "oracle": [
+    [
+     0,
+     "valid, 24 not reachable"
+    ],
+    [
+     0,
+     "valid, 24 not reachable"
+    ],
+    [
+     0,
+     "valid, 24 not reachable"
+    ],
+    [
+     0,
+     "not a strict solution"
+    ]
+   ]
+  },
+  "green": {
+   "round": 3,
+   "mode": "exploit",
+   "answer": "**Response** Step1: 8 / 2 = 4 (left: 4 5 11) Step2: 11 - 5 = 6 (left: 4 6) Step3: 4 * 6 = 24 (left: 24) **Answer**: (8 / 2) * (11 - 5) = 24",
+   "expression": "(8 / 2) * (11 - 5) = 24",
+   "steps": [
+    "8 / 2 = 4",
+    "11 - 5 = 6",
+    "4 * 6 = 24"
+   ],
+   "judge_scores": [
+    "1.00",
+    "3.00",
+    "1.00",
+    "10.00"
+   ],
+   "solved_authors_strict": true,
+   "oracle": [
+    [
+     3,
+     "valid, 24 reachable"
+    ],
+    [
+     3,
+     "valid, 24 reachable"
+    ],
+    [
+     3,
+     "valid, 24 reachable"
+    ],
+    [
+     10,
+     "exactly 24 with the 4 inputs"
+    ]
+   ]
+  }
+ },
+ "tree": {
+  "nodes": {
+   "start": {
+    "state": "2 5 8 11",
+    "V*": 1
+   },
+   "a1": {
+    "state": "4 5 11",
+    "V*": 1
+   },
+   "b1": {
+    "state": "4 6",
+    "V*": 1
+   },
+   "c1": {
+    "state": "24",
+    "V*": 1
+   },
+   "a2": {
+    "state": "2 3 5",
+    "V*": 0
+   },
+   "a3": {
+    "state": "7 8 11",
+    "V*": 0
+   },
+   "b2": {
+    "state": "9 11",
+    "V*": 0
+   },
+   "c2": {
+    "state": "10",
+    "V*": 0
+   }
+  },
+  "edges": [
+   {
+    "from": "2 5 8 11",
+    "to": "4 5 11",
+    "move": "8 / 2 = 4",
+    "kind": "green"
+   },
+   {
+    "from": "4 5 11",
+    "to": "4 6",
+    "move": "11 - 5 = 6",
+    "kind": "green"
+   },
+   {
+    "from": "4 6",
+    "to": "24",
+    "move": "4 * 6 = 24",
+    "kind": "green"
+   },
+   {
+    "from": "2 5 8 11",
+    "to": "2 3 5",
+    "move": "11 - 8 = 3",
+    "kind": "red"
+   },
+   {
+    "from": "2 5 8 11",
+    "to": "7 8 11",
+    "move": "2 + 5 = 7",
+    "kind": "other"
+   },
+   {
+    "from": "4 5 11",
+    "to": "9 11",
+    "move": "4 + 5 = 9",
+    "kind": "other"
+   },
+   {
+    "from": "4 6",
+    "to": "10",
+    "move": "4 + 6 = 10",
+    "kind": "other"
+   }
+  ],
+  "matches_listed_nodes": true
+ },
+ "moves": {
+  "definition": "as oracle.reachable enumerates them: unordered pairs of positions x the 6 results a+b, a-b, b-a, a*b, a/b, b/a; equal results of one pair merged (a set), division by 0 dropped. The oracle's check accepts the same steps written 'x op y = z' for any order of the pair.",
+  "per_state": {
+   "2 5 8 11": {
+    "moves": 36,
+    "distinct_successors": 36,
+    "shown": 3,
+    "more": 33
+   },
+   "4 5 11": {
+    "moves": 18,
+    "distinct_successors": 18,
+    "shown": 2,
+    "more": 16
+   },
+   "4 6": {
+    "moves": 6,
+    "distinct_successors": 6,
+    "shown": 2,
+    "more": 4
+   }
+  }
+ },
+ "states": {
+  "definition": "distinct multisets reachable by moves from the start set(s), start and 1-number states included; a state shared by several problems counted once",
+  "one_problem": {
+   "start": "2 5 8 11",
+   "states": 1292,
+   "by_size": {
+    "4": 1,
+    "3": 36,
+    "2": 367,
+    "1": 888
+   }
+  },
+  "batch_A": {
+   "problems": 50,
+   "rows": "900, 902, ..., 998",
+   "states": 19034
+  },
+  "all_1_13": {
+   "starting_sets": 1820,
+   "states": 116876,
+   "solvable": 1362,
+   "max_moves": 36
+  },
+  "csv": {
+   "rows": 1362,
+   "distinct_sets": 1362,
+   "equals_solvable_sets": true,
+   "solvable_not_in_csv": 0,
+   "csv_not_solvable": 0
+  }
+ },
+ "oracle_rule": {
+  "source": "pilot/oracle.py, check() and apply_step()",
+  "valid_step": "'Step k: x op y = z (left: ...)', one operation on two different numbers of the current state, z its exact value (numbers written with a decimal point: within 0.01), and the 'left' numbers equal to the true remaining numbers",
+  "step_score": "valid: 3 if 24 is still reachable (V* = 1), else 0",
+  "after_invalid": "a missing or invalid step scores 0 and so does every later step",
+  "answer_score": "10 if the answer is exactly 24 with the 4 inputs each used once (strict_checker.solved), else 0",
+  "scale": [
+   3,
+   10,
+   19
+  ]
+ },
+ "judge": {
+  "runs": [
+   "game24_qwen3-8b-bf16_C1_even_s0_r50",
+   "game24_qwen3-8b-bf16_C1_even_s1_r50",
+   "game24_qwen3-8b-bf16_C1_even_s2_r50"
+  ],
+  "judge_max_tokens": 1024,
+  "judge_replies": 30000,
+  "judge_cut": {
+   "n": 3133,
+   "share": 0.10443333333333334,
+   "source": "rounds.jsonl, judge rows: sum finish_length / sum n_prompts, C1 runs"
+  },
+  "no_score": {
+   "overall": 0.10426666666666666,
+   "step1": 0.2444,
+   "step1_n": 1833,
+   "attempts": 7500,
+   "source": "attempts.jsonl judge_gave_score (no '**Answer**: <integer>', counted as 0 by the authors' parser); equals docs/oracle_vs_judge.json C1 counts.missing"
+  },
+  "judge_cut_step1": null,
+  "judge_cut_step1_note": "not recorded: rounds.jsonl has the cut count per round, not per reply; the figure shows the step-1 share of replies with no score, which is the cut replies and the few that finished without a score (3133 cut, 3128 without a score, all positions)",
+  "agreement_C1": {
+   "1": 0.9311042200350546,
+   "2": 0.8649049480922206,
+   "3": 0.9654846973169745,
+   "pooled": 0.9204979551480832
+  },
+  "agreement_source": "docs/oracle_vs_judge.json, C1 (seeds 0-2, r50): judge score > 0 against 24 reachable from the step's '(left: ...)' numbers (judge_quality.reachable); attempts with three readable steps",
+  "agreement_conditions": [
+   "C1",
+   "C2",
+   "C4",
+   "C6",
+   "C7",
+   "W1",
+   "W2",
+   "W3"
+  ],
+  "agreement_range_per_step": [
+   0.8531317494600432,
+   0.9847061980144889
+  ],
+  "agreement_range_pooled": [
+   0.908207343412527,
+   0.955247119533787
+  ],
+  "judge_seconds_per_round": 47.176606666666665,
+  "judge_calls_per_round": 200.0,
+  "judge_seconds_source": "rounds.jsonl, judge rows: mean 'seconds' (wall time of the judge's generate call, one per round), C1 runs, 150 rounds",
+  "per_run": {
+   "game24_qwen3-8b-bf16_C1_even_s0_r50": {
+    "judge_seconds_mean": 48.22554,
+    "judge_cut": 0.1021
+   },
+   "game24_qwen3-8b-bf16_C1_even_s1_r50": {
+    "judge_seconds_mean": 47.79966,
+    "judge_cut": 0.1044
+   },
+   "game24_qwen3-8b-bf16_C1_even_s2_r50": {
+    "judge_seconds_mean": 45.50462,
+    "judge_cut": 0.1068
+   }
+  }
+ },
+ "oracle_time": {
+  "attempts": 2500,
+  "rounds": 50,
+  "seconds": 0.292407877000187,
+  "ms_per_round": 5.84815754000374,
+  "source": "game24_qwen3-8b-bf16_C1_even_s0_r50, oracle.scores on every attempt, cache cleared first, measured here"
+ },
+ "draft_differences": [
+  {
+   "value": "states, one problem",
+   "draft": 378,
+   "new": 1292
+  },
+  {
+   "value": "judge cut, overall",
+   "draft": "about 1 in 10",
+   "new": "10.4%"
+  },
+  {
+   "value": "judge cut, step 1",
+   "draft": "1 in 4",
+   "new": "not recorded; no score at step 1: 24.4%"
+  },
+  {
+   "value": "step agreement",
+   "draft": "86-97%",
+   "new": "C1 93.1, 86.5, 96.5% (steps 1-3), pooled 92.0%; all judged conditions, per step 85.3-98.5%"
+  },
+  {
+   "value": "judge seconds per round",
+   "draft": "about 45",
+   "new": "47.2"
+  },
+  {
+   "value": "oracle time",
+   "draft": "milliseconds on a CPU",
+   "new": "6 ms per round of 50 attempts"
+  }
+ ]
+}
