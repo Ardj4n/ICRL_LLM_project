@@ -37,10 +37,10 @@ ROUNDS, PRIMARY = 50, 25
 RESAMPLES = 10_000
 # Comparator of each condition (PROTOCOL_GAME24.md: H6 compares W3 with W2 only).
 COMPARE = {"C1": None, "C2": "C1", "C3": "C1", "C4": "C1", "C5": "C1", "C6": "C1",
-           "C7": "C1", "W1": "C1", "W2": "C1", "W3": "W2"}
+           "C7": "C1", "W1": "C1", "W2": "C1", "W3": "W2", "C8": "C1"}  # C8: extension of 2026-12-10, H7
 NAMES = {"C1": "All (reference)", "C2": "Last 3", "C3": "None", "C4": "Successes only",
          "C5": "Rewards removed", "C6": "Sorted, best last", "C7": "Epsilon-greedy",
-         "W1": "Regret", "W2": "Autonomous", "W3": "Autonomous, neutral"}
+         "W1": "Regret", "W2": "Autonomous", "W3": "Autonomous, neutral", "C8": "Exact oracle"}
 
 # Chart ink: comparator recedes in neutral gray, the condition takes categorical slot 1.
 BLUE, GRAY = "#257de0", "#8c8c8c"

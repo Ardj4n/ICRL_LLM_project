@@ -1,0 +1,46 @@
+\documentclass[main.tex]{subfiles}
+\begin{document}
+\input{stats/C8}
+
+\twocolumn[{%
+\section{C8 -- Exact oracle instead of the self-judge}\label{exp:C8}
+\begin{prompttable}{Ours: C8}
+  Demos               & \PaperDemos    & \same \\
+  Memory              & \PaperMemory   & \same \\
+  Memory order        & \PaperOrder    & \same \\
+  Each past attempt   & \PaperRender   & \same{} rendering; \chg{the values come from the oracle}: each step
+                                           3 or 0 (never 1), the answer 10 or 0, total 0--19 \\
+  Schedule            & \PaperSchedule & \same \\
+  Instruction, explore & \PaperExplore & \same \\
+  Instruction, exploit & \PaperExploit & \same \\
+  Judge               & \PaperJudge    & \chg{No LLM call: an exact oracle} (\texttt{pilot/oracle.py}). A step
+                        scores 3 if it is one valid operation on numbers still left, with the exact result
+                        and the true \texttt{left} numbers, and 24 is still reachable; else 0, and every
+                        later step 0. Answer: 10 if exactly 24 with the 4 inputs (the strict checker), else 0 \\
+\end{prompttable}
+\tablenote
+\vspace{1.2em}}]
+
+\paragraph{Hypothesis (H7, external feedback).} An extension, added on 10 December after
+the results of C1--C7 and W1--W3 were seen and before any C8 code or run; it is reported
+apart from H1--H6. The paper suggests that the ceiling with self-evaluation is lower than
+with external feedback. H7: C8 $\geq$ C1. Refuted if the whole interval is below 0.
+
+\paragraph{What changes.} Only the reward values. The authors' code still builds the four
+judge prompts per attempt; each is answered with the oracle's score, so the authors'
+parser, totals and rendering are used unchanged, and C8's prompts differ from C1's only in
+the numbers after \texttt{Reward}. Declared: the oracle never gives 1 (``likely''); it is
+stricter on steps than the judge's rubric (it also checks the arithmetic and the
+\texttt{left} numbers); its answer score is the success metric itself, so the policy is
+shown exactly what is measured.
+
+\paragraph{Setup.} \commonsetup{} In C8 the judge is replaced as above.
+
+\paragraph{Runs.} Seeds: \StatSeeds.
+
+\paragraph{Result.} Share of problems solved at least once, C8 against C1:
+\resulttable{C8}{C1}
+
+\plots{C8}
+
+\end{document}
