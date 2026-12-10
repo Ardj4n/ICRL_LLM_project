@@ -27,6 +27,7 @@ CONDITIONS = {
     "C1": (lambda r: r, True), "C2": (lambda r: min(r, 3), True), "C3": (lambda r: 0, False),
     "C4": (lambda r: KEPT_BY_C4 * r, True), "C5": (lambda r: r, False), "C6": (lambda r: r, True),
     "C7": (lambda r: r, True), "W1": (lambda r: r, True), "W2": (lambda r: r, True), "W3": (lambda r: r, True),
+    "C8": (lambda r: r, False),  # extension of 2026-12-10: no judge phase; not in the queue of the R rule (PARTS)
 }
 PARTS = [("C1 (shared reference)", ["C1"]), ("H1 = C2 + C3", ["C2", "C3"]), ("H2 = C4 + C5", ["C4", "C5"]),
          ("H3 = C6", ["C6"]), ("H4 = C7", ["C7"]), ("H5 = W1", ["W1"]), ("H6 = W2 + W3", ["W2", "W3"])]
@@ -34,7 +35,7 @@ PARTS = [("C1 (shared reference)", ["C1"]), ("H1 = C2 + C3", ["C2", "C3"]), ("H2
 
 # The jobs, pilot/jobs/jobs/*.sh
 EXPERIMENTS = {"c1-reference": ["C1"], "h1-memory": ["C2", "C3"], "h2-rewards": ["C4", "C5"], "h3-order": ["C6"],
-               "h4-epsilon": ["C7"], "h5-regret": ["W1"], "h6-rl-words": ["W2", "W3"]}
+               "h4-epsilon": ["C7"], "h5-regret": ["W1"], "h6-rl-words": ["W2", "W3"], "h7-oracle": ["C8"]}
 
 
 def load(path, fit_rounds):
@@ -95,7 +96,7 @@ def queue_hours(model, rounds):
     for name, members in PARTS:
         each = [condition_hours(model, c, rounds) for c in members]
         rows.append((name, SEEDS * sum(x[0] for x in each), SEEDS * sum(x[1] for x in each)))
-    runs = len(CONDITIONS) * SEEDS
+    runs = sum(len(members) for _, members in PARTS) * SEEDS  # the queue of 2 December, without later extensions
     load_hours = runs * model["load"] / 3600
     rows.append((f"Model loading ({runs} runs)", load_hours, load_hours))
     rows.append(("Total", sum(r[1] for r in rows), sum(r[2] for r in rows)))

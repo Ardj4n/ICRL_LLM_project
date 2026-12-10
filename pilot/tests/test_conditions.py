@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pilot"))
 import conditions  # noqa: E402
+import oracle  # noqa: E402
 import patches  # noqa: E402
 
 RUNS = ROOT / "pilot" / "runs"
@@ -126,6 +127,28 @@ def main():
     assert checked and odd
     print(f"ok  W1 transforms every value ({checked} checked, {odd} out of range); nothing else changes")
 
+    def masked(prompt):
+        return TOTAL_TAG.sub("**Reward**: T. \n", REWARD_TAG.sub("<Reward: x>", prompt))
+    assert (EXAMPLES / "C8.txt").read_text(encoding="utf-8") != (EXAMPLES / "C1.txt").read_text(encoding="utf-8")
+    assert masked(P["C8"][0][2]) == masked(P["C1"][0][2])
+    differ = 0
+    for a, b in zip(flat["C1"], flat["C8"]):
+        assert masked(a) == masked(b)
+        differ += a != b
+    c8 = rows(small["C8"])
+    for r in c8:
+        assert [float(x) for x in r["scores"]] == oracle.scores(r["answer"], r["question"]), r
+        assert float(r["total"]) == sum(oracle.scores(r["answer"], r["question"]))
+        assert r["judged"] is False and r["oracle"] is True
+        assert set(r) - set(rows(small["C1"])[0]) == {"oracle"}
+    shown = [float(x) for p in flat["C8"] for x in REWARD_TAG.findall(split(p)[1])]
+    assert shown and set(shown) <= {0.0, 3.0, 10.0} and 1.0 not in shown
+    judge_rows = [json.loads(line) for line in (small["C8"] / "results" / "rounds.jsonl").read_text().splitlines()
+                  if json.loads(line)["phase"] == "judge"]
+    assert len(judge_rows) == 3 and all(j["oracle"] and j["skipped"] for j in judge_rows)
+    print(f"ok  C8 differs from C1 in the reward values only ({differ} of {len(flat['C1'])} prompts differ), "
+          f"its scores are the oracle's, records judged false and oracle true")
+
     for a, b in zip(flat["W2"], flat["W3"]):
         assert not re.search(r"(?i)explor|exploit", b)
         assert b == a.replace("exploration or exploitation", "Option A or Option B").replace("For exploration,", "For Option A,").replace("For exploitation,", "For Option B,")
@@ -188,7 +211,7 @@ def main():
         resume(c, 6, "tiny", f"TC_res_{c}", by_round=False)
         assert rows(folder) == reference, c
         assert json.loads(info.read_text())["resumed"] == ["resumed at round 3"]
-        assert all(r["judged"] == (c not in patches.NO_JUDGE) for r in reference)
+        assert all(r["judged"] == (c not in patches.NO_JUDGE | patches.ORACLE) for r in reference)
     print(f"ok  resume reproduces the records exactly: {', '.join(NAMES)}")
     for folder in RUNS.glob("TC_*"):
         shutil.rmtree(folder)

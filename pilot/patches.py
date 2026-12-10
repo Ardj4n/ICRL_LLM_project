@@ -32,6 +32,7 @@ AUTONOMOUS = [("\nICRL = 1\n", "\nICRL = 0\n"),
 CONDITIONS = {
     # These differ from C1 in a hook only (conditions.py).
     "C1": [], "C2": [], "C3": [], "C4": [], "C6": [], "C7": [],
+    "C8": [],  # the judge's replies come from the oracle (run_game24_pilot.py, ORACLE below); the source is C1's
     "C5": [(f'f"{tag} Step"', 'f"Step"') for tag in TAGS[:2]]
     + [(f'f"{TAGS[2]} **Answer**"', 'f"**Answer**"'),
        (TOTAL, 'prompt += "\\n"\n                            \n')],
@@ -54,6 +55,8 @@ CONDITIONS = {
 }
 # Not used by these: the judge's scores never reach the policy.
 NO_JUDGE = {"C3", "C5"}
+# No LLM judge: the exact oracle (oracle.py) answers the authors' judge prompts (PROTOCOL_GAME24.md, 2026-12-10).
+ORACLE = {"C8"}
 
 
 def patched_source(source, condition):

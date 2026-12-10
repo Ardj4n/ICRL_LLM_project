@@ -18,7 +18,8 @@ def record(entry, problem, question, run, hook_log, raw_text, finish):
         "mode": hook_log["mode"], "memory_len": hook_log["memory_len"],
         "answer": entry["model_answer"],
         "scores": entry["gpt_eval_reward_list"], "total": entry["gpt_eval_return"],
-        "judged": run["method"] != "best-of-n" and not run["judge_skipped"],  # otherwise the scores are placeholders
+        # judged: scores from the LLM judge; otherwise placeholders, or the oracle's (C8)
+        "judged": run["method"] != "best-of-n" and not run["judge_skipped"] and not run.get("oracle"),
         "judge_gave_score": [bool(SCORE.search(t)) for t in entry["gpt_eval_response"]],
         "accuracy_reward": entry["accuracy_reward"], "format_reward": entry["format_reward"],
         "solved_authors_strict": float(entry["accuracy_reward"]) == 0 and float(entry["format_reward"]) == 0,
@@ -26,6 +27,7 @@ def record(entry, problem, question, run, hook_log, raw_text, finish):
         "finish": finish,
         # The raw text matters only when the answer could not be read from it.
         "raw": raw_text if not entry["model_answer"].strip() else None,
+        **({"oracle": True} if run.get("oracle") else {}),
     }
 
 

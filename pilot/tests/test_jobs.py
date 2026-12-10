@@ -19,7 +19,7 @@ import conditions  # noqa: E402
 import cost_rule  # noqa: E402
 
 EXPECTED = {"c1-reference": ["C1"], "h1-memory": ["C2", "C3"], "h2-rewards": ["C4", "C5"], "h3-order": ["C6"],
-            "h4-epsilon": ["C7"], "h5-regret": ["W1"], "h6-rl-words": ["W2", "W3"]}
+            "h4-epsilon": ["C7"], "h5-regret": ["W1"], "h6-rl-words": ["W2", "W3"], "h7-oracle": ["C8"]}
 
 
 def sh(command, cwd=ROOT):
@@ -41,10 +41,10 @@ for job, members in EXPECTED.items():
     for row in rows:
         assert row[4] not in seen, f"{row[4]}: in {job} and in {seen[row[4]]}"
         seen[row[4]] = job
-assert len(seen) == 30
+assert len(seen) == 33
 for row in folders("c1-bf16-seed0"):
     assert row[4] not in seen and row[4].endswith("_s0_r25")  # the check run keeps its own folder
-print("ok  7 jobs, 30 runs, no run folder in two jobs, none of them the r25 run's")
+print("ok  8 jobs, 33 runs, no run folder in two jobs, none of them the r25 run's")
 
 # C7: rounds 0-24 explore exactly as a 25-round run would.
 h = conditions.Hooks("C7", 0, min(50, conditions.PRIMARY_ROUNDS))

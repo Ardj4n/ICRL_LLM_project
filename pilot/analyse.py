@@ -18,11 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from strict_checker import evaluate, expression_of, solved  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "W1", "W2", "W3"]
+ORDER = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "W1", "W2", "W3", "C8"]  # C8: extension of 2026-12-10
 NAMES = {"C1": "All (reference)", "C2": "Last 3", "C3": "None", "C4": "Successes only", "C5": "Rewards removed",
          "C6": "Sorted, best last", "C7": "Epsilon-greedy", "W1": "Regret", "W2": "Autonomous",
-         "W3": "Autonomous, neutral"}
-COMPARE = [(c, "C1") for c in ORDER[1:8]] + [("W3", "W2")]  # H6 is W3 against W2 only
+         "W3": "Autonomous, neutral", "C8": "Exact oracle"}
+COMPARE = [(c, "C1") for c in ORDER[1:8]] + [("W3", "W2"), ("C8", "C1")]  # H6 is W3 against W2 only; H7 C8 against C1
 RESAMPLES = 10_000
 PERMUTATIONS = 100
 STEP1 = re.compile(r"Step\s*1\s*:(.*?)(?:\(left|Step\s*2)", re.S)

@@ -35,6 +35,7 @@ ROOT = PILOT.parent
 sys.path.insert(0, str(PILOT))
 import attempts  # noqa: E402
 import conditions  # noqa: E402
+import oracle  # noqa: E402
 import patches  # noqa: E402
 import probe_system  # noqa: E402
 
@@ -46,6 +47,7 @@ KV_POLL_SECONDS = 5
 GPU_FIELDS = ["index", "utilization.gpu", "memory.used", "memory.total", "power.draw", "temperature.gpu"]
 THROTTLE_FIELD = "clocks_throttle_reasons.active"
 JUDGE_PROMPTS = ("first step", "second step", "third step", "solution")  # the authors' order
+ANSWER_TAG = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)  # the authors' parse of the policy's reply (icrl:259-265)
 
 
 class BudgetReached(Exception):
@@ -126,6 +128,7 @@ class Recorder:
         self.file = builtins.open(path, mode)
         self.generations = builtins.open(raw_dir / "generations.log", mode)  # .log: not in raw_bytes
         self.last_policy = []
+        self.questions = []  # in the order of the authors' samples, for the oracle (C8)
         self.prompts_dir = prompts_dir
         self.prompts_cleared = start_round > 0  # a resumed run keeps its earlier prompts
         self.run_id = run_id
@@ -224,6 +227,34 @@ class InstrumentedLLM:
         })
         return [types.SimpleNamespace(outputs=[types.SimpleNamespace(text="")]) for _ in prompts]
 
+    def _oracle_judge(self, prompts, sampling_params):
+        """C8: the authors' 4 judge prompts per attempt are answered by the exact oracle, as '**Answer**: <score>',
+        which the authors' parser reads like a judge's reply. Each group is checked to be the attempt's own."""
+        rec = self.recorder
+        begin = time.monotonic()
+        group = len(JUDGE_PROMPTS)
+        assert len(prompts) == group * len(rec.last_policy) == group * len(rec.questions), "judge prompts and attempts differ"
+        texts = []
+        for k, ((raw, _), question) in enumerate(zip(rec.last_policy, rec.questions)):
+            assert f"four numbers, {question}, the first step" in prompts[group * k], "judge prompts out of order"
+            found = ANSWER_TAG.findall(raw)
+            texts += [f"**Answer**: {score}" for score in oracle.scores(found[0] if found else "", question)]
+        for i, (prompt, text) in enumerate(zip(prompts, texts)):
+            rec.generations.write(json.dumps({"round": rec.round, "phase": "judge", "i": i, "finish": "oracle", "text": text}) + "\n")
+            rec.save_prompt("judge", i, "oracle", prompt, text)
+        rec.generations.flush()
+        rec.last_end = time.monotonic()
+        rec.write({
+            "round": rec.round, "phase": "judge", "skipped": True, "oracle": True,
+            "elapsed_s": round(rec.last_end - rec.start, 2), "seconds": round(rec.last_end - begin, 3),
+            "gap_before_s": None, "n_prompts": len(prompts), "max_tokens": sampling_params.max_tokens,
+            "prompt_tokens_sum": 0, "prompt_tokens_max": 0, "gen_tokens_sum": 0, "gen_tokens_max": 0,
+            "gen_tok_per_s": None, "finish_length": 0, "finish_stop": 0, "preemptions": 0, "kv_cache_peak": None,
+            "peak_rss_gb": None, "raw_output_bytes": rec.raw_bytes(),
+        })
+        progress(f"round {rec.round}: oracle {rec.last_end - begin:.1f}s, elapsed {(rec.last_end - rec.start) / 60:.1f} min")
+        return [types.SimpleNamespace(outputs=[types.SimpleNamespace(text=t)]) for t in texts]
+
     def generate(self, prompts, sampling_params, **kwargs):
         rec = self.recorder
         # The authors use temperature 0.6 for the policy and 0.0 for the judge.
@@ -238,6 +269,8 @@ class InstrumentedLLM:
             sampling_params.max_tokens = self.args.judge_max_tokens
         if phase == "judge" and self.args.condition in patches.NO_JUDGE:
             return self._skip_judge(prompts, sampling_params)
+        if phase == "judge" and self.args.condition in patches.ORACLE:
+            return self._oracle_judge(prompts, sampling_params)
         prompts = self._format_prompts(prompts, phase)
 
         begin = time.monotonic()
@@ -482,6 +515,7 @@ def main():
         "judge_max_tokens": args.judge_max_tokens,
         "condition": args.condition,
         "judge_skipped": args.condition in patches.NO_JUDGE,
+        "oracle": args.condition in patches.ORACLE,  # the judge's scores come from oracle.py
         "epsilon_rounds": min(args.rounds, conditions.PRIMARY_ROUNDS),  # C7 only; rounds 0-24 do not depend on --rounds
         "problems": args.problems,
         "problem_indices": problems,
@@ -530,6 +564,7 @@ def main():
 
                 def restore(samples):
                     questions.update(zip(problems, (s["question"] for s in samples)))
+                    recorder.questions = [s["question"] for s in samples]
                     hooks.problem_of.update((q, p) for p, q in questions.items())
                     assert len(hooks.problem_of) == len(problems), "two problems have the same numbers"
                     attempts.restore_memory(samples, complete)
