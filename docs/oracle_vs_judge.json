@@ -1,0 +1,4595 @@
+{
+ "conditions": {
+  "C1": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 63,
+    "empty_answer_total": 275.0,
+    "policy_cut": 33,
+    "judge_replies": 30000,
+    "judge_cut": 3133,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7417,
+    "step": {
+     "1": {
+      "reach_n": 3167,
+      "reach_pos": 2753,
+      "unreach_n": 4250,
+      "unreach_zero": 4153,
+      "score3_n": 1641,
+      "score3_reach": 1601,
+      "score1_n": 1209,
+      "score1_reach": 1152
+     },
+     "2": {
+      "reach_n": 1556,
+      "reach_pos": 1227,
+      "unreach_n": 5861,
+      "unreach_zero": 5188,
+      "score3_n": 751,
+      "score3_reach": 498,
+      "score1_n": 1149,
+      "score1_reach": 729
+     },
+     "3": {
+      "reach_n": 1540,
+      "reach_pos": 1330,
+      "unreach_n": 5877,
+      "unreach_zero": 5831,
+      "score3_n": 970,
+      "score3_reach": 944,
+      "score1_n": 406,
+      "score1_reach": 386
+     }
+    },
+    "missing": {
+     "1": 1833,
+     "2": 1119,
+     "3": 151,
+     "4": 25
+    },
+    "missing_reachable": {
+     "1": 68,
+     "2": 151,
+     "3": 2
+    },
+    "valid_not_24": 4731,
+    "valid_not_24_judged_10": 3,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 5,
+    "expr_other_operator": 3,
+    "render_empty": 63,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 1228,
+     "10_unsolved": 55,
+     "0_solved": 134,
+     "0_unsolved": 6083,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 3,
+    "answer_10_unsolved_empty": 21,
+    "strict_solved": 1362,
+    "authors_solved": 1362,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9311042200350546,
+     "2": 0.8649049480922206,
+     "3": 0.9654846973169745,
+     "pooled": 0.9204979551480832
+    },
+    "step_balanced_accuracy": 0.898399110685401,
+    "step_recall_reachable": 0.8478365000798339,
+    "step_specificity_unreachable": 0.9489617212909682,
+    "sure_correct": 0.905116002379536,
+    "sure_n": 3362,
+    "likely_reachable": 0.8201881331403763,
+    "missing": {
+     "1": 0.2444,
+     "2": 0.1492,
+     "3": 0.020133333333333333,
+     "4": 0.0033333333333333335
+    },
+    "answer_precision": 0.9571317225253313,
+    "answer_recall": 0.9016152716593245,
+    "policy_cut": 0.0044,
+    "judge_cut": 0.10443333333333334,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "C2": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 13,
+    "empty_answer_total": 82.0,
+    "policy_cut": 0,
+    "judge_replies": 30000,
+    "judge_cut": 3639,
+    "memory_len_sum": 21600,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7454,
+    "step": {
+     "1": {
+      "reach_n": 2457,
+      "reach_pos": 2101,
+      "unreach_n": 4997,
+      "unreach_zero": 4938,
+      "score3_n": 1202,
+      "score3_reach": 1174,
+      "score1_n": 958,
+      "score1_reach": 927
+     },
+     "2": {
+      "reach_n": 860,
+      "reach_pos": 568,
+      "unreach_n": 6594,
+      "unreach_zero": 5961,
+      "score3_n": 469,
+      "score3_reach": 233,
+      "score1_n": 732,
+      "score1_reach": 335
+     },
+     "3": {
+      "reach_n": 842,
+      "reach_pos": 793,
+      "unreach_n": 6612,
+      "unreach_zero": 6547,
+      "score3_n": 573,
+      "score3_reach": 536,
+      "score1_n": 285,
+      "score1_reach": 257
+     }
+    },
+    "missing": {
+     "1": 2157,
+     "2": 1264,
+     "3": 177,
+     "4": 6
+    },
+    "missing_reachable": {
+     "1": 40,
+     "2": 111,
+     "3": 0
+    },
+    "valid_not_24": 5124,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 1,
+    "expr_other_operator": 0,
+    "render_empty": 13,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 671,
+     "10_unsolved": 35,
+     "0_solved": 120,
+     "0_unsolved": 6674,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 7,
+    "strict_solved": 791,
+    "authors_solved": 791,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9443251945264287,
+     "2": 0.8759055540649315,
+     "3": 0.9847061980144889,
+     "pooled": 0.9349789822019497
+    },
+    "step_balanced_accuracy": 0.895412542872766,
+    "step_recall_reachable": 0.8324116374128396,
+    "step_specificity_unreachable": 0.9584134483326924,
+    "sure_correct": 0.8658645276292335,
+    "sure_n": 2244,
+    "likely_reachable": 0.769113924050633,
+    "missing": {
+     "1": 0.2876,
+     "2": 0.16853333333333334,
+     "3": 0.0236,
+     "4": 0.0008
+    },
+    "answer_precision": 0.9504249291784702,
+    "answer_recall": 0.8482932996207333,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1213,
+    "memory_len_mean": 2.88,
+    "memory_empty": 0.02
+   }
+  },
+  "C3": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": false,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 0,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 0,
+    "memory_len_n": 7500,
+    "memory_empty": 7500,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 0,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 302,
+    "authors_solved": 302,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0,
+    "judge_cut": null,
+    "memory_len_mean": 0.0,
+    "memory_empty": 1.0
+   }
+  },
+  "C4": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 6,
+    "empty_answer_total": 24.0,
+    "policy_cut": 0,
+    "judge_replies": 30000,
+    "judge_cut": 4301,
+    "memory_len_sum": 2619,
+    "memory_len_n": 7500,
+    "memory_empty": 7022,
+    "steps_attempts_checked": 7493,
+    "step": {
+     "1": {
+      "reach_n": 2075,
+      "reach_pos": 1937,
+      "unreach_n": 5418,
+      "unreach_zero": 5352,
+      "score3_n": 1143,
+      "score3_reach": 1091,
+      "score1_n": 860,
+      "score1_reach": 846
+     },
+     "2": {
+      "reach_n": 119,
+      "reach_pos": 76,
+      "unreach_n": 7374,
+      "unreach_zero": 6770,
+      "score3_n": 277,
+      "score3_reach": 34,
+      "score1_n": 403,
+      "score1_reach": 42
+     },
+     "3": {
+      "reach_n": 104,
+      "reach_pos": 102,
+      "unreach_n": 7389,
+      "unreach_zero": 7236,
+      "score3_n": 190,
+      "score3_reach": 94,
+      "score1_n": 65,
+      "score1_reach": 8
+     }
+    },
+    "missing": {
+     "1": 2415,
+     "2": 1435,
+     "3": 446,
+     "4": 4
+    },
+    "missing_reachable": {
+     "1": 9,
+     "2": 17,
+     "3": 0
+    },
+    "valid_not_24": 5860,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 6,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 104,
+     "10_unsolved": 13,
+     "0_solved": 0,
+     "0_unsolved": 7383,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 2,
+    "strict_solved": 104,
+    "authors_solved": 104,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9727745896169758,
+     "2": 0.9136527425597224,
+     "3": 0.979314026424663,
+     "pooled": 0.955247119533787
+    },
+    "step_balanced_accuracy": 0.9397923013438564,
+    "step_recall_reachable": 0.9203655352480418,
+    "step_specificity_unreachable": 0.959219067439671,
+    "sure_correct": 0.7571428571428571,
+    "sure_n": 1610,
+    "likely_reachable": 0.6746987951807228,
+    "missing": {
+     "1": 0.322,
+     "2": 0.19133333333333333,
+     "3": 0.05946666666666667,
+     "4": 0.0005333333333333334
+    },
+    "answer_precision": 0.8888888888888888,
+    "answer_recall": 1.0,
+    "policy_cut": 0.0,
+    "judge_cut": 0.14336666666666667,
+    "memory_len_mean": 0.3492,
+    "memory_empty": 0.9362666666666667
+   }
+  },
+  "C5": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": false,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 62,
+    "empty_answer_total": 0.0,
+    "policy_cut": 26,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 2,
+    "expr_other_operator": 1,
+    "render_empty": 62,
+    "render_partial": 3,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 1095,
+    "authors_solved": 1095,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0034666666666666665,
+    "judge_cut": null,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "C6": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 59,
+    "empty_answer_total": 288.0,
+    "policy_cut": 34,
+    "judge_replies": 30000,
+    "judge_cut": 3056,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7427,
+    "step": {
+     "1": {
+      "reach_n": 3033,
+      "reach_pos": 2739,
+      "unreach_n": 4394,
+      "unreach_zero": 4301,
+      "score3_n": 1567,
+      "score3_reach": 1532,
+      "score1_n": 1265,
+      "score1_reach": 1207
+     },
+     "2": {
+      "reach_n": 1383,
+      "reach_pos": 1093,
+      "unreach_n": 6044,
+      "unreach_zero": 5422,
+      "score3_n": 757,
+      "score3_reach": 507,
+      "score1_n": 958,
+      "score1_reach": 586
+     },
+     "3": {
+      "reach_n": 1399,
+      "reach_pos": 1206,
+      "unreach_n": 6028,
+      "unreach_zero": 5974,
+      "score3_n": 864,
+      "score3_reach": 832,
+      "score1_n": 396,
+      "score1_reach": 374
+     }
+    },
+    "missing": {
+     "1": 1840,
+     "2": 1067,
+     "3": 125,
+     "4": 27
+    },
+    "missing_reachable": {
+     "1": 42,
+     "2": 178,
+     "3": 6
+    },
+    "valid_not_24": 4979,
+    "valid_not_24_judged_10": 17,
+    "valid_not_24_judged_10_claims_24": 6,
+    "expr_decimal": 5,
+    "expr_other_operator": 4,
+    "render_empty": 59,
+    "render_partial": 5,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 1170,
+     "10_unsolved": 58,
+     "0_solved": 75,
+     "0_unsolved": 6197,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 17,
+    "answer_10_unsolved_empty": 26,
+    "strict_solved": 1245,
+    "authors_solved": 1245,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9478928234818904,
+     "2": 0.8772047933216642,
+     "3": 0.9667429648579507,
+     "pooled": 0.9306135272205017
+    },
+    "step_balanced_accuracy": 0.909838877975607,
+    "step_recall_reachable": 0.8663800515907136,
+    "step_specificity_unreachable": 0.9532977043605004,
+    "sure_correct": 0.900564617314931,
+    "sure_n": 3188,
+    "likely_reachable": 0.8274150439098893,
+    "missing": {
+     "1": 0.24533333333333332,
+     "2": 0.14226666666666668,
+     "3": 0.016666666666666666,
+     "4": 0.0036
+    },
+    "answer_precision": 0.9527687296416938,
+    "answer_recall": 0.9397590361445783,
+    "policy_cut": 0.004533333333333334,
+    "judge_cut": 0.10186666666666666,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "C7": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 49,
+    "empty_answer_total": 205.0,
+    "policy_cut": 27,
+    "judge_replies": 30000,
+    "judge_cut": 2882,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7408,
+    "step": {
+     "1": {
+      "reach_n": 3922,
+      "reach_pos": 3456,
+      "unreach_n": 3486,
+      "unreach_zero": 3283,
+      "score3_n": 2003,
+      "score3_reach": 1951,
+      "score1_n": 1656,
+      "score1_reach": 1505
+     },
+     "2": {
+      "reach_n": 2304,
+      "reach_pos": 1834,
+      "unreach_n": 5104,
+      "unreach_zero": 4486,
+      "score3_n": 1120,
+      "score3_reach": 867,
+      "score1_n": 1332,
+      "score1_reach": 967
+     },
+     "3": {
+      "reach_n": 2323,
+      "reach_pos": 2098,
+      "unreach_n": 5085,
+      "unreach_zero": 5027,
+      "score3_n": 1582,
+      "score3_reach": 1548,
+      "score1_n": 574,
+      "score1_reach": 550
+     }
+    },
+    "missing": {
+     "1": 1618,
+     "2": 1097,
+     "3": 121,
+     "4": 20
+    },
+    "missing_reachable": {
+     "1": 160,
+     "2": 222,
+     "3": 5
+    },
+    "valid_not_24": 4147,
+    "valid_not_24_judged_10": 4,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 2,
+    "expr_other_operator": 2,
+    "render_empty": 49,
+    "render_partial": 39,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 1762,
+     "10_unsolved": 78,
+     "0_solved": 258,
+     "0_unsolved": 5402,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 4,
+    "answer_10_unsolved_empty": 17,
+    "strict_solved": 2020,
+    "authors_solved": 2020,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9096922246220303,
+     "2": 0.8531317494600432,
+     "3": 0.9617980561555075,
+     "pooled": 0.908207343412527
+    },
+    "step_balanced_accuracy": 0.8999583816531991,
+    "step_recall_reachable": 0.864194642648263,
+    "step_specificity_unreachable": 0.9357221206581353,
+    "sure_correct": 0.9279489904357067,
+    "sure_n": 4705,
+    "likely_reachable": 0.8483997754070747,
+    "missing": {
+     "1": 0.21573333333333333,
+     "2": 0.14626666666666666,
+     "3": 0.016133333333333333,
+     "4": 0.0026666666666666666
+    },
+    "answer_precision": 0.9576086956521739,
+    "answer_recall": 0.8722772277227723,
+    "policy_cut": 0.0036,
+    "judge_cut": 0.09606666666666666,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "W1": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 40,
+    "empty_answer_total": 152.0,
+    "policy_cut": 27,
+    "judge_replies": 30000,
+    "judge_cut": 3295,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7419,
+    "step": {
+     "1": {
+      "reach_n": 3071,
+      "reach_pos": 2784,
+      "unreach_n": 4348,
+      "unreach_zero": 4271,
+      "score3_n": 1713,
+      "score3_reach": 1667,
+      "score1_n": 1148,
+      "score1_reach": 1117
+     },
+     "2": {
+      "reach_n": 1554,
+      "reach_pos": 1169,
+      "unreach_n": 5865,
+      "unreach_zero": 5247,
+      "score3_n": 738,
+      "score3_reach": 500,
+      "score1_n": 1049,
+      "score1_reach": 669
+     },
+     "3": {
+      "reach_n": 1532,
+      "reach_pos": 1328,
+      "unreach_n": 5887,
+      "unreach_zero": 5824,
+      "score3_n": 897,
+      "score3_reach": 874,
+      "score1_n": 494,
+      "score1_reach": 454
+     }
+    },
+    "missing": {
+     "1": 1926,
+     "2": 1187,
+     "3": 152,
+     "4": 26
+    },
+    "missing_reachable": {
+     "1": 57,
+     "2": 222,
+     "3": 1
+    },
+    "valid_not_24": 4690,
+    "valid_not_24_judged_10": 32,
+    "valid_not_24_judged_10_claims_24": 7,
+    "expr_decimal": 4,
+    "expr_other_operator": 2,
+    "render_empty": 40,
+    "render_partial": 5,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 1215,
+     "10_unsolved": 68,
+     "0_solved": 129,
+     "0_unsolved": 6088,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 32,
+    "answer_10_unsolved_empty": 12,
+    "strict_solved": 1344,
+    "authors_solved": 1344,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9509367839331446,
+     "2": 0.8648065777058903,
+     "3": 0.9640113222806308,
+     "pooled": 0.9265848946398886
+    },
+    "step_balanced_accuracy": 0.90532108583171,
+    "step_recall_reachable": 0.8577229170050349,
+    "step_specificity_unreachable": 0.9529192546583851,
+    "sure_correct": 0.9083034647550776,
+    "sure_n": 3348,
+    "likely_reachable": 0.8324043106651803,
+    "missing": {
+     "1": 0.2568,
+     "2": 0.15826666666666667,
+     "3": 0.020266666666666665,
+     "4": 0.0034666666666666665
+    },
+    "answer_precision": 0.9469992205767732,
+    "answer_recall": 0.9040178571428571,
+    "policy_cut": 0.0036,
+    "judge_cut": 0.10983333333333334,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "W2": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 56,
+    "empty_answer_total": 276.0,
+    "policy_cut": 24,
+    "judge_replies": 30000,
+    "judge_cut": 3471,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7151,
+    "step": {
+     "1": {
+      "reach_n": 2517,
+      "reach_pos": 2205,
+      "unreach_n": 4634,
+      "unreach_zero": 4545,
+      "score3_n": 1189,
+      "score3_reach": 1129,
+      "score1_n": 1105,
+      "score1_reach": 1076
+     },
+     "2": {
+      "reach_n": 1004,
+      "reach_pos": 781,
+      "unreach_n": 6147,
+      "unreach_zero": 5385,
+      "score3_n": 531,
+      "score3_reach": 215,
+      "score1_n": 1012,
+      "score1_reach": 566
+     },
+     "3": {
+      "reach_n": 1091,
+      "reach_pos": 976,
+      "unreach_n": 6060,
+      "unreach_zero": 6002,
+      "score3_n": 806,
+      "score3_reach": 771,
+      "score1_n": 228,
+      "score1_reach": 205
+     }
+    },
+    "missing": {
+     "1": 1959,
+     "2": 1291,
+     "3": 184,
+     "4": 26
+    },
+    "missing_reachable": {
+     "1": 72,
+     "2": 101,
+     "3": 0
+    },
+    "valid_not_24": 4871,
+    "valid_not_24_judged_10": 4,
+    "valid_not_24_judged_10_claims_24": 2,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 56,
+    "render_partial": 144,
+    "out_of_range_steps": 1,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 605,
+     "10_unsolved": 86,
+     "0_solved": 239,
+     "0_unsolved": 6570,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 4,
+    "answer_10_unsolved_empty": 23,
+    "strict_solved": 844,
+    "authors_solved": 844,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9439239267235352,
+     "2": 0.8622570269892322,
+     "3": 0.9758075793595301,
+     "pooled": 0.9273295110240992
+    },
+    "step_balanced_accuracy": 0.9025439479797606,
+    "step_recall_reachable": 0.8590633130962706,
+    "step_specificity_unreachable": 0.9460245828632504,
+    "sure_correct": 0.83729216152019,
+    "sure_n": 2526,
+    "likely_reachable": 0.787633262260128,
+    "missing": {
+     "1": 0.2612,
+     "2": 0.17213333333333333,
+     "3": 0.024533333333333334,
+     "4": 0.0034666666666666665
+    },
+    "answer_precision": 0.8755426917510853,
+    "answer_recall": 0.716824644549763,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1157,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "W3": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 7500,
+    "empty_answers": 37,
+    "empty_answer_total": 130.0,
+    "policy_cut": 10,
+    "judge_replies": 30000,
+    "judge_cut": 3453,
+    "memory_len_sum": 183750,
+    "memory_len_n": 7500,
+    "memory_empty": 150,
+    "steps_attempts_checked": 7423,
+    "step": {
+     "1": {
+      "reach_n": 2447,
+      "reach_pos": 2150,
+      "unreach_n": 4976,
+      "unreach_zero": 4889,
+      "score3_n": 1069,
+      "score3_reach": 1019,
+      "score1_n": 1168,
+      "score1_reach": 1131
+     },
+     "2": {
+      "reach_n": 842,
+      "reach_pos": 649,
+      "unreach_n": 6581,
+      "unreach_zero": 5798,
+      "score3_n": 536,
+      "score3_reach": 209,
+      "score1_n": 896,
+      "score1_reach": 440
+     },
+     "3": {
+      "reach_n": 947,
+      "reach_pos": 850,
+      "unreach_n": 6476,
+      "unreach_zero": 6418,
+      "score3_n": 631,
+      "score3_reach": 598,
+      "score1_n": 277,
+      "score1_reach": 252
+     }
+    },
+    "missing": {
+     "1": 2064,
+     "2": 1183,
+     "3": 176,
+     "4": 15
+    },
+    "missing_reachable": {
+     "1": 69,
+     "2": 65,
+     "3": 2
+    },
+    "valid_not_24": 4916,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 6,
+    "expr_other_operator": 5,
+    "render_empty": 37,
+    "render_partial": 27,
+    "out_of_range_steps": 4,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 705,
+     "10_unsolved": 52,
+     "0_solved": 83,
+     "0_unsolved": 6660,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 10,
+    "strict_solved": 788,
+    "authors_solved": 788,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 7500,
+    "step_agreement": {
+     "1": 0.9482688939781759,
+     "2": 0.8685167721945305,
+     "3": 0.9791189546005659,
+     "pooled": 0.9319682069244241
+    },
+    "step_balanced_accuracy": 0.9049823317308259,
+    "step_recall_reachable": 0.8614258734655336,
+    "step_specificity_unreachable": 0.9485387899961182,
+    "sure_correct": 0.8166368515205724,
+    "sure_n": 2236,
+    "likely_reachable": 0.7787270397266126,
+    "missing": {
+     "1": 0.2752,
+     "2": 0.15773333333333334,
+     "3": 0.023466666666666667,
+     "4": 0.002
+    },
+    "answer_precision": 0.9313077939233818,
+    "answer_recall": 0.8946700507614214,
+    "policy_cut": 0.0013333333333333333,
+    "judge_cut": 0.1151,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   }
+  },
+  "C1 (r25)": {
+   "seeds": [
+    0
+   ],
+   "judged": true,
+   "counts": {
+    "attempts": 1250,
+    "empty_answers": 12,
+    "empty_answer_total": 49.0,
+    "policy_cut": 8,
+    "judge_replies": 5000,
+    "judge_cut": 541,
+    "memory_len_sum": 0,
+    "memory_len_n": 0,
+    "memory_empty": 0,
+    "steps_attempts_checked": 1234,
+    "step": {
+     "1": {
+      "reach_n": 474,
+      "reach_pos": 419,
+      "unreach_n": 760,
+      "unreach_zero": 748,
+      "score3_n": 222,
+      "score3_reach": 218,
+      "score1_n": 209,
+      "score1_reach": 201
+     },
+     "2": {
+      "reach_n": 205,
+      "reach_pos": 169,
+      "unreach_n": 1029,
+      "unreach_zero": 911,
+      "score3_n": 112,
+      "score3_reach": 75,
+      "score1_n": 175,
+      "score1_reach": 94
+     },
+     "3": {
+      "reach_n": 197,
+      "reach_pos": 176,
+      "unreach_n": 1037,
+      "unreach_zero": 1021,
+      "score3_n": 140,
+      "score3_reach": 132,
+      "score1_n": 52,
+      "score1_reach": 44
+     }
+    },
+    "missing": {
+     "1": 333,
+     "2": 178,
+     "3": 24,
+     "4": 3
+    },
+    "missing_reachable": {
+     "1": 1,
+     "2": 22,
+     "3": 0
+    },
+    "valid_not_24": 824,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 4,
+    "expr_other_operator": 3,
+    "render_empty": 12,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 165,
+     "10_unsolved": 7,
+     "0_solved": 17,
+     "0_unsolved": 1061,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 4,
+    "strict_solved": 182,
+    "authors_solved": 182,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 1250,
+    "step_agreement": {
+     "1": 0.9457050243111832,
+     "2": 0.8752025931928687,
+     "3": 0.9700162074554295,
+     "pooled": 0.9303079416531604
+    },
+    "step_balanced_accuracy": 0.9102414953126061,
+    "step_recall_reachable": 0.8721461187214612,
+    "step_specificity_unreachable": 0.9483368719037509,
+    "sure_correct": 0.8966244725738397,
+    "sure_n": 474,
+    "likely_reachable": 0.7775229357798165,
+    "missing": {
+     "1": 0.2664,
+     "2": 0.1424,
+     "3": 0.0192,
+     "4": 0.0024
+    },
+    "answer_precision": 0.9593023255813954,
+    "answer_recall": 0.9065934065934066,
+    "policy_cut": 0.0064,
+    "judge_cut": 0.1082,
+    "memory_len_mean": null,
+    "memory_empty": null
+   }
+  }
+ },
+ "runs": {
+  "game24_qwen3-8b-bf16_C1_even_s0_r25": {
+   "counts": {
+    "attempts": 1250,
+    "empty_answers": 12,
+    "empty_answer_total": 49.0,
+    "policy_cut": 8,
+    "judge_replies": 5000,
+    "judge_cut": 541,
+    "memory_len_sum": 0,
+    "memory_len_n": 0,
+    "memory_empty": 0,
+    "steps_attempts_checked": 1234,
+    "step": {
+     "1": {
+      "reach_n": 474,
+      "reach_pos": 419,
+      "unreach_n": 760,
+      "unreach_zero": 748,
+      "score3_n": 222,
+      "score3_reach": 218,
+      "score1_n": 209,
+      "score1_reach": 201
+     },
+     "2": {
+      "reach_n": 205,
+      "reach_pos": 169,
+      "unreach_n": 1029,
+      "unreach_zero": 911,
+      "score3_n": 112,
+      "score3_reach": 75,
+      "score1_n": 175,
+      "score1_reach": 94
+     },
+     "3": {
+      "reach_n": 197,
+      "reach_pos": 176,
+      "unreach_n": 1037,
+      "unreach_zero": 1021,
+      "score3_n": 140,
+      "score3_reach": 132,
+      "score1_n": 52,
+      "score1_reach": 44
+     }
+    },
+    "missing": {
+     "1": 333,
+     "2": 178,
+     "3": 24,
+     "4": 3
+    },
+    "missing_reachable": {
+     "1": 1,
+     "2": 22,
+     "3": 0
+    },
+    "valid_not_24": 824,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 4,
+    "expr_other_operator": 3,
+    "render_empty": 12,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 165,
+     "10_unsolved": 7,
+     "0_solved": 17,
+     "0_unsolved": 1061,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 4,
+    "strict_solved": 182,
+    "authors_solved": 182,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 1250,
+    "step_agreement": {
+     "1": 0.9457050243111832,
+     "2": 0.8752025931928687,
+     "3": 0.9700162074554295,
+     "pooled": 0.9303079416531604
+    },
+    "step_balanced_accuracy": 0.9102414953126061,
+    "step_recall_reachable": 0.8721461187214612,
+    "step_specificity_unreachable": 0.9483368719037509,
+    "sure_correct": 0.8966244725738397,
+    "sure_n": 474,
+    "likely_reachable": 0.7775229357798165,
+    "missing": {
+     "1": 0.2664,
+     "2": 0.1424,
+     "3": 0.0192,
+     "4": 0.0024
+    },
+    "answer_precision": 0.9593023255813954,
+    "answer_recall": 0.9065934065934066,
+    "policy_cut": 0.0064,
+    "judge_cut": 0.1082,
+    "memory_len_mean": null,
+    "memory_empty": null
+   },
+   "commit": "dcdc4ef2b055eed8295975d7388b345d743672b4"
+  },
+  "game24_qwen3-8b-bf16_C1_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 31,
+    "empty_answer_total": 136.0,
+    "policy_cut": 17,
+    "judge_replies": 10000,
+    "judge_cut": 1021,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2460,
+    "step": {
+     "1": {
+      "reach_n": 1055,
+      "reach_pos": 908,
+      "unreach_n": 1405,
+      "unreach_zero": 1378,
+      "score3_n": 556,
+      "score3_reach": 548,
+      "score1_n": 379,
+      "score1_reach": 360
+     },
+     "2": {
+      "reach_n": 514,
+      "reach_pos": 412,
+      "unreach_n": 1946,
+      "unreach_zero": 1716,
+      "score3_n": 310,
+      "score3_reach": 212,
+      "score1_n": 332,
+      "score1_reach": 200
+     },
+     "3": {
+      "reach_n": 504,
+      "reach_pos": 443,
+      "unreach_n": 1956,
+      "unreach_zero": 1942,
+      "score3_n": 334,
+      "score3_reach": 326,
+      "score1_n": 123,
+      "score1_reach": 117
+     }
+    },
+    "missing": {
+     "1": 602,
+     "2": 349,
+     "3": 52,
+     "4": 14
+    },
+    "missing_reachable": {
+     "1": 30,
+     "2": 41,
+     "3": 0
+    },
+    "valid_not_24": 1602,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 31,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 410,
+     "10_unsolved": 20,
+     "0_solved": 43,
+     "0_unsolved": 2027,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 10,
+    "strict_solved": 453,
+    "authors_solved": 453,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9292682926829269,
+     "2": 0.865040650406504,
+     "3": 0.9695121951219512,
+     "pooled": 0.9212737127371273
+    },
+    "step_balanced_accuracy": 0.8996968207078164,
+    "step_recall_reachable": 0.8504582730342499,
+    "step_specificity_unreachable": 0.948935368381383,
+    "sure_correct": 0.905,
+    "sure_n": 1200,
+    "likely_reachable": 0.8117505995203836,
+    "missing": {
+     "1": 0.2408,
+     "2": 0.1396,
+     "3": 0.0208,
+     "4": 0.0056
+    },
+    "answer_precision": 0.9534883720930233,
+    "answer_recall": 0.9050772626931567,
+    "policy_cut": 0.0068,
+    "judge_cut": 0.1021,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "a730f19c694710fe829bc10d93e7b6a383aaf515"
+  },
+  "game24_qwen3-8b-bf16_C1_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 23,
+    "empty_answer_total": 110.0,
+    "policy_cut": 15,
+    "judge_replies": 10000,
+    "judge_cut": 1044,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2475,
+    "step": {
+     "1": {
+      "reach_n": 1072,
+      "reach_pos": 960,
+      "unreach_n": 1403,
+      "unreach_zero": 1373,
+      "score3_n": 568,
+      "score3_reach": 555,
+      "score1_n": 422,
+      "score1_reach": 405
+     },
+     "2": {
+      "reach_n": 507,
+      "reach_pos": 403,
+      "unreach_n": 1968,
+      "unreach_zero": 1728,
+      "score3_n": 210,
+      "score3_reach": 126,
+      "score1_n": 433,
+      "score1_reach": 277
+     },
+     "3": {
+      "reach_n": 500,
+      "reach_pos": 413,
+      "unreach_n": 1975,
+      "unreach_zero": 1959,
+      "score3_n": 308,
+      "score3_reach": 298,
+      "score1_n": 121,
+      "score1_reach": 115
+     }
+    },
+    "missing": {
+     "1": 591,
+     "2": 402,
+     "3": 42,
+     "4": 7
+    },
+    "missing_reachable": {
+     "1": 11,
+     "2": 59,
+     "3": 1
+    },
+    "valid_not_24": 1526,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 23,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 405,
+     "10_unsolved": 17,
+     "0_solved": 42,
+     "0_unsolved": 2036,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 9,
+    "strict_solved": 447,
+    "authors_solved": 447,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9426262626262626,
+     "2": 0.861010101010101,
+     "3": 0.9583838383838383,
+     "pooled": 0.9206734006734006
+    },
+    "step_balanced_accuracy": 0.9003794559350116,
+    "step_recall_reachable": 0.8542568542568543,
+    "step_specificity_unreachable": 0.9465020576131687,
+    "sure_correct": 0.9014732965009208,
+    "sure_n": 1086,
+    "likely_reachable": 0.8165983606557377,
+    "missing": {
+     "1": 0.2364,
+     "2": 0.1608,
+     "3": 0.0168,
+     "4": 0.0028
+    },
+    "answer_precision": 0.9597156398104265,
+    "answer_recall": 0.9060402684563759,
+    "policy_cut": 0.006,
+    "judge_cut": 0.1044,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "714b96ee9ca4a5b2b172d3bcf347b2b22f02a69e"
+  },
+  "game24_qwen3-8b-bf16_C1_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 9,
+    "empty_answer_total": 29.0,
+    "policy_cut": 1,
+    "judge_replies": 10000,
+    "judge_cut": 1068,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2482,
+    "step": {
+     "1": {
+      "reach_n": 1040,
+      "reach_pos": 885,
+      "unreach_n": 1442,
+      "unreach_zero": 1402,
+      "score3_n": 517,
+      "score3_reach": 498,
+      "score1_n": 408,
+      "score1_reach": 387
+     },
+     "2": {
+      "reach_n": 535,
+      "reach_pos": 412,
+      "unreach_n": 1947,
+      "unreach_zero": 1744,
+      "score3_n": 231,
+      "score3_reach": 160,
+      "score1_n": 384,
+      "score1_reach": 252
+     },
+     "3": {
+      "reach_n": 536,
+      "reach_pos": 474,
+      "unreach_n": 1946,
+      "unreach_zero": 1930,
+      "score3_n": 328,
+      "score3_reach": 320,
+      "score1_n": 162,
+      "score1_reach": 154
+     }
+    },
+    "missing": {
+     "1": 640,
+     "2": 368,
+     "3": 57,
+     "4": 4
+    },
+    "missing_reachable": {
+     "1": 27,
+     "2": 51,
+     "3": 1
+    },
+    "valid_not_24": 1603,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 3,
+    "expr_other_operator": 1,
+    "render_empty": 9,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 413,
+     "10_unsolved": 18,
+     "0_solved": 49,
+     "0_unsolved": 2020,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 2,
+    "strict_solved": 462,
+    "authors_solved": 462,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9214343271555198,
+     "2": 0.8686543110394843,
+     "3": 0.9685737308622079,
+     "pooled": 0.9195541230190707
+    },
+    "step_balanced_accuracy": 0.8951957812804532,
+    "step_recall_reachable": 0.8389388915206063,
+    "step_specificity_unreachable": 0.9514526710403,
+    "sure_correct": 0.9089219330855018,
+    "sure_n": 1076,
+    "likely_reachable": 0.8312368972746331,
+    "missing": {
+     "1": 0.256,
+     "2": 0.1472,
+     "3": 0.0228,
+     "4": 0.0016
+    },
+    "answer_precision": 0.9582366589327146,
+    "answer_recall": 0.8939393939393939,
+    "policy_cut": 0.0004,
+    "judge_cut": 0.1068,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "6e7dbf8c7ab2d7eeb95298243de20acf1d9a99ea"
+  },
+  "game24_qwen3-8b-bf16_C2_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 3,
+    "empty_answer_total": 10.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1228,
+    "memory_len_sum": 7200,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2473,
+    "step": {
+     "1": {
+      "reach_n": 798,
+      "reach_pos": 672,
+      "unreach_n": 1675,
+      "unreach_zero": 1662,
+      "score3_n": 375,
+      "score3_reach": 368,
+      "score1_n": 310,
+      "score1_reach": 304
+     },
+     "2": {
+      "reach_n": 281,
+      "reach_pos": 159,
+      "unreach_n": 2192,
+      "unreach_zero": 1997,
+      "score3_n": 153,
+      "score3_reach": 77,
+      "score1_n": 201,
+      "score1_reach": 82
+     },
+     "3": {
+      "reach_n": 275,
+      "reach_pos": 266,
+      "unreach_n": 2198,
+      "unreach_zero": 2183,
+      "score3_n": 177,
+      "score3_reach": 169,
+      "score1_n": 104,
+      "score1_reach": 97
+     }
+    },
+    "missing": {
+     "1": 700,
+     "2": 451,
+     "3": 60,
+     "4": 2
+    },
+    "missing_reachable": {
+     "1": 16,
+     "2": 40,
+     "3": 0
+    },
+    "valid_not_24": 1727,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 3,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 226,
+     "10_unsolved": 10,
+     "0_solved": 34,
+     "0_unsolved": 2230,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 1,
+    "strict_solved": 260,
+    "authors_solved": 260,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9437929640113223,
+     "2": 0.8718156085725839,
+     "3": 0.9902951880307319,
+     "pooled": 0.9353012535382127
+    },
+    "step_balanced_accuracy": 0.8867118403411589,
+    "step_recall_reachable": 0.810192023633678,
+    "step_specificity_unreachable": 0.9632316570486398,
+    "sure_correct": 0.8709219858156029,
+    "sure_n": 705,
+    "likely_reachable": 0.7853658536585366,
+    "missing": {
+     "1": 0.28,
+     "2": 0.1804,
+     "3": 0.024,
+     "4": 0.0008
+    },
+    "answer_precision": 0.9576271186440678,
+    "answer_recall": 0.8692307692307693,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1228,
+    "memory_len_mean": 2.88,
+    "memory_empty": 0.02
+   },
+   "commit": "b9584518d869584115883426ad822ce6639e5a78"
+  },
+  "game24_qwen3-8b-bf16_C2_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 3,
+    "empty_answer_total": 36.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1193,
+    "memory_len_sum": 7200,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2492,
+    "step": {
+     "1": {
+      "reach_n": 838,
+      "reach_pos": 720,
+      "unreach_n": 1654,
+      "unreach_zero": 1630,
+      "score3_n": 417,
+      "score3_reach": 406,
+      "score1_n": 327,
+      "score1_reach": 314
+     },
+     "2": {
+      "reach_n": 280,
+      "reach_pos": 202,
+      "unreach_n": 2212,
+      "unreach_zero": 1980,
+      "score3_n": 160,
+      "score3_reach": 73,
+      "score1_n": 274,
+      "score1_reach": 129
+     },
+     "3": {
+      "reach_n": 275,
+      "reach_pos": 248,
+      "unreach_n": 2217,
+      "unreach_zero": 2188,
+      "score3_n": 196,
+      "score3_reach": 175,
+      "score1_n": 81,
+      "score1_reach": 73
+     }
+    },
+    "missing": {
+     "1": 726,
+     "2": 398,
+     "3": 61,
+     "4": 1
+    },
+    "missing_reachable": {
+     "1": 14,
+     "2": 39,
+     "3": 0
+    },
+    "valid_not_24": 1699,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 0,
+    "render_empty": 3,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 206,
+     "10_unsolved": 10,
+     "0_solved": 45,
+     "0_unsolved": 2239,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 3,
+    "strict_solved": 251,
+    "authors_solved": 251,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9430176565008026,
+     "2": 0.8756019261637239,
+     "3": 0.9775280898876404,
+     "pooled": 0.9320492241840557
+    },
+    "step_balanced_accuracy": 0.8965309863471558,
+    "step_recall_reachable": 0.8399138549892319,
+    "step_specificity_unreachable": 0.9531481177050797,
+    "sure_correct": 0.8460543337645536,
+    "sure_n": 773,
+    "likely_reachable": 0.7565982404692082,
+    "missing": {
+     "1": 0.2904,
+     "2": 0.1592,
+     "3": 0.0244,
+     "4": 0.0004
+    },
+    "answer_precision": 0.9537037037037037,
+    "answer_recall": 0.8207171314741036,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1193,
+    "memory_len_mean": 2.88,
+    "memory_empty": 0.02
+   },
+   "commit": "dc36c8f8974b912729fffb7be204bf268f3ab210"
+  },
+  "game24_qwen3-8b-bf16_C2_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 7,
+    "empty_answer_total": 36.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1218,
+    "memory_len_sum": 7200,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2489,
+    "step": {
+     "1": {
+      "reach_n": 821,
+      "reach_pos": 709,
+      "unreach_n": 1668,
+      "unreach_zero": 1646,
+      "score3_n": 410,
+      "score3_reach": 400,
+      "score1_n": 321,
+      "score1_reach": 309
+     },
+     "2": {
+      "reach_n": 299,
+      "reach_pos": 207,
+      "unreach_n": 2190,
+      "unreach_zero": 1984,
+      "score3_n": 156,
+      "score3_reach": 83,
+      "score1_n": 257,
+      "score1_reach": 124
+     },
+     "3": {
+      "reach_n": 292,
+      "reach_pos": 279,
+      "unreach_n": 2197,
+      "unreach_zero": 2176,
+      "score3_n": 200,
+      "score3_reach": 192,
+      "score1_n": 100,
+      "score1_reach": 87
+     }
+    },
+    "missing": {
+     "1": 731,
+     "2": 415,
+     "3": 56,
+     "4": 3
+    },
+    "missing_reachable": {
+     "1": 10,
+     "2": 32,
+     "3": 0
+    },
+    "valid_not_24": 1698,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 7,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 239,
+     "10_unsolved": 15,
+     "0_solved": 41,
+     "0_unsolved": 2205,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 3,
+    "strict_solved": 280,
+    "authors_solved": 280,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.946163117717959,
+     "2": 0.8802732020891925,
+     "3": 0.9863398955403777,
+     "pooled": 0.9375920717825097
+    },
+    "step_balanced_accuracy": 0.9025971208211789,
+    "step_recall_reachable": 0.8463172804532578,
+    "step_specificity_unreachable": 0.9588769611890999,
+    "sure_correct": 0.881201044386423,
+    "sure_n": 766,
+    "likely_reachable": 0.7669616519174042,
+    "missing": {
+     "1": 0.2924,
+     "2": 0.166,
+     "3": 0.0224,
+     "4": 0.0012
+    },
+    "answer_precision": 0.9409448818897638,
+    "answer_recall": 0.8535714285714285,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1218,
+    "memory_len_mean": 2.88,
+    "memory_empty": 0.02
+   },
+   "commit": "b3a6ba3974f886363956e5c26095b5c2db0d7e17"
+  },
+  "game24_qwen3-8b-bf16_C3_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 0,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 0,
+    "memory_len_n": 2500,
+    "memory_empty": 2500,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 0,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 101,
+    "authors_solved": 101,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0,
+    "judge_cut": null,
+    "memory_len_mean": 0.0,
+    "memory_empty": 1.0
+   },
+   "commit": "ae3b62778cb949944ad9e59fa2dd06f5d1196d89"
+  },
+  "game24_qwen3-8b-bf16_C3_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 0,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 0,
+    "memory_len_n": 2500,
+    "memory_empty": 2500,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 0,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 100,
+    "authors_solved": 100,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0,
+    "judge_cut": null,
+    "memory_len_mean": 0.0,
+    "memory_empty": 1.0
+   },
+   "commit": "a5f41f90e352af73e1a20da17841c0d82a478d9e"
+  },
+  "game24_qwen3-8b-bf16_C3_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 0,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 0,
+    "memory_len_n": 2500,
+    "memory_empty": 2500,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 0,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 101,
+    "authors_solved": 101,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0,
+    "judge_cut": null,
+    "memory_len_mean": 0.0,
+    "memory_empty": 1.0
+   },
+   "commit": "f7c9a369a129ac7f983fb47529622eaa01bcb5e6"
+  },
+  "game24_qwen3-8b-bf16_C4_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 2,
+    "empty_answer_total": 10.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1436,
+    "memory_len_sum": 784,
+    "memory_len_n": 2500,
+    "memory_empty": 2345,
+    "steps_attempts_checked": 2498,
+    "step": {
+     "1": {
+      "reach_n": 699,
+      "reach_pos": 647,
+      "unreach_n": 1799,
+      "unreach_zero": 1767,
+      "score3_n": 392,
+      "score3_reach": 366,
+      "score1_n": 287,
+      "score1_reach": 281
+     },
+     "2": {
+      "reach_n": 39,
+      "reach_pos": 22,
+      "unreach_n": 2459,
+      "unreach_zero": 2256,
+      "score3_n": 87,
+      "score3_reach": 9,
+      "score1_n": 138,
+      "score1_reach": 13
+     },
+     "3": {
+      "reach_n": 33,
+      "reach_pos": 31,
+      "unreach_n": 2465,
+      "unreach_zero": 2416,
+      "score3_n": 55,
+      "score3_reach": 27,
+      "score1_n": 25,
+      "score1_reach": 4
+     }
+    },
+    "missing": {
+     "1": 789,
+     "2": 491,
+     "3": 153,
+     "4": 1
+    },
+    "missing_reachable": {
+     "1": 4,
+     "2": 7,
+     "3": 0
+    },
+    "valid_not_24": 1958,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 2,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 33,
+     "10_unsolved": 2,
+     "0_solved": 0,
+     "0_unsolved": 2465,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 1,
+    "strict_solved": 33,
+    "authors_solved": 33,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.966373098478783,
+     "2": 0.911929543634908,
+     "3": 0.9795836669335468,
+     "pooled": 0.9526287696824126
+    },
+    "step_balanced_accuracy": 0.9328343782971633,
+    "step_recall_reachable": 0.9079118028534371,
+    "step_specificity_unreachable": 0.9577569537408895,
+    "sure_correct": 0.7528089887640449,
+    "sure_n": 534,
+    "likely_reachable": 0.6622222222222223,
+    "missing": {
+     "1": 0.3156,
+     "2": 0.1964,
+     "3": 0.0612,
+     "4": 0.0004
+    },
+    "answer_precision": 0.9428571428571428,
+    "answer_recall": 1.0,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1436,
+    "memory_len_mean": 0.3136,
+    "memory_empty": 0.938
+   },
+   "commit": "e0398ecb917e07690ada41e8d042ee3094003b9b"
+  },
+  "game24_qwen3-8b-bf16_C4_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 2,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1427,
+    "memory_len_sum": 1076,
+    "memory_len_n": 2500,
+    "memory_empty": 2336,
+    "steps_attempts_checked": 2497,
+    "step": {
+     "1": {
+      "reach_n": 668,
+      "reach_pos": 630,
+      "unreach_n": 1829,
+      "unreach_zero": 1810,
+      "score3_n": 365,
+      "score3_reach": 349,
+      "score1_n": 284,
+      "score1_reach": 281
+     },
+     "2": {
+      "reach_n": 48,
+      "reach_pos": 32,
+      "unreach_n": 2449,
+      "unreach_zero": 2245,
+      "score3_n": 96,
+      "score3_reach": 12,
+      "score1_n": 140,
+      "score1_reach": 20
+     },
+     "3": {
+      "reach_n": 44,
+      "reach_pos": 44,
+      "unreach_n": 2453,
+      "unreach_zero": 2402,
+      "score3_n": 72,
+      "score3_reach": 41,
+      "score1_n": 23,
+      "score1_reach": 3
+     }
+    },
+    "missing": {
+     "1": 813,
+     "2": 467,
+     "3": 146,
+     "4": 2
+    },
+    "missing_reachable": {
+     "1": 4,
+     "2": 3,
+     "3": 0
+    },
+    "valid_not_24": 1929,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 2,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 44,
+     "10_unsolved": 9,
+     "0_solved": 0,
+     "0_unsolved": 2447,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 44,
+    "authors_solved": 44,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9771726071285542,
+     "2": 0.9118942731277533,
+     "3": 0.9795754905887064,
+     "pooled": 0.9562141236150047
+    },
+    "step_balanced_accuracy": 0.9441200963335392,
+    "step_recall_reachable": 0.9289473684210526,
+    "step_specificity_unreachable": 0.9592928242460258,
+    "sure_correct": 0.7542213883677298,
+    "sure_n": 533,
+    "likely_reachable": 0.680089485458613,
+    "missing": {
+     "1": 0.3252,
+     "2": 0.1868,
+     "3": 0.0584,
+     "4": 0.0008
+    },
+    "answer_precision": 0.8301886792452831,
+    "answer_recall": 1.0,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1427,
+    "memory_len_mean": 0.4304,
+    "memory_empty": 0.9344
+   },
+   "commit": "473f9d6d0c133a256dc437e2deb375a82750634e"
+  },
+  "game24_qwen3-8b-bf16_C4_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 2,
+    "empty_answer_total": 14.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1438,
+    "memory_len_sum": 759,
+    "memory_len_n": 2500,
+    "memory_empty": 2341,
+    "steps_attempts_checked": 2498,
+    "step": {
+     "1": {
+      "reach_n": 708,
+      "reach_pos": 660,
+      "unreach_n": 1790,
+      "unreach_zero": 1775,
+      "score3_n": 386,
+      "score3_reach": 376,
+      "score1_n": 289,
+      "score1_reach": 284
+     },
+     "2": {
+      "reach_n": 32,
+      "reach_pos": 22,
+      "unreach_n": 2466,
+      "unreach_zero": 2269,
+      "score3_n": 94,
+      "score3_reach": 13,
+      "score1_n": 125,
+      "score1_reach": 9
+     },
+     "3": {
+      "reach_n": 27,
+      "reach_pos": 27,
+      "unreach_n": 2471,
+      "unreach_zero": 2418,
+      "score3_n": 63,
+      "score3_reach": 26,
+      "score1_n": 17,
+      "score1_reach": 1
+     }
+    },
+    "missing": {
+     "1": 813,
+     "2": 477,
+     "3": 147,
+     "4": 1
+    },
+    "missing_reachable": {
+     "1": 1,
+     "2": 7,
+     "3": 0
+    },
+    "valid_not_24": 1973,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 2,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 27,
+     "10_unsolved": 2,
+     "0_solved": 0,
+     "0_unsolved": 2471,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 1,
+    "strict_solved": 27,
+    "authors_solved": 27,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9747798238590872,
+     "2": 0.9171337069655725,
+     "3": 0.9787830264211369,
+     "pooled": 0.9568988524152655
+    },
+    "step_balanced_accuracy": 0.9424936075582472,
+    "step_recall_reachable": 0.924380704041721,
+    "step_specificity_unreachable": 0.9606065110747734,
+    "sure_correct": 0.7642725598526704,
+    "sure_n": 543,
+    "likely_reachable": 0.6821345707656613,
+    "missing": {
+     "1": 0.3252,
+     "2": 0.1908,
+     "3": 0.0588,
+     "4": 0.0004
+    },
+    "answer_precision": 0.9310344827586207,
+    "answer_recall": 1.0,
+    "policy_cut": 0.0,
+    "judge_cut": 0.1438,
+    "memory_len_mean": 0.3036,
+    "memory_empty": 0.9364
+   },
+   "commit": "06b2a0c073d40f48b49b474af9beaa67410d6f2d"
+  },
+  "game24_qwen3-8b-bf16_C5_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 22,
+    "empty_answer_total": 0.0,
+    "policy_cut": 11,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 22,
+    "render_partial": 2,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 399,
+    "authors_solved": 399,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0044,
+    "judge_cut": null,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "17934652c60bb7929fab1a9b8bbd5e6b94d113a1"
+  },
+  "game24_qwen3-8b-bf16_C5_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 17,
+    "empty_answer_total": 0.0,
+    "policy_cut": 0,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 17,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 360,
+    "authors_solved": 360,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.0,
+    "judge_cut": null,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "f61d0ec7fbd995ce37ed3a6cc0b43f6b47af3cba"
+  },
+  "game24_qwen3-8b-bf16_C5_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 23,
+    "empty_answer_total": 0.0,
+    "policy_cut": 15,
+    "judge_replies": 0,
+    "judge_cut": 0,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 0,
+    "step": {
+     "1": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "2": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     },
+     "3": {
+      "reach_n": 0,
+      "reach_pos": 0,
+      "unreach_n": 0,
+      "unreach_zero": 0,
+      "score3_n": 0,
+      "score3_reach": 0,
+      "score1_n": 0,
+      "score1_reach": 0
+     }
+    },
+    "missing": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "missing_reachable": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "valid_not_24": 0,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 0,
+    "render_empty": 23,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 0,
+     "10_unsolved": 0,
+     "0_solved": 0,
+     "0_unsolved": 0,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 0,
+    "strict_solved": 336,
+    "authors_solved": 336,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "pooled": null
+    },
+    "step_balanced_accuracy": null,
+    "step_recall_reachable": null,
+    "step_specificity_unreachable": null,
+    "sure_correct": null,
+    "sure_n": 0,
+    "likely_reachable": null,
+    "missing": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "answer_precision": null,
+    "answer_recall": 0.0,
+    "policy_cut": 0.006,
+    "judge_cut": null,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "ffe428bd5ad8bd983e254590b4628fe01812b219"
+  },
+  "game24_qwen3-8b-bf16_C6_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 13,
+    "empty_answer_total": 82.0,
+    "policy_cut": 12,
+    "judge_replies": 10000,
+    "judge_cut": 986,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2481,
+    "step": {
+     "1": {
+      "reach_n": 1031,
+      "reach_pos": 933,
+      "unreach_n": 1450,
+      "unreach_zero": 1407,
+      "score3_n": 537,
+      "score3_reach": 524,
+      "score1_n": 439,
+      "score1_reach": 409
+     },
+     "2": {
+      "reach_n": 472,
+      "reach_pos": 381,
+      "unreach_n": 2009,
+      "unreach_zero": 1804,
+      "score3_n": 290,
+      "score3_reach": 198,
+      "score1_n": 296,
+      "score1_reach": 183
+     },
+     "3": {
+      "reach_n": 469,
+      "reach_pos": 393,
+      "unreach_n": 2012,
+      "unreach_zero": 1987,
+      "score3_n": 283,
+      "score3_reach": 268,
+      "score1_n": 135,
+      "score1_reach": 125
+     }
+    },
+    "missing": {
+     "1": 603,
+     "2": 339,
+     "3": 42,
+     "4": 5
+    },
+    "missing_reachable": {
+     "1": 25,
+     "2": 59,
+     "3": 0
+    },
+    "valid_not_24": 1667,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 3,
+    "expr_other_operator": 3,
+    "render_empty": 13,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 384,
+     "10_unsolved": 10,
+     "0_solved": 36,
+     "0_unsolved": 2070,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 7,
+    "strict_solved": 420,
+    "authors_solved": 420,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9431680773881499,
+     "2": 0.8806932688432084,
+     "3": 0.9592906086255543,
+     "pooled": 0.9277173182856375
+    },
+    "step_balanced_accuracy": 0.9078595956626179,
+    "step_recall_reachable": 0.8656186612576064,
+    "step_specificity_unreachable": 0.9501005300676293,
+    "sure_correct": 0.8918918918918919,
+    "sure_n": 1110,
+    "likely_reachable": 0.8241379310344827,
+    "missing": {
+     "1": 0.2412,
+     "2": 0.1356,
+     "3": 0.0168,
+     "4": 0.002
+    },
+    "answer_precision": 0.9746192893401016,
+    "answer_recall": 0.9142857142857143,
+    "policy_cut": 0.0048,
+    "judge_cut": 0.0986,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "c5a83d26b2c7087ca2355db8e56c0ff839f0c846"
+  },
+  "game24_qwen3-8b-bf16_C6_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 28,
+    "empty_answer_total": 121.0,
+    "policy_cut": 14,
+    "judge_replies": 10000,
+    "judge_cut": 1063,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2471,
+    "step": {
+     "1": {
+      "reach_n": 980,
+      "reach_pos": 891,
+      "unreach_n": 1491,
+      "unreach_zero": 1471,
+      "score3_n": 501,
+      "score3_reach": 489,
+      "score1_n": 410,
+      "score1_reach": 402
+     },
+     "2": {
+      "reach_n": 431,
+      "reach_pos": 328,
+      "unreach_n": 2040,
+      "unreach_zero": 1838,
+      "score3_n": 195,
+      "score3_reach": 120,
+      "score1_n": 335,
+      "score1_reach": 208
+     },
+     "3": {
+      "reach_n": 435,
+      "reach_pos": 378,
+      "unreach_n": 2036,
+      "unreach_zero": 2021,
+      "score3_n": 273,
+      "score3_reach": 265,
+      "score1_n": 120,
+      "score1_reach": 113
+     }
+    },
+    "missing": {
+     "1": 624,
+     "2": 388,
+     "3": 38,
+     "4": 15
+    },
+    "missing_reachable": {
+     "1": 9,
+     "2": 59,
+     "3": 2
+    },
+    "valid_not_24": 1624,
+    "valid_not_24_judged_10": 8,
+    "valid_not_24_judged_10_claims_24": 6,
+    "expr_decimal": 1,
+    "expr_other_operator": 0,
+    "render_empty": 28,
+    "render_partial": 3,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 361,
+     "10_unsolved": 27,
+     "0_solved": 18,
+     "0_unsolved": 2094,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 8,
+    "answer_10_unsolved_empty": 11,
+    "strict_solved": 379,
+    "authors_solved": 379,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9558883043302306,
+     "2": 0.8765681910157831,
+     "3": 0.9708619991906111,
+     "pooled": 0.934439498178875
+    },
+    "step_balanced_accuracy": 0.9112707292100699,
+    "step_recall_reachable": 0.8651137594799566,
+    "step_specificity_unreachable": 0.9574276989401832,
+    "sure_correct": 0.9019607843137255,
+    "sure_n": 969,
+    "likely_reachable": 0.8358381502890173,
+    "missing": {
+     "1": 0.2496,
+     "2": 0.1552,
+     "3": 0.0152,
+     "4": 0.006
+    },
+    "answer_precision": 0.9304123711340206,
+    "answer_recall": 0.9525065963060686,
+    "policy_cut": 0.0056,
+    "judge_cut": 0.1063,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "74ad829e51b46b9039a8b14bea2b70ce0d751cd0"
+  },
+  "game24_qwen3-8b-bf16_C6_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 18,
+    "empty_answer_total": 85.0,
+    "policy_cut": 8,
+    "judge_replies": 10000,
+    "judge_cut": 1007,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2475,
+    "step": {
+     "1": {
+      "reach_n": 1022,
+      "reach_pos": 915,
+      "unreach_n": 1453,
+      "unreach_zero": 1423,
+      "score3_n": 529,
+      "score3_reach": 519,
+      "score1_n": 416,
+      "score1_reach": 396
+     },
+     "2": {
+      "reach_n": 480,
+      "reach_pos": 384,
+      "unreach_n": 1995,
+      "unreach_zero": 1780,
+      "score3_n": 272,
+      "score3_reach": 189,
+      "score1_n": 327,
+      "score1_reach": 195
+     },
+     "3": {
+      "reach_n": 495,
+      "reach_pos": 435,
+      "unreach_n": 1980,
+      "unreach_zero": 1966,
+      "score3_n": 308,
+      "score3_reach": 299,
+      "score1_n": 141,
+      "score1_reach": 136
+     }
+    },
+    "missing": {
+     "1": 613,
+     "2": 340,
+     "3": 45,
+     "4": 7
+    },
+    "missing_reachable": {
+     "1": 8,
+     "2": 60,
+     "3": 4
+    },
+    "valid_not_24": 1688,
+    "valid_not_24_judged_10": 9,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 18,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 425,
+     "10_unsolved": 21,
+     "0_solved": 21,
+     "0_unsolved": 2033,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 9,
+    "answer_10_unsolved_empty": 8,
+    "strict_solved": 446,
+    "authors_solved": 446,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9446464646464646,
+     "2": 0.8743434343434343,
+     "3": 0.9701010101010101,
+     "pooled": 0.9296969696969697
+    },
+    "step_balanced_accuracy": 0.9102934523376812,
+    "step_recall_reachable": 0.8683024536805208,
+    "step_specificity_unreachable": 0.9522844509948416,
+    "sure_correct": 0.9080252479711451,
+    "sure_n": 1109,
+    "likely_reachable": 0.8223981900452488,
+    "missing": {
+     "1": 0.2452,
+     "2": 0.136,
+     "3": 0.018,
+     "4": 0.0028
+    },
+    "answer_precision": 0.952914798206278,
+    "answer_recall": 0.952914798206278,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1007,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "dff45688b93ff3c58c0f151298ac1c59ddb01dd8"
+  },
+  "game24_qwen3-8b-bf16_C7_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 21,
+    "empty_answer_total": 72.0,
+    "policy_cut": 12,
+    "judge_replies": 10000,
+    "judge_cut": 909,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2477,
+    "step": {
+     "1": {
+      "reach_n": 1328,
+      "reach_pos": 1194,
+      "unreach_n": 1149,
+      "unreach_zero": 1080,
+      "score3_n": 714,
+      "score3_reach": 696,
+      "score1_n": 549,
+      "score1_reach": 498
+     },
+     "2": {
+      "reach_n": 790,
+      "reach_pos": 614,
+      "unreach_n": 1687,
+      "unreach_zero": 1524,
+      "score3_n": 306,
+      "score3_reach": 249,
+      "score1_n": 471,
+      "score1_reach": 365
+     },
+     "3": {
+      "reach_n": 784,
+      "reach_pos": 732,
+      "unreach_n": 1693,
+      "unreach_zero": 1671,
+      "score3_n": 552,
+      "score3_reach": 541,
+      "score1_n": 202,
+      "score1_reach": 191
+     }
+    },
+    "missing": {
+     "1": 521,
+     "2": 338,
+     "3": 39,
+     "4": 9
+    },
+    "missing_reachable": {
+     "1": 58,
+     "2": 69,
+     "3": 3
+    },
+    "valid_not_24": 1387,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 21,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 603,
+     "10_unsolved": 37,
+     "0_solved": 102,
+     "0_unsolved": 1758,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 6,
+    "strict_solved": 705,
+    "authors_solved": 705,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9180460234154219,
+     "2": 0.8631408962454582,
+     "3": 0.9701251513928139,
+     "pooled": 0.9171040236845647
+    },
+    "step_balanced_accuracy": 0.909587710959573,
+    "step_recall_reachable": 0.8752584424534804,
+    "step_specificity_unreachable": 0.9439169794656657,
+    "sure_correct": 0.94529262086514,
+    "sure_n": 1572,
+    "likely_reachable": 0.8625204582651391,
+    "missing": {
+     "1": 0.2084,
+     "2": 0.1352,
+     "3": 0.0156,
+     "4": 0.0036
+    },
+    "answer_precision": 0.9421875,
+    "answer_recall": 0.8553191489361702,
+    "policy_cut": 0.0048,
+    "judge_cut": 0.0909,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "5a2d39f2f25838292006c0123dd050747bb74677"
+  },
+  "game24_qwen3-8b-bf16_C7_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 15,
+    "empty_answer_total": 63.0,
+    "policy_cut": 8,
+    "judge_replies": 10000,
+    "judge_cut": 1028,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2445,
+    "step": {
+     "1": {
+      "reach_n": 1208,
+      "reach_pos": 1054,
+      "unreach_n": 1237,
+      "unreach_zero": 1147,
+      "score3_n": 603,
+      "score3_reach": 596,
+      "score1_n": 541,
+      "score1_reach": 458
+     },
+     "2": {
+      "reach_n": 666,
+      "reach_pos": 522,
+      "unreach_n": 1779,
+      "unreach_zero": 1568,
+      "score3_n": 334,
+      "score3_reach": 227,
+      "score1_n": 399,
+      "score1_reach": 295
+     },
+     "3": {
+      "reach_n": 656,
+      "reach_pos": 586,
+      "unreach_n": 1789,
+      "unreach_zero": 1769,
+      "score3_n": 387,
+      "score3_reach": 378,
+      "score1_n": 219,
+      "score1_reach": 208
+     }
+    },
+    "missing": {
+     "1": 572,
+     "2": 383,
+     "3": 47,
+     "4": 7
+    },
+    "missing_reachable": {
+     "1": 49,
+     "2": 52,
+     "3": 1
+    },
+    "valid_not_24": 1470,
+    "valid_not_24_judged_10": 3,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 15,
+    "render_partial": 37,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 515,
+     "10_unsolved": 29,
+     "0_solved": 66,
+     "0_unsolved": 1890,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 3,
+    "answer_10_unsolved_empty": 5,
+    "strict_solved": 581,
+    "authors_solved": 581,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9002044989775051,
+     "2": 0.8548057259713702,
+     "3": 0.9631901840490797,
+     "pooled": 0.9060668029993183
+    },
+    "step_balanced_accuracy": 0.8938700217576387,
+    "step_recall_reachable": 0.8545454545454545,
+    "step_specificity_unreachable": 0.9331945889698231,
+    "sure_correct": 0.9070996978851964,
+    "sure_n": 1324,
+    "likely_reachable": 0.8291630716134599,
+    "missing": {
+     "1": 0.2288,
+     "2": 0.1532,
+     "3": 0.0188,
+     "4": 0.0028
+    },
+    "answer_precision": 0.9466911764705882,
+    "answer_recall": 0.8864027538726333,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1028,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "18cbbab16edb6b88078baa547aa4f51fe6c64c22"
+  },
+  "game24_qwen3-8b-bf16_C7_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 13,
+    "empty_answer_total": 70.0,
+    "policy_cut": 7,
+    "judge_replies": 10000,
+    "judge_cut": 945,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2486,
+    "step": {
+     "1": {
+      "reach_n": 1386,
+      "reach_pos": 1208,
+      "unreach_n": 1100,
+      "unreach_zero": 1056,
+      "score3_n": 686,
+      "score3_reach": 659,
+      "score1_n": 566,
+      "score1_reach": 549
+     },
+     "2": {
+      "reach_n": 848,
+      "reach_pos": 698,
+      "unreach_n": 1638,
+      "unreach_zero": 1394,
+      "score3_n": 480,
+      "score3_reach": 391,
+      "score1_n": 462,
+      "score1_reach": 307
+     },
+     "3": {
+      "reach_n": 883,
+      "reach_pos": 780,
+      "unreach_n": 1603,
+      "unreach_zero": 1587,
+      "score3_n": 643,
+      "score3_reach": 629,
+      "score1_n": 153,
+      "score1_reach": 151
+     }
+    },
+    "missing": {
+     "1": 525,
+     "2": 376,
+     "3": 35,
+     "4": 4
+    },
+    "missing_reachable": {
+     "1": 53,
+     "2": 101,
+     "3": 1
+    },
+    "valid_not_24": 1290,
+    "valid_not_24_judged_10": 1,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 13,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 644,
+     "10_unsolved": 12,
+     "0_solved": 90,
+     "0_unsolved": 1754,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 1,
+    "answer_10_unsolved_empty": 6,
+    "strict_solved": 734,
+    "authors_solved": 734,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.910699919549477,
+     "2": 0.8415124698310539,
+     "3": 0.9521319388576026,
+     "pooled": 0.9014481094127111
+    },
+    "step_balanced_accuracy": 0.8958480357954095,
+    "step_recall_reachable": 0.8617260186076355,
+    "step_specificity_unreachable": 0.9299700529831836,
+    "sure_correct": 0.9281370923161968,
+    "sure_n": 1809,
+    "likely_reachable": 0.8526672311600338,
+    "missing": {
+     "1": 0.21,
+     "2": 0.1504,
+     "3": 0.014,
+     "4": 0.0016
+    },
+    "answer_precision": 0.9817073170731707,
+    "answer_recall": 0.8773841961852861,
+    "policy_cut": 0.0028,
+    "judge_cut": 0.0945,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "cf0064298f8ba3f955c47a281eedb2c36fc63c65"
+  },
+  "game24_qwen3-8b-bf16_W1_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 12,
+    "empty_answer_total": 28.0,
+    "policy_cut": 8,
+    "judge_replies": 10000,
+    "judge_cut": 1116,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2477,
+    "step": {
+     "1": {
+      "reach_n": 999,
+      "reach_pos": 882,
+      "unreach_n": 1478,
+      "unreach_zero": 1441,
+      "score3_n": 570,
+      "score3_reach": 549,
+      "score1_n": 349,
+      "score1_reach": 333
+     },
+     "2": {
+      "reach_n": 463,
+      "reach_pos": 365,
+      "unreach_n": 2014,
+      "unreach_zero": 1792,
+      "score3_n": 244,
+      "score3_reach": 164,
+      "score1_n": 343,
+      "score1_reach": 201
+     },
+     "3": {
+      "reach_n": 452,
+      "reach_pos": 395,
+      "unreach_n": 2025,
+      "unreach_zero": 2005,
+      "score3_n": 293,
+      "score3_reach": 284,
+      "score1_n": 122,
+      "score1_reach": 111
+     }
+    },
+    "missing": {
+     "1": 675,
+     "2": 394,
+     "3": 37,
+     "4": 7
+    },
+    "missing_reachable": {
+     "1": 26,
+     "2": 72,
+     "3": 1
+    },
+    "valid_not_24": 1582,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 12,
+    "render_partial": 3,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 374,
+     "10_unsolved": 19,
+     "0_solved": 36,
+     "0_unsolved": 2071,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 2,
+    "strict_solved": 410,
+    "authors_solved": 410,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9378280177634235,
+     "2": 0.8708114654824385,
+     "3": 0.9689140088817118,
+     "pooled": 0.9258511640425245
+    },
+    "step_balanced_accuracy": 0.9036591373599867,
+    "step_recall_reachable": 0.857889237199582,
+    "step_specificity_unreachable": 0.9494290375203915,
+    "sure_correct": 0.90063233965673,
+    "sure_n": 1107,
+    "likely_reachable": 0.7923832923832924,
+    "missing": {
+     "1": 0.27,
+     "2": 0.1576,
+     "3": 0.0148,
+     "4": 0.0028
+    },
+    "answer_precision": 0.9516539440203562,
+    "answer_recall": 0.9121951219512195,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1116,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "9b9e8c399049c157717ea6f8189d57d4017cd31b"
+  },
+  "game24_qwen3-8b-bf16_W1_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 15,
+    "empty_answer_total": 64.0,
+    "policy_cut": 11,
+    "judge_replies": 10000,
+    "judge_cut": 1133,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2470,
+    "step": {
+     "1": {
+      "reach_n": 1047,
+      "reach_pos": 967,
+      "unreach_n": 1423,
+      "unreach_zero": 1406,
+      "score3_n": 569,
+      "score3_reach": 560,
+      "score1_n": 415,
+      "score1_reach": 407
+     },
+     "2": {
+      "reach_n": 533,
+      "reach_pos": 388,
+      "unreach_n": 1937,
+      "unreach_zero": 1739,
+      "score3_n": 252,
+      "score3_reach": 169,
+      "score1_n": 334,
+      "score1_reach": 219
+     },
+     "3": {
+      "reach_n": 525,
+      "reach_pos": 479,
+      "unreach_n": 1945,
+      "unreach_zero": 1924,
+      "score3_n": 298,
+      "score3_reach": 292,
+      "score1_n": 202,
+      "score1_reach": 187
+     }
+    },
+    "missing": {
+     "1": 634,
+     "2": 415,
+     "3": 71,
+     "4": 10
+    },
+    "missing_reachable": {
+     "1": 26,
+     "2": 76,
+     "3": 0
+    },
+    "valid_not_24": 1564,
+    "valid_not_24_judged_10": 5,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 2,
+    "expr_other_operator": 0,
+    "render_empty": 15,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 376,
+     "10_unsolved": 13,
+     "0_solved": 72,
+     "0_unsolved": 2039,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 5,
+    "answer_10_unsolved_empty": 5,
+    "strict_solved": 448,
+    "authors_solved": 448,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9607287449392713,
+     "2": 0.8611336032388665,
+     "3": 0.9728744939271255,
+     "pooled": 0.9315789473684211
+    },
+    "step_balanced_accuracy": 0.913386286857959,
+    "step_recall_reachable": 0.8712589073634204,
+    "step_specificity_unreachable": 0.9555136663524977,
+    "sure_correct": 0.9124218051831993,
+    "sure_n": 1119,
+    "likely_reachable": 0.8548895899053628,
+    "missing": {
+     "1": 0.2536,
+     "2": 0.166,
+     "3": 0.0284,
+     "4": 0.004
+    },
+    "answer_precision": 0.9665809768637532,
+    "answer_recall": 0.8392857142857143,
+    "policy_cut": 0.0044,
+    "judge_cut": 0.1133,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "d55e45107fea906fe55e8f3e3bddfdd91573033d"
+  },
+  "game24_qwen3-8b-bf16_W1_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 13,
+    "empty_answer_total": 60.0,
+    "policy_cut": 8,
+    "judge_replies": 10000,
+    "judge_cut": 1046,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2472,
+    "step": {
+     "1": {
+      "reach_n": 1025,
+      "reach_pos": 935,
+      "unreach_n": 1447,
+      "unreach_zero": 1424,
+      "score3_n": 574,
+      "score3_reach": 558,
+      "score1_n": 384,
+      "score1_reach": 377
+     },
+     "2": {
+      "reach_n": 558,
+      "reach_pos": 416,
+      "unreach_n": 1914,
+      "unreach_zero": 1716,
+      "score3_n": 242,
+      "score3_reach": 167,
+      "score1_n": 372,
+      "score1_reach": 249
+     },
+     "3": {
+      "reach_n": 555,
+      "reach_pos": 454,
+      "unreach_n": 1917,
+      "unreach_zero": 1895,
+      "score3_n": 306,
+      "score3_reach": 298,
+      "score1_n": 170,
+      "score1_reach": 156
+     }
+    },
+    "missing": {
+     "1": 617,
+     "2": 378,
+     "3": 44,
+     "4": 9
+    },
+    "missing_reachable": {
+     "1": 5,
+     "2": 74,
+     "3": 0
+    },
+    "valid_not_24": 1544,
+    "valid_not_24_judged_10": 27,
+    "valid_not_24_judged_10_claims_24": 7,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 13,
+    "render_partial": 1,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 465,
+     "10_unsolved": 36,
+     "0_solved": 21,
+     "0_unsolved": 1978,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 27,
+    "answer_10_unsolved_empty": 5,
+    "strict_solved": 486,
+    "authors_solved": 486,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9542880258899676,
+     "2": 0.8624595469255664,
+     "3": 0.9502427184466019,
+     "pooled": 0.9223300970873787
+    },
+    "step_balanced_accuracy": 0.8991033965228346,
+    "step_recall_reachable": 0.8442469597754911,
+    "step_specificity_unreachable": 0.9539598332701781,
+    "sure_correct": 0.9117647058823529,
+    "sure_n": 1122,
+    "likely_reachable": 0.8444924406047516,
+    "missing": {
+     "1": 0.2468,
+     "2": 0.1512,
+     "3": 0.0176,
+     "4": 0.0036
+    },
+    "answer_precision": 0.9281437125748503,
+    "answer_recall": 0.9567901234567902,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1046,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "2c14bec235ece0dbc39d792d6108c76ef0ce69dc"
+  },
+  "game24_qwen3-8b-bf16_W2_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 16,
+    "empty_answer_total": 120.0,
+    "policy_cut": 8,
+    "judge_replies": 10000,
+    "judge_cut": 1115,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2391,
+    "step": {
+     "1": {
+      "reach_n": 859,
+      "reach_pos": 771,
+      "unreach_n": 1532,
+      "unreach_zero": 1512,
+      "score3_n": 398,
+      "score3_reach": 381,
+      "score1_n": 393,
+      "score1_reach": 390
+     },
+     "2": {
+      "reach_n": 345,
+      "reach_pos": 280,
+      "unreach_n": 2046,
+      "unreach_zero": 1814,
+      "score3_n": 166,
+      "score3_reach": 70,
+      "score1_n": 346,
+      "score1_reach": 210
+     },
+     "3": {
+      "reach_n": 375,
+      "reach_pos": 345,
+      "unreach_n": 2016,
+      "unreach_zero": 1993,
+      "score3_n": 275,
+      "score3_reach": 262,
+      "score1_n": 93,
+      "score1_reach": 83
+     }
+    },
+    "missing": {
+     "1": 622,
+     "2": 430,
+     "3": 53,
+     "4": 5
+    },
+    "missing_reachable": {
+     "1": 14,
+     "2": 25,
+     "3": 0
+    },
+    "valid_not_24": 1607,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 16,
+    "render_partial": 79,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 214,
+     "10_unsolved": 33,
+     "0_solved": 64,
+     "0_unsolved": 2189,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 10,
+    "strict_solved": 278,
+    "authors_solved": 278,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9548306148055207,
+     "2": 0.875784190715182,
+     "3": 0.9778335424508574,
+     "pooled": 0.9361494493238534
+    },
+    "step_balanced_accuracy": 0.9174720245590193,
+    "step_recall_reachable": 0.8841038632045598,
+    "step_specificity_unreachable": 0.9508401859134787,
+    "sure_correct": 0.8498212157330155,
+    "sure_n": 839,
+    "likely_reachable": 0.8209134615384616,
+    "missing": {
+     "1": 0.2488,
+     "2": 0.172,
+     "3": 0.0212,
+     "4": 0.002
+    },
+    "answer_precision": 0.8663967611336032,
+    "answer_recall": 0.7697841726618705,
+    "policy_cut": 0.0032,
+    "judge_cut": 0.1115,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "c95a0a23749dcca9397c2cf65bdd0bc7eecbe310"
+  },
+  "game24_qwen3-8b-bf16_W2_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 19,
+    "empty_answer_total": 63.0,
+    "policy_cut": 7,
+    "judge_replies": 10000,
+    "judge_cut": 1186,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2361,
+    "step": {
+     "1": {
+      "reach_n": 847,
+      "reach_pos": 731,
+      "unreach_n": 1514,
+      "unreach_zero": 1493,
+      "score3_n": 403,
+      "score3_reach": 388,
+      "score1_n": 349,
+      "score1_reach": 343
+     },
+     "2": {
+      "reach_n": 352,
+      "reach_pos": 273,
+      "unreach_n": 2009,
+      "unreach_zero": 1734,
+      "score3_n": 191,
+      "score3_reach": 89,
+      "score1_n": 357,
+      "score1_reach": 184
+     },
+     "3": {
+      "reach_n": 389,
+      "reach_pos": 338,
+      "unreach_n": 1972,
+      "unreach_zero": 1954,
+      "score3_n": 288,
+      "score3_reach": 276,
+      "score1_n": 68,
+      "score1_reach": 62
+     }
+    },
+    "missing": {
+     "1": 694,
+     "2": 429,
+     "3": 48,
+     "4": 11
+    },
+    "missing_reachable": {
+     "1": 31,
+     "2": 45,
+     "3": 0
+    },
+    "valid_not_24": 1554,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 1,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 19,
+    "render_partial": 49,
+    "out_of_range_steps": 1,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 248,
+     "10_unsolved": 41,
+     "0_solved": 98,
+     "0_unsolved": 2113,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 5,
+    "strict_solved": 346,
+    "authors_solved": 346,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9419737399407031,
+     "2": 0.8500635324015248,
+     "3": 0.9707750952986023,
+     "pooled": 0.9209374558802768
+    },
+    "step_balanced_accuracy": 0.8939726520331055,
+    "step_recall_reachable": 0.845088161209068,
+    "step_specificity_unreachable": 0.9428571428571428,
+    "sure_correct": 0.8537414965986394,
+    "sure_n": 882,
+    "likely_reachable": 0.7609819121447028,
+    "missing": {
+     "1": 0.2776,
+     "2": 0.1716,
+     "3": 0.0192,
+     "4": 0.0044
+    },
+    "answer_precision": 0.8581314878892734,
+    "answer_recall": 0.7167630057803468,
+    "policy_cut": 0.0028,
+    "judge_cut": 0.1186,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "0a1abdd3077f60559067eef2392ae3358128bfde"
+  },
+  "game24_qwen3-8b-bf16_W2_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 21,
+    "empty_answer_total": 93.0,
+    "policy_cut": 9,
+    "judge_replies": 10000,
+    "judge_cut": 1170,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2399,
+    "step": {
+     "1": {
+      "reach_n": 811,
+      "reach_pos": 703,
+      "unreach_n": 1588,
+      "unreach_zero": 1540,
+      "score3_n": 388,
+      "score3_reach": 360,
+      "score1_n": 363,
+      "score1_reach": 343
+     },
+     "2": {
+      "reach_n": 307,
+      "reach_pos": 228,
+      "unreach_n": 2092,
+      "unreach_zero": 1837,
+      "score3_n": 174,
+      "score3_reach": 56,
+      "score1_n": 309,
+      "score1_reach": 172
+     },
+     "3": {
+      "reach_n": 327,
+      "reach_pos": 293,
+      "unreach_n": 2072,
+      "unreach_zero": 2055,
+      "score3_n": 243,
+      "score3_reach": 233,
+      "score1_n": 67,
+      "score1_reach": 60
+     }
+    },
+    "missing": {
+     "1": 643,
+     "2": 432,
+     "3": 83,
+     "4": 10
+    },
+    "missing_reachable": {
+     "1": 27,
+     "2": 31,
+     "3": 0
+    },
+    "valid_not_24": 1710,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 0,
+    "expr_other_operator": 0,
+    "render_empty": 21,
+    "render_partial": 16,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 143,
+     "10_unsolved": 12,
+     "0_solved": 77,
+     "0_unsolved": 2268,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 8,
+    "strict_solved": 220,
+    "authors_solved": 220,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9349729053772405,
+     "2": 0.8607753230512714,
+     "3": 0.9787411421425594,
+     "pooled": 0.924829790190357
+    },
+    "step_balanced_accuracy": 0.895713000081813,
+    "step_recall_reachable": 0.8470588235294118,
+    "step_specificity_unreachable": 0.9443671766342142,
+    "sure_correct": 0.8062111801242235,
+    "sure_n": 805,
+    "likely_reachable": 0.7780784844384303,
+    "missing": {
+     "1": 0.2572,
+     "2": 0.1728,
+     "3": 0.0332,
+     "4": 0.004
+    },
+    "answer_precision": 0.9225806451612903,
+    "answer_recall": 0.65,
+    "policy_cut": 0.0036,
+    "judge_cut": 0.117,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "e4c25744f58aa354459368ad34e024475ac28927"
+  },
+  "game24_qwen3-8b-bf16_W3_even_s0_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 11,
+    "empty_answer_total": 37.0,
+    "policy_cut": 0,
+    "judge_replies": 10000,
+    "judge_cut": 1120,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2457,
+    "step": {
+     "1": {
+      "reach_n": 812,
+      "reach_pos": 715,
+      "unreach_n": 1645,
+      "unreach_zero": 1622,
+      "score3_n": 359,
+      "score3_reach": 343,
+      "score1_n": 379,
+      "score1_reach": 372
+     },
+     "2": {
+      "reach_n": 251,
+      "reach_pos": 188,
+      "unreach_n": 2206,
+      "unreach_zero": 1960,
+      "score3_n": 180,
+      "score3_reach": 69,
+      "score1_n": 254,
+      "score1_reach": 119
+     },
+     "3": {
+      "reach_n": 285,
+      "reach_pos": 258,
+      "unreach_n": 2172,
+      "unreach_zero": 2155,
+      "score3_n": 201,
+      "score3_reach": 189,
+      "score1_n": 74,
+      "score1_reach": 69
+     }
+    },
+    "missing": {
+     "1": 671,
+     "2": 368,
+     "3": 72,
+     "4": 4
+    },
+    "missing_reachable": {
+     "1": 26,
+     "2": 21,
+     "3": 2
+    },
+    "valid_not_24": 1656,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 2,
+    "expr_other_operator": 2,
+    "render_empty": 11,
+    "render_partial": 22,
+    "out_of_range_steps": 1,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 220,
+     "10_unsolved": 25,
+     "0_solved": 31,
+     "0_unsolved": 2224,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 3,
+    "strict_solved": 251,
+    "authors_solved": 251,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9511599511599511,
+     "2": 0.8742368742368742,
+     "3": 0.9820919820919821,
+     "pooled": 0.9358296024962691
+    },
+    "step_balanced_accuracy": 0.9068956610934051,
+    "step_recall_reachable": 0.8612759643916914,
+    "step_specificity_unreachable": 0.9525153577951188,
+    "sure_correct": 0.8121621621621622,
+    "sure_n": 740,
+    "likely_reachable": 0.7920792079207921,
+    "missing": {
+     "1": 0.2684,
+     "2": 0.1472,
+     "3": 0.0288,
+     "4": 0.0016
+    },
+    "answer_precision": 0.8979591836734694,
+    "answer_recall": 0.8764940239043825,
+    "policy_cut": 0.0,
+    "judge_cut": 0.112,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "6a87df211d1127542a48572b04a85bb5ebc06379"
+  },
+  "game24_qwen3-8b-bf16_W3_even_s1_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 9,
+    "empty_answer_total": 27.0,
+    "policy_cut": 1,
+    "judge_replies": 10000,
+    "judge_cut": 1201,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2490,
+    "step": {
+     "1": {
+      "reach_n": 812,
+      "reach_pos": 713,
+      "unreach_n": 1678,
+      "unreach_zero": 1649,
+      "score3_n": 333,
+      "score3_reach": 316,
+      "score1_n": 409,
+      "score1_reach": 397
+     },
+     "2": {
+      "reach_n": 292,
+      "reach_pos": 230,
+      "unreach_n": 2198,
+      "unreach_zero": 1929,
+      "score3_n": 170,
+      "score3_reach": 70,
+      "score1_n": 329,
+      "score1_reach": 160
+     },
+     "3": {
+      "reach_n": 325,
+      "reach_pos": 278,
+      "unreach_n": 2165,
+      "unreach_zero": 2148,
+      "score3_n": 205,
+      "score3_reach": 197,
+      "score1_n": 90,
+      "score1_reach": 81
+     }
+    },
+    "missing": {
+     "1": 728,
+     "2": 419,
+     "3": 46,
+     "4": 3
+    },
+    "missing_reachable": {
+     "1": 26,
+     "2": 20,
+     "3": 0
+    },
+    "valid_not_24": 1647,
+    "valid_not_24_judged_10": 2,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 1,
+    "expr_other_operator": 1,
+    "render_empty": 9,
+    "render_partial": 0,
+    "out_of_range_steps": 0,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 252,
+     "10_unsolved": 11,
+     "0_solved": 21,
+     "0_unsolved": 2216,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 2,
+    "answer_10_unsolved_empty": 2,
+    "strict_solved": 273,
+    "authors_solved": 273,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9485943775100402,
+     "2": 0.8670682730923694,
+     "3": 0.97429718875502,
+     "pooled": 0.9299866131191432
+    },
+    "step_balanced_accuracy": 0.901149991039768,
+    "step_recall_reachable": 0.85444366689993,
+    "step_specificity_unreachable": 0.947856315179606,
+    "sure_correct": 0.8234463276836158,
+    "sure_n": 708,
+    "likely_reachable": 0.7705314009661836,
+    "missing": {
+     "1": 0.2912,
+     "2": 0.1676,
+     "3": 0.0184,
+     "4": 0.0012
+    },
+    "answer_precision": 0.9581749049429658,
+    "answer_recall": 0.9230769230769231,
+    "policy_cut": 0.0004,
+    "judge_cut": 0.1201,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "991477171f970d02e55888cdef36ee4dd7e12ec9"
+  },
+  "game24_qwen3-8b-bf16_W3_even_s2_r50": {
+   "counts": {
+    "attempts": 2500,
+    "empty_answers": 17,
+    "empty_answer_total": 66.0,
+    "policy_cut": 9,
+    "judge_replies": 10000,
+    "judge_cut": 1132,
+    "memory_len_sum": 61250,
+    "memory_len_n": 2500,
+    "memory_empty": 50,
+    "steps_attempts_checked": 2476,
+    "step": {
+     "1": {
+      "reach_n": 823,
+      "reach_pos": 722,
+      "unreach_n": 1653,
+      "unreach_zero": 1618,
+      "score3_n": 377,
+      "score3_reach": 360,
+      "score1_n": 380,
+      "score1_reach": 362
+     },
+     "2": {
+      "reach_n": 299,
+      "reach_pos": 231,
+      "unreach_n": 2177,
+      "unreach_zero": 1909,
+      "score3_n": 186,
+      "score3_reach": 70,
+      "score1_n": 313,
+      "score1_reach": 161
+     },
+     "3": {
+      "reach_n": 337,
+      "reach_pos": 314,
+      "unreach_n": 2139,
+      "unreach_zero": 2115,
+      "score3_n": 225,
+      "score3_reach": 212,
+      "score1_n": 113,
+      "score1_reach": 102
+     }
+    },
+    "missing": {
+     "1": 665,
+     "2": 396,
+     "3": 58,
+     "4": 8
+    },
+    "missing_reachable": {
+     "1": 17,
+     "2": 24,
+     "3": 0
+    },
+    "valid_not_24": 1613,
+    "valid_not_24_judged_10": 0,
+    "valid_not_24_judged_10_claims_24": 0,
+    "expr_decimal": 3,
+    "expr_other_operator": 2,
+    "render_empty": 17,
+    "render_partial": 5,
+    "out_of_range_steps": 3,
+    "out_of_range_answer": 0,
+    "answer": {
+     "10_solved": 233,
+     "10_unsolved": 16,
+     "0_solved": 31,
+     "0_unsolved": 2220,
+     "other_solved": 0,
+     "other_unsolved": 0
+    },
+    "answer_10_unsolved_valid_not_24": 0,
+    "answer_10_unsolved_empty": 5,
+    "strict_solved": 264,
+    "authors_solved": 264,
+    "strict_only": 0,
+    "authors_only": 0
+   },
+   "summary": {
+    "attempts": 2500,
+    "step_agreement": {
+     "1": 0.9450726978998385,
+     "2": 0.864297253634895,
+     "3": 0.9810177705977383,
+     "pooled": 0.9301292407108239
+    },
+    "step_balanced_accuracy": 0.9068099850139589,
+    "step_recall_reachable": 0.8684030157642221,
+    "step_specificity_unreachable": 0.9452169542636958,
+    "sure_correct": 0.8147208121827412,
+    "sure_n": 788,
+    "likely_reachable": 0.7754342431761787,
+    "missing": {
+     "1": 0.266,
+     "2": 0.1584,
+     "3": 0.0232,
+     "4": 0.0032
+    },
+    "answer_precision": 0.9357429718875502,
+    "answer_recall": 0.8825757575757576,
+    "policy_cut": 0.0036,
+    "judge_cut": 0.1132,
+    "memory_len_mean": 24.5,
+    "memory_empty": 0.02
+   },
+   "commit": "88e127cafd77c7d836c18d2cbe7b14e407b3462c"
+  }
+ }
+}

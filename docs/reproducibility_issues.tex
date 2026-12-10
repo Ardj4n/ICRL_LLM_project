@@ -1,0 +1,875 @@
+\documentclass[10pt,a4paper]{article}
+% Compile: pdflatex reproducibility_issues.tex, three times (contents, links, longtable widths).
+% Numbers of Section C: python pilot/oracle_vs_judge.py --json docs/oracle_vs_judge.json
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+\renewcommand{\arraystretch}{1.12}
+\urlstyle{tt}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\OBS}{\textsf{\textbf{OBSERVED}}}
+\newcommand{\INF}{\textsf{\textbf{INFERRED}}}
+\newcommand{\Kept}{\textbf{Kept and declared.}}
+\newcommand{\Meas}{\textbf{Measured.}}
+\newcommand{\Avoid}{\textbf{Avoided by our implementation.}}
+\newcommand{\NA}{\textbf{Not applicable.}}
+\newcommand{\Decl}{\textbf{Declared only.}}
+\newcommand{\Recheck}{\textbf{Re-check:}}
+\newcommand{\ic}[1]{\texttt{icrl:#1}}
+\newcommand{\ilink}[1]{\hyperlink{iss-#1}{#1}}
+
+% One issue: ID, title, paper, code, status, effect, handling.
+\newcommand{\issue}[7]{%
+  \par\addvspace{1.2ex}\noindent\hypertarget{iss-#1}{}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{1.75cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{\textbf{#1}\enspace\textbf{#2}}\\
+    \midrule
+    Paper & #3\\
+    Code & #4\\
+    Status & #5\\
+    Effect & #6\\
+    Handling & #7\\
+    \bottomrule
+  \end{tabularx}\par}
+
+% One deviation or incident of ours: ID, title, what, evidence, effect.
+\newcommand{\dev}[5]{%
+  \par\addvspace{1.2ex}\noindent\hypertarget{iss-#1}{}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{1.75cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{\textbf{#1}\enspace\textbf{#2}}\\
+    \midrule
+    What & #3\\
+    Evidence & #4\\
+    Effect & #5\\
+    \bottomrule
+  \end{tabularx}\par}
+
+\renewcommand{\thesection}{\Alph{section}}
+\hypersetup{pdftitle={Reproducibility issues: ICRL prompting on the Game of 24}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Reproducibility issues: ICRL prompting on the Game of 24}\\[0.8ex]
+  {\large Every issue re-verified in the code and data on 2026-12-10}
+\end{center}
+
+\tableofcontents
+
+%======================================================================
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+
+\textbf{Paper.} K.~Song, A.~Moeini, P.~Wang, L.~Gong, R.~Chandra, S.~Zhang, Y.~Qi,
+\emph{Reward Is Enough: LLMs Are In-Context Reinforcement Learners}, ICLR 2026,
+arXiv 2506.06303v6 (\path{doc/2506.06303v6.pdf}). Page numbers below are the paper's
+(the PDF page and the printed page are the same). The claim under test: with a scalar
+reward in the context and alternating explore/exploit instructions (``ICRL Preset''), an
+LLM improves over episodes; on the Game of 24, GPT-4.1 reaches 90\,\% after 50 trials
+(Table~1, p.~6).
+
+\textbf{Our setup.} The authors' Game of 24 code (\path{authors/}, tag
+\code{icrl-proposal-base}, commit \code{43429cd}) runs unchanged through a wrapper
+(\path{pilot/run_game24_pilot.py}); conditions patch named lines in memory
+(\path{pilot/patches.py}, \path{pilot/conditions.py}). Qwen3-8B in bf16 is policy and
+judge, with its chat template and thinking off; 50 problems (rows 900, 902, \ldots, 998);
+50 rounds; seeds 0, 1, 2; ten conditions (C1--C7, W1--W3; C1 is the authors' code).
+Success is always an independent strict checker. Protocol: \path{PROTOCOL_GAME24.md}.
+
+\textbf{Method of this document.} Each issue was checked again from scratch: the code by
+reading the cited lines, the paper by its text, the data from the \code{results/<run>}
+branches (heads as of 2026-12-10, commit per run in \path{docs/oracle_vs_judge.json}).
+\OBS{} means seen now in code, text or data; \INF{} means reasoned from them.
+Where an earlier note (\path{journal/2026-12-02_game24_checks.md}, \path{PROTOCOL_GAME24.md},
+\path{JOURNAL.md}) turns out wrong or out of date, the entry says so after
+``\Recheck'', and Section~\ref{sec:corrections} collects these cases. No GPU job was run
+and no run code was changed.
+
+\textbf{Abbreviations.}\\[0.3ex]
+\begin{tabular}{@{}ll@{}}
+  \code{icrl:N} & \path{authors/experiments/game24/game24_icrl.py}, line N \\
+  \code{demos:N} & \path{authors/experiments/game24/game24_3steps.txt} \\
+  \code{rej:N} & \path{authors/experiments/game24/baselines/game24_rejection.py} \\
+  \code{attn:N} & \path{authors/analysis/attention_analysis/analyze_all_questions.py} \\
+  \code{pilot:N} & \path{pilot/run_game24_pilot.py} \\
+  r* & the exact checker's success; the paper's ground-truth reward \\
+  Oracle analysis & \path{pilot/oracle_vs_judge.py}, Section~\ref{sec:measure} \\
+  Checks note & \path{journal/2026-12-02_game24_checks.md} \\
+\end{tabular}
+
+%======================================================================
+\section{Paper against the authors' code}\label{sec:paper-code}
+
+\small
+
+\issue{A01}{Answer reward: an LLM-judged 0/10, not a sum of step rewards}
+{Four rewards per episode on the judge's 0--3 scale (p.~6, p.~7). In Fig.~10 (p.~19)
+the answer's tag is the sum of the step rewards (3+0+0 shows 3; 3+3+0 shows 6).}
+{The fourth reward is a separate judge call on the solution, scored 0 or 10
+(\ic{352-356}), parsed like the step scores (\ic{492-508}); the total is the sum of all
+four, 0--19 (\ic{511}).}
+{\OBS{} (code and paper).}
+{The answer reward has another scale and meaning than in the paper; one correct answer
+weighs as much as 3.3 ``sure'' steps. The rewards in every prompt of ours are the code's.}
+{\Kept{} C1 is the code; all conditions share it. \Meas{} Judge's 10/0 against the strict
+checker (Table~\ref{tab:answer}): precision 87.6--95.8\,\%, recall 71.7--100\,\% per
+condition.}
+
+\issue{A02}{The answer judge does not require ``= 24''}
+{The answer is correct only if it reaches 24 (p.~6, ``Evaluation'').}
+{The solution prompt gives 0 only for ``using numbers outside of the 4 input numbers or
+wrong calculations'', otherwise 10 (\ic{354-355}); 24 is not named. The policy is told to
+answer ``even if it does not equal 24'' (\ic{224}; also Fig.~7).}
+{\OBS.}
+{A valid expression that misses 24 can earn 10. Measured on the 24 judged 50-round runs:
+of 39{,}318 valid expressions (only $+-\times/$, each input once) whose value is not 24,
+64 got 10 (0.16\,\%); 47 of them do not claim 24, 17 falsely claim it
+(Table~\ref{tab:answer}).}
+{\Kept{} \Meas{} \Recheck{} ``the judge is too generous on solutions: 10 for 32 attempts,
+15 really solved'' (\path{JOURNAL.md}, 2026-11-03; checks note \S2, item~1) came from 3
+rounds of 8B-AWQ. It does not hold for the bf16 runs.}
+
+\issue{A03}{``4 thinking steps'' in the text, 3 steps and an answer in the code}
+{``containing a total of 4 thinking steps'' (p.~6); ``we use CoT to prompt the LLM for 4
+thinking steps, only 4 rewards are available'' (p.~7).}
+{Three steps and an answer: demos (\code{demos:5-8}), required format Step1--Step3 and
+\code{**Answer**} (\ic{224}), three step judges and one solution judge (\ic{330-356}).
+Figs.~7 and 10 also show 3 steps and an answer.}
+{\OBS.}
+{Wording only: the 4 rewards are 3 step rewards and 1 answer reward.}
+{\Decl}
+
+\issue{A04}{Demos labelled \code{**Reward**: 0}}
+{Fig.~7 (p.~17): five demos without a reward line.}
+{Each demo ends with \code{**Reward**: 0} (\code{demos:9, 19, 29, 39, 49}); all five
+solutions are correct.}
+{\OBS.}
+{Five correct solutions carry the lowest reward, against what ``reward'' means. Present in
+every prompt of the code.}
+{\Kept{} in C1 and all conditions except C5 (line removed, \path{pilot/conditions.py:81-82})
+and W1 (shown as regret 19, \path{pilot/conditions.py:83-84}). Its own effect is not isolated.}
+
+\issue{A05}{Total labelled ``Reward'' while the instruction says ``Return''; answer score
+shown only inside the total}
+{Fig.~10: a \code{<Reward: x>} after each step and after the answer, no total. Fig.~4:
+``the Rewards for each step of the Response''.}
+{Tags after steps 1--3 only (\ic{176-179}); the answer score is never shown on its own.
+The total is printed as \code{**Reward**: T} (\ic{198}); the \code{**Return**} line is
+commented out (\ic{197}), while the exploration text says ``a total Return of the steps''
+(\ic{62}).}
+{\OBS.}
+{The model must infer the answer score from the total (e.g.\ 3, 1, 3 shown, total 17), and
+one value has two names.}
+{\Kept{} Shared by all conditions. W1 renames both to ``Regret'' consistently
+(\path{pilot/patches.py:38-48}).}
+
+\issue{A06}{Explore/exploit phase: code explores on even 0-based rounds}
+{``When the episode number K is even, we use the exploration instruction. When [\ldots] odd,
+[\ldots] exploitation'' (p.~5); Algorithm~1 counts $k = 1, \ldots, K$ (p.~4).}
+{\code{round_idx} starts at 0 (\ic{145}); odd rounds exploit, all others explore
+(\ic{206-209}). The first round explores, with an empty memory. The commented-out block
+(\ic{210-213}) has the same order.}
+{Code \OBS; that the paper counts episodes from 1 is \INF{} from Algorithm~1.}
+{If episodes count from 1, the paper's first episode exploits and every later phase is
+swapped against the code. The code explores in 25 of 50 rounds (13 of 25).}
+{\Kept{} C1 is the code. C7 changes the schedule, but the order itself is not tested.
+\Recheck{} the checks note (\S2, row d) says ``the opposite order is commented out''.
+Wrong: the commented block is equivalent.}
+
+\issue{A07}{Instruction texts differ from Figs.~4--6}
+{Figs.~4--6 (p.~16).}
+{\ic{60}, \ic{62}, \ic{64}: every text adds the answer format; Fig.~4's ``and the Rewards
+for each step'' becomes ``the Reward for each step [\ldots], and a total Return of the
+steps'', plus ``while making sure it correctly follows the task instruction''; Fig.~6 gains
+a repeated format clause and ``two options,'' for ``two options:''. Word for word in
+\path{PROTOCOL_GAME24.md}, ``Instruction texts'' (re-checked, correct).}
+{\OBS.}
+{Same gist; the code's texts are longer and stress the format. Effect unknown.}
+{\Kept{} C1 and C7 use \ic{60}/\ic{62}; W2 uses \ic{64}; W3 renames its words. The
+paper's wording is not tested.}
+
+\issue{A08}{Prompt layout and order differ from Figs.~7 and 10 (found in re-check)}
+{Fig.~7: demos as \code{Input} / \code{Step1:} / \code{Answer}, then one \code{**Task**}
+line with the format, then the question. Fig.~10: buffer, then $s_{ICRL}$, then $s_{task}$.}
+{Each demo has its own, different \code{**Task**} line (``Each step, you are only allowed
+to choose two of the remaining numbers'', \code{demos:2}), \code{**Prompt**: Input:},
+\code{**Response**:} and \code{Step 1:} with a space (\code{demos:2-8}). Order: demos,
+attempts, instruction, format suffix, \code{/no_think}, question (\ic{152-233}). The rule
+text \code{task_prompt} (\ic{141}) is defined but never sent.}
+{\OBS.}
+{The figures do not show what the code sends. Effect unknown.}
+{\Kept{} C1's prompts are byte-identical to the authors' code
+(\path{pilot/tests/test_conditions.py}).}
+
+\issue{A09}{Judge prompts differ from Fig.~12 (found in re-check)}
+{Fig.~12 (p.~20): one step prompt (``two remaining numbers [\ldots] the current step is'');
+3/1/0. No solution prompt is shown.}
+{Three step prompts worded differently (``four numbers'', ``three numbers'', ``two
+numbers'') and a solution prompt (\ic{330-356}). The step texts are cut from the answer by
+splitting on \code{(left: } (\ic{298-320}); a missing tag gives an empty step.}
+{\OBS.}
+{The judge is not the one in the figure. We measure the code's judge, not the figure's.}
+{\Kept{} \Meas{} Step agreement with an exact oracle 90.8--95.5\,\% per condition
+(Table~\ref{tab:steps}).}
+
+\issue{A10}{Sampling parameters are not stated in the paper}
+{No temperature, top\_p or token limit for the Game of 24 (whole text searched).}
+{Policy $T = 0.6$, top\_p 0.95, 1000 tokens (\ic{95}, \ic{111}); judge $T = 0$, top\_p 1,
+1024 tokens (\ic{414}); one sample each.}
+{\OBS.}
+{The paper's runs cannot be matched in sampling, and its API path sends none of these
+values (\ilink{A20}).}
+{\Kept{} We use the code's values (\path{PROTOCOL_GAME24.md}, ``Settings'').}
+
+\issue{A11}{51 rounds in the code, 50 trials in the paper (found in re-check)}
+{``after 50 trials'' (p.~7); Figs.~2, 3 and 13 end at 50.}
+{\code{evaluate_checkpoint(..., n=51, ...)} (\ic{94}), called without arguments (\ic{605}).}
+{\OBS.}
+{One extra episode; negligible.}
+{\Avoid{} Our runs have 50 rounds (\code{--rounds 50}, \code{run.json}).}
+
+\issue{A12}{Best-of-N drops the instructions and the opening tag}
+{Best-of-N samples independently (p.~7).}
+{With \code{rejection_sampling}, \ic{163-221} is skipped: no memory, no opening
+\code{<instructions>} tag, no instruction. The suffix (\ic{224}), \code{/no_think}
+(\ic{228}) and the closing \code{</instructions>} (\ic{230}) remain.}
+{\OBS.}
+{The vLLM Best-of-N prompt differs from an ICRL prompt by more than the memory (longest
+round-0 prompt 910 against 1037 tokens, checks note \S2).}
+{\Avoid{} Our no-memory control C3 runs the ICRL path with an empty memory
+(\path{pilot/conditions.py:93}), never \code{--method best-of-n}.}
+
+\issue{A13}{\code{num_weak_demo = 0} gives the full memory}
+{Short context keeps the last 3 episodes (p.~8).}
+{\code{sample["weak_demos"][-num_weak_demo:]} (\ic{165}); with 0 the slice is
+\code{[0:]}, the whole list.}
+{\OBS{} (Python slicing).}
+{A ``no memory'' setting through this knob silently keeps everything. Values $\geq 1$ work.}
+{\Avoid{} C2 and C3 select the memory in a hook (\path{pilot/conditions.py:92-93}).}
+
+\issue{A14}{\code{zero_reward}, \code{no_reward} and \code{exploration_only} remove rewards
+only in part}
+{Zero rewards: ``We set all rewards to 0''; exploration only: ``without the reward
+signal'' (p.~8).}
+{\code{zero_reward} zeroes only the total (\ic{187-188}); the step tags stay
+(\ic{176-179}). \code{no_reward} removes tags and total (\ic{173}, \ic{186}) but keeps the
+demos' reward lines and the reward words of the instructions, and renders the answer by
+another path (\ic{183}). \code{exploration_only} keeps all rewards (\ic{214}); only
+\code{no_reward_exploration} (\ic{57}, \ic{218}) drops the reward words.}
+{\OBS; which flags produced Figs.~3 and 14 is unknown.}
+{The paper's zero-reward and exploration-only curves cannot be tied to a code path.}
+{\NA{} We did not rerun the paper's ablations. Our C5 removes every reward value,
+the demos' included (\path{pilot/patches.py:35-37}, \path{pilot/conditions.py:81-82}).}
+
+\issue{A15}{Judge parser: first integer, unclipped, missing becomes 0}
+{Scores 3/1/0 (Fig.~12).}
+{The first match of \code{**Answer**:} followed by an optional sign and digits
+(\ic{493-498}); any integer is taken and never clipped; no match gives 0 (\ic{500-502}),
+the same as ``impossible''.}
+{\OBS.}
+{Out-of-range and missing scores enter the rewards. Measured (24 judged runs, 240{,}000
+replies): 5 step scores outside $\{0, 1, 3\}$ (W2: 1, W3: 4), no answer score outside
+$\{0, 10\}$; 27{,}136 replies (11.3\,\%) had no score and became 0.}
+{\Kept{} \Meas{} Table~\ref{tab:missing}.}
+
+\issue{A16}{Judge cut at 1024 tokens}
+{Not stated.}
+{\code{max_tokens=1024} (\ic{414}); a cut reply has usually not written its score yet, so
+\ilink{A15} turns it into 0.}
+{\OBS{} (counts in \code{rounds.jsonl}).}
+{27{,}230 of 240{,}000 judge replies (11.3\,\%) were cut, almost exactly as many as had no
+score (27{,}136): missing scores are nearly all cuts (\INF: the records do not link a cut to
+its reply). Most fall on steps the oracle calls unreachable, where 0 is right; 1{,}600 hid
+a reachable step.}
+{\Kept{} \Meas{} Tables~\ref{tab:cut} and \ref{tab:missing}.}
+
+\issue{A17}{Empty answers are judged}
+{Not stated.}
+{No \code{<answer>} tag gives an empty text (\ic{262-266}) and empty steps
+(\ic{298-326}); all four are still sent to the judge.}
+{\OBS.}
+{Measured (24 judged runs): 323 empty answers; 118 of them got the answer score 10; mean
+total of an empty answer 3.5--6.3 per condition. In memory an empty attempt shows only its
+question and total (\ic{176} fails at once, then \ic{181}).}
+{\Kept{} \Meas{} Tables~\ref{tab:cut} and \ref{tab:answer}. \Recheck{} the checks note
+(\S2, item~11) had 2 empty attempts with mean return 6.5; superseded by these counts.}
+
+\issue{A18}{Memory attempts rendered in part, then again in full}
+{Fig.~10 shows each attempt once, with its tags.}
+{The \code{try} at \ic{175-181} appends piece by piece; if a later split fails (fewer
+than three \code{Step}, or no \code{**Answer**}), the written part stays and the whole
+answer is appended again (\ic{181}), without tags.}
+{\OBS.}
+{Some memory attempts appear twice in part. Attempts that would render this way: C1 0,
+C7 39, W2 144, other conditions $\leq 27$ of 7{,}500.}
+{\Kept{} \Meas{} Table~\ref{tab:cut}.}
+
+\issue{A19}{Checker accepts other operators, fails on decimals, and evaluates model text}
+{SymPy on extracted operands and operators (p.~6).}
+{\code{sympify} of the text before the first \code{=} (\ic{369-370}); operands by a
+regular expression and \code{int()} (\ic{373-381}) must equal the inputs (\ic{393-399}).
+Other operators (\code{**}, \code{^}, \code{!}) pass if the digits match; \code{int()}
+raises on a decimal, which gives $-30$ (\ic{403-410}). \code{sympify} uses \code{eval}.}
+{\OBS.}
+{Possible false successes (other operators) and false failures (only for an input written
+as a decimal, e.g.\ 4.0, \INF); \code{eval} is a safety issue, not a validity one.
+Measured: our strict checker (only $+-\times/$ and parentheses, exact fractions, each
+input once; \path{pilot/strict_checker.py}) agrees on all 76{,}250 attempts of the 31 runs
+(10{,}077 solved by both, no disagreement). The 29 answers with a decimal or another
+character are wrong under both.}
+{\Meas{} The strict checker is our ground truth (Table~\ref{tab:checker}).
+\Recheck{} ``\code{int()} fails on decimals, a false failure'' (checks note \S2, item~12)
+can happen only for an input written as a decimal; it never did.}
+
+\issue{A20}{API path sends no sampling parameters}
+{GPT-4.1 ``accessed through api calls'' (p.~6).}
+{\code{client.responses.create(model=..., input=p)} for policy (\ic{243}) and judge
+(\ic{427}): no temperature, top\_p or token limit.}
+{\OBS; that the paper's numbers come from this path is \INF{} (\code{gpt-4.1} at
+\ic{240}, \ic{417}).}
+{The paper's runs used the API defaults (\INF), not the values of \ilink{A10}: the judge
+was then neither greedy nor capped.}
+{\NA{} We use the vLLM path.}
+
+\issue{A21}{Raw generations are not saved}
+{Not stated.}
+{The judge loop reuses \code{generated_text} and \code{model_answer} (\ic{445-460}):
+\code{findall} on a list of four replies raises \code{TypeError}, which is caught, so both
+become empty strings and are saved as \code{generated_text} and \code{answer}
+(\ic{530-531}). Only the \code{<answer>} body survives, as \code{model_answer} (\ic{534});
+text outside the tag is lost. Output files are overwritten every round (\ic{541},
+\ic{583-590}).}
+{\OBS{} (code, and a one-line check that \code{re.findall} on a list raises).}
+{The authors' saved output cannot show what the policy wrote outside the tag.}
+{\Avoid{} The wrapper keeps every raw reply (\code{pilot:197-212}) and one record per
+attempt (\path{pilot/attempts.py:14-29}). \Recheck{} stronger than the checks note
+(\S2, item~16): both fields are always empty, not just overwritten.}
+
+\issue{A22}{No resume}
+{Not stated.}
+{\code{load_samples} reloads the pickle (\ic{128-130}) but the loop restarts at round 0
+(\ic{145}), so attempts are appended a second time.}
+{\OBS.}
+{A crashed run cannot continue; a reload builds a wrong memory.}
+{\Avoid{} Resume from \code{attempts.jsonl} (\code{pilot:447-452}, \code{pilot:500-507},
+\path{pilot/attempts.py:32-75}), refused if settings differ (\code{pilot:365-377}). Used
+once (\ilink{B06}).}
+
+\issue{A23}{The API Best-of-N baseline is another setup}
+{Best-of-N with GPT-4.1 on the 100 problems, selected with r* (pp.~6--7, Table~1: 49\,\%).}
+{\path{game24_rejection.py} reads another demo file, \code{game24_rejection.txt}
+(\code{rej:58}), uses \code{gpt-4.1-mini} as policy and judge (\code{rej:142},
+\code{rej:251}) and 48 problems (\code{rej:54}).}
+{\OBS; whether Table~1 comes from this file is unknown.}
+{The 49\,\% baseline may not be the stated setup.}
+{\NA{} We ran no Best-of-N baseline.}
+
+\issue{A24}{Game of 24 code defaults to Qwen3-32B; the paper reports it only with GPT-4.1}
+{``We choose the GPT-4.1 model for this experiment'' (p.~6). Qwen3-32B appears only for
+creative writing, AIME, HMMT and attention (pp.~9--10, 21--23).}
+{\code{api_eval = False} (\ic{43}), so vLLM with \code{Qwen/Qwen3-32B} on 2 GPUs
+(\ic{48-50}).}
+{\OBS.}
+{The published default does not run the published experiment, and no Game of 24 number
+exists for Qwen3-32B.}
+{\Decl{} We run the vLLM path with Qwen3-8B (\ilink{B01}).}
+
+\issue{A25}{Attention analysis loads Qwen3-32B in 4-bit}
+{``using Qwen3-32B'' (p.~10; App.~C.2, p.~23); no quantisation is named.}
+{\code{Qwen3AttentionVisualizer(model_name="Qwen/Qwen3-32B", load_in_4bit=True)}
+(\code{attn:176-179}); the test labels are drawn without a seed (\code{attn:198}).}
+{\OBS.}
+{The paper's attention weights are those of a 4-bit model, and its labels cannot be redrawn.}
+{\Meas{} Attention-heads job (\path{PROTOCOL_GAME24.md}, 2026-12-05): their code with
+Qwen3-8B in bf16, seeded labels and an empirical null, on C1's attempts (150 questions).
+Last 18 of 36 layers: 254 of 576 heads significant (44.1\,\%), 29 (5.0\,\%) under null
+labels; paper: 597 of 2{,}048 (29.1\,\%).}
+
+\issue{A26}{API keys in the authors' repository}
+{``We release all code'' (p.~1).}
+{Upstream tag \code{icrl-proposal-base} (\code{43429cd}) holds 7 hard-coded key strings
+(2 distinct keys) in 6 files of creative writing and
+\path{analysis/beyond_parametric_knowledge}; none in the Game of 24 (counted in
+\path{ignored/ICRL-for-LLM-Agent} without printing them).}
+{\OBS.}
+{Security, not validity: the keys are public.}
+{\NA{} for results. Removed from our copy (\path{tools/sync_authors.py:37-45},
+\path{authors/UPSTREAM.json}). \Recheck{} ``7 API keys removed'' (\path{JOURNAL.md},
+2026-11-01) means 7 occurrences of 2 keys.}
+
+\issue{A27}{Hard-coded paths and an unpinned dependency (found in re-check)}
+{``We release all code'' (p.~1).}
+{The problems come from the Tree-of-Thoughts repository at the fixed path
+\code{/tree-of-thought-llm/src} (\ic{74}), with no commit named; the demos and the pickle
+are read and written in the working directory (\ic{103}, \ic{541}); output goes under
+\code{/sfs/weka/scratch/...} (\ic{578-580}).}
+{\OBS.}
+{The code runs only on the authors' machine as it is; the problem file could change.}
+{\Avoid{} \code{--tot-path} and ToT commit \code{8050e67} (\path{pilot/setup_renku.sh}, lines
+12, 21), \code{chdir} (\code{pilot:521}), writes redirected (\code{pilot:355-362}).}
+
+\issue{A28}{Index 999 of the problem window is one of the 5 demos}
+{100 problems (p.~6).}
+{Rows $900 + i$, $i = 0, \ldots, 99$ (\ic{97}, \ic{116-117}). Row 999 of \code{24.csv}
+is \code{4 9 10 13} (public file re-read), the third demo (\code{demos:23}).}
+{\OBS.}
+{One of the paper's 100 problems has its solution in every prompt (at most 1 point of
+success rate, \INF).}
+{\Avoid{} Batch A uses even rows only (\code{pilot:445-446}); 999 is in batch B, which
+was not run.}
+
+\issue{A29}{Error bands are over tasks; no seeds are reported}
+{Bands are $\pm 1$ standard error ``across the evaluated tasks'' (Fig.~2, p.~6; Fig.~3,
+p.~9). No seed or number of repeats anywhere.}
+{No seed for the engine or the requests (\ic{48-50}, \ic{111}, \ic{414}).}
+{\OBS.}
+{The paper's spread leaves out run-to-run variation, and its numbers cannot be rerun.}
+{\Avoid{} in part: 3 seeds per condition, engine seed set (\code{pilot:313},
+\code{pilot:452}); paired bootstrap over problems with seeds averaged. Sampling is still not
+bit-exact (\ilink{B05}).}
+
+\issue{A30}{Best-of-N is selected with r*, ICRL uses its own judge}
+{``For Best-of-N, to make it even stronger, we use the ground truth reward r* to select
+the best response'' (p.~7). Reviewer iBtQ (OpenReview review \code{oUczTOB6tS}): ``some
+comparisons are not fully like-for-like''; the authors reply that this makes Best-of-N
+a strong baseline.}
+{No selection step: with \code{rejection_sampling} each round's samples are independent
+and all are kept (\ic{163}); the best so far is computed afterwards.}
+{\OBS{} (paper; OpenReview page \url{https://openreview.net/forum?id=keCXNHOe4W}, read from a saved copy in the local SwitchDrive export, not in git).}
+{Both curves are running maxima of r* (Table~1), but ICRL generates with feedback from its
+own judge and Best-of-N with none (\INF): Table~1's 90 against 49\,\% is not a
+like-for-like test of the feedback.}
+{\NA{} We ran no Best-of-N. Our no-memory C3 is scored by r* like every condition.}
+
+\issue{A31}{The rebuttal's label ablations are not in the paper}
+{v6 contains no ``Score'' label or label-removal variant (whole text searched).}
+{Not in the code. OpenReview, authors' comment \code{8hDuvzeqQZ} (21 Nov 2025), replying to reviewer iBtQ's
+request to mask the word ``Reward'': reward after the response, label \code{**Score**},
+label removed. The text says ``with Qwen-3 32B on creative writing and game of 24''; the
+table has columns for creative writing and AIME only.}
+{\OBS{} (same saved page).}
+{The authors' only test of the reward label uses another model and other tasks, is not in
+the paper, and its text and table disagree.}
+{\textbf{Related tests only:} W1 (rewards shown as regret) and W3 (neutral words for
+explore/exploit), both on the Game of 24. A ``Score'' label or no label is not tested.}
+
+\normalsize
+%======================================================================
+\section{Our own deviations and incidents}\label{sec:ours}
+
+\small
+
+\dev{B01}{Model: Qwen3-8B in bf16, not GPT-4.1 or Qwen3-32B}
+{\code{Qwen/Qwen3-8B}, bf16, revision \code{b968826}, as policy and judge; vLLM 0.10.0
+as the authors pin; one 3g.40gb slice of an A100. Paper: GPT-4.1 (p.~6); code: Qwen3-32B
+on 2 GPUs (\ic{48-50}). Chosen by the model rule in \path{PROTOCOL_GAME24.md} (the full
+queue at 25 rounds fit 72\,h in bf16).}
+{\OBS: \code{model_revision}, \code{llm_kwargs} and \code{authors_llm_kwargs} in the
+\code{run.json} of all 31 runs.}
+{Absolute rates are not comparable with the paper's: C1 solves 40.7\,\% of problems at
+least once by round 25 and 44.7\,\% by round 50 (paper: 90\,\% with GPT-4.1). Conditions
+are compared with C1 only.}
+
+\dev{B02}{Chat template and \code{/no_think}}
+{\code{--prompt-format chat}: the authors' prompt is one user message in Qwen3's
+template, \code{enable_thinking=False}, for policy and judge (\code{pilot:183-195}). The
+authors send raw text (\ic{248}, \ic{432}) with \code{/no_think} in the policy prompt only
+(\ic{227-228}).}
+{\OBS{} (\code{run.json}: \code{prompt_format} chat, \code{judge_thinking} false). Reason:
+with raw prompts the 8B judge was cut in 94\,\% of replies and gave no score in 54.6\,\%
+(\path{JOURNAL.md}, 2026-11-02); with the template, cut in 4\,\% and no score in 4\,\%
+(2026-11-03, 8B-AWQ, 3 rounds).}
+{Declared deviation: the template changes how the model reads the prompt. Not tested
+against raw prompts at scale.}
+
+\dev{B03}{50 problems, even indices}
+{Batch A: rows 900, 902, \ldots, 998 (\code{run.json}: \code{problem_indices}).
+\code{24.csv} is sorted by human solving time (re-read: sorted, 10.02--11.28\,s in the
+window), so the first 50 would be easier (mean 10.27 against 10.94\,s); even and odd rows
+match (10.60 and 10.61\,s); row 999, a demo, is left out (\ilink{A28}). Cost is about
+proportional to the number of problems.}
+{\OBS{} (re-computed from the public \code{24.csv}).}
+{Wider intervals: a paired difference on a quarter of the problems has a 95\,\% interval of
+about $\pm 14$ points (protocol). Batch B (odd rows) was not run.}
+
+\dev{B04}{50 rounds, with 25 as the first planned horizon}
+{All 31 runs finished their rounds (50; the C1 check run 25). The pre-registered horizon is
+25 (R rule, protocol 2026-12-02); runs were extended to 50 on 2026-12-03, to match the
+paper's 50 trials, before any outcome was read. C7 keeps $R = 25$ in its schedule
+(\code{run.json}: \code{epsilon_rounds} 25).}
+{\OBS{} (\code{run.json}: \code{rounds_completed}, \code{epsilon_rounds}).}
+{Two horizons are reported; 25 stays primary.}
+
+\dev{B05}{Engine seed only; sampling is not bit-exact}
+{The seed goes to the engine (\code{pilot:313}), not to each request. Check: C1 seed 0
+ran twice, at 25 rounds (commit \code{48af796}) and at 50 (\code{3b3a4b1}).
+\path{pilot/compare_runs.py} on rounds 0--24: rounds 0--1 have identical prompts and answers
+for all 50 problems; at round 1 the judge, at $T = 0$, scored 3 of 50 identical inputs
+differently (problems 922, 924, 980); the first different answer is at round 2; from round
+13 no prompt is shared. By round 24: 20 against 21 problems solved at least once, 182
+against 175 strict successes.}
+{\OBS.}
+{Runs reproduce in distribution only; even the greedy judge is not deterministic (cause
+\INF: batch composition and scheduling in vLLM). The spread over seeds is the error bar.}
+
+\dev{B06}{Resumed runs and their seed rule}
+{A resumed run uses engine seed $= \textrm{seed} + 1{,}000{,}003 \times \textrm{start round}$
+(\code{pilot:450-452}), so that it does not repeat round 0's random stream; settings must
+match (\code{pilot:365-377}).}
+{\OBS: of 31 runs only W3 seed 2 has a second session: start round 49, engine seed
+49{,}000{,}149, commit \code{b344e17}. Its run code equals \code{3b3a4b1}'s (empty
+\code{git diff} of the runner, patches, conditions, attempts and \path{authors/}).}
+{Round 49 of W3 seed 2 draws from another stream than an uninterrupted run would: 1 round
+of 150 in W3, negligible (\INF).}
+
+\dev{B07}{Renku stops jobs after about 8 hours}
+{Job \code{h6-rl-words} (W2 and W3, 6 runs) was stopped with \code{DeadlineExceeded}
+after 7\,h\,53\,min, in round 49 of W3 seed 2, after the copy of round 48
+(\path{pilot/jobs/README.md}, ``Maximum duration''). Resubmitted; it resumed from round 49
+(\ilink{B06}). Since 2026-12-05, jobs expected over 6\,h\,18\,min must be split.}
+{\OBS{} (job log as recorded in the README; W3 seed 2's \code{run.json}).}
+{None on the data once resumed.}
+
+\dev{B08}{SwitchDrive kept a stale final copy}
+{The rclone mount uploads after the copy returns; until 2026-12-05 the last copy of every
+job was lost with the container (a round short, a cut file, status ``running'')
+(\path{pilot/jobs/README.md}, item~6; \path{pilot/jobs/check_drive.py}). The
+\code{results/<run>} branches, written by a synchronous \code{git push}, are the source of
+truth; \code{check_drive.py --recover} replaces stale copies.}
+{\OBS{} in the README and the script; the stale copies themselves were not re-inspected.
+All 31 branches hold complete runs (status ``completed'', every round present).}
+{None on this document: every number here is read from the branches.}
+
+\dev{B09}{C4 floor effect: its memory is almost always empty}
+{C4 keeps only attempts the judge scored 10. Its memory is empty in 93.6\,\% of prompts
+(mean length 0.3, Table~\ref{tab:cut}); it kept 2{,}619 of 183{,}750 earlier attempts
+(1.4\,\%), against the 11\,\% assumed before the runs (protocol cost rule; C4 page of
+\path{tex/main.tex}).}
+{\OBS.}
+{C4 is mostly a no-memory condition with the judge on: its solved share equals C3's
+(4.7\,\% at 25 rounds, 5.3\,\% at 50; C1: 40.7 and 44.7\,\%). It cannot separate
+``successes only'' from ``no memory''. \Recheck{} the 11\,\% estimate was about 8 times
+too high.}
+
+\dev{B10}{C6 status}
+{C6 (job \code{h3-order}) finished on 2026-12-05 with seeds 0, 1, 2 and 50 rounds. Until
+commit \code{0a90449}, \path{tex/main.tex} said only seed 0 was available.}
+{\OBS{} (branch heads, \code{run.json} status ``completed'').}
+{Complete. Solved at least once by round 25: 37.3\,\% against C1's 40.7\,\%, difference
+$-3.3$ [$-10.0$, $+2.7$] (\path{tex/stats/C6.tex}).}
+
+\dev{B11}{Policy answers cut at 1000 tokens}
+{\code{max_tokens} 1000 (\ic{95}). Answers with \code{finish} other than \code{stop}:
+0--34 of 7{,}500 per condition ($\leq 0.5$\,\%), none in C2, C3, C4 (Table~\ref{tab:cut}).
+In the r25 run all 8 fell in round 20, as the protocol noted.}
+{\OBS.}
+{Negligible.}
+
+\normalsize
+%======================================================================
+\section{Measurements on our data (CPU only)}\label{sec:measure}
+
+\textbf{How.} The command
+
+\smallskip\centerline{\code{python pilot/oracle_vs_judge.py --json docs/oracle_vs_judge.json}}\smallskip
+
+reads \code{run.json}, \code{attempts.jsonl} and \code{rounds.jsonl} of every run from its
+\code{origin/results/<run>} branch (31 runs: 10 conditions $\times$ 3 seeds at 50 rounds,
+and the C1 seed-0 check run at 25 rounds, shown as ``C1 r25''). Seeds are pooled: 7{,}500
+attempts per condition, 4 judge replies per attempt. All counts are in
+\path{docs/oracle_vs_judge.json}; hand-checked cases in
+\path{pilot/tests/test_oracle_vs_judge.py}. C3 and C5 skip the judge, so only
+Tables~\ref{tab:cut} and \ref{tab:checker} include them. The r25 run's older records have
+no memory length.
+
+\textbf{Definitions.} \emph{Oracle}: for each step, can the numbers the step says are left
+(``\code{(left: ...)}'') still make 24 with $+-\times/$, exactly
+(\path{pilot/judge_quality.py}); only attempts with three readable steps are checked.
+\emph{Agreement}: the judge's score is above 0 exactly when the oracle says reachable.
+\emph{``Sure'' correct}: share of steps scored 3 that are reachable. \emph{Missing}: no
+\code{**Answer**: <integer>} in the reply. \emph{Exact}: \path{pilot/strict_checker.py};
+\code{solved_authors_strict} is the authors' checker (accuracy 0 and format 0).
+
+\begin{table}[ht]
+\centering\small
+\caption{Policy and judge cuts, empty answers, rendering, memory. Judge replies: 30{,}000
+per condition (5{,}000 for C1 r25).}\label{tab:cut}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & Policy cut & Judge cut & Empty answers & Rendered in part & Memory mean & Memory empty\\
+\midrule
+C1 & 33 (0.4\,\%) & 3{,}133 (10.4\,\%) & 63 & 0 & 24.5 & 2.0\,\%\\
+C2 & 0 & 3{,}639 (12.1\,\%) & 13 & 1 & 2.9 & 2.0\,\%\\
+C3 & 0 & -- & 0 & 0 & 0.0 & 100\,\%\\
+C4 & 0 & 4{,}301 (14.3\,\%) & 6 & 0 & 0.3 & 93.6\,\%\\
+C5 & 26 (0.3\,\%) & -- & 62 & 3 & 24.5 & 2.0\,\%\\
+C6 & 34 (0.5\,\%) & 3{,}056 (10.2\,\%) & 59 & 5 & 24.5 & 2.0\,\%\\
+C7 & 27 (0.4\,\%) & 2{,}882 (9.6\,\%) & 49 & 39 & 24.5 & 2.0\,\%\\
+W1 & 27 (0.4\,\%) & 3{,}295 (11.0\,\%) & 40 & 5 & 24.5 & 2.0\,\%\\
+W2 & 24 (0.3\,\%) & 3{,}471 (11.6\,\%) & 56 & 144 & 24.5 & 2.0\,\%\\
+W3 & 10 (0.1\,\%) & 3{,}453 (11.5\,\%) & 37 & 27 & 24.5 & 2.0\,\%\\
+C1 r25 & 8 (0.6\,\%) & 541 (10.8\,\%) & 12 & 0 & -- & --\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.93\linewidth}\footnotesize
+``Memory empty'' 2.0\,\% is round 0. ``Rendered in part'': attempts whose rendering at
+\ic{175-181} would fail after writing part of them (\ilink{A18}); empty answers fail before
+writing anything and are counted as empty.
+\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Judge's step scores against the exact oracle (steps 1--3).}\label{tab:steps}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Condition & Checked & Step 1 & Step 2 & Step 3 & Pooled & Balanced & ``Sure'' correct (n) & ``Likely'' reachable\\
+\midrule
+C1 & 7{,}417 & 93.1 & 86.5 & 96.5 & 92.0 & 89.8 & 90.5 (3{,}362) & 82.0\\
+C2 & 7{,}454 & 94.4 & 87.6 & 98.5 & 93.5 & 89.5 & 86.6 (2{,}244) & 76.9\\
+C4 & 7{,}493 & 97.3 & 91.4 & 97.9 & 95.5 & 94.0 & 75.7 (1{,}610) & 67.5\\
+C6 & 7{,}427 & 94.8 & 87.7 & 96.7 & 93.1 & 91.0 & 90.1 (3{,}188) & 82.7\\
+C7 & 7{,}408 & 91.0 & 85.3 & 96.2 & 90.8 & 90.0 & 92.8 (4{,}705) & 84.8\\
+W1 & 7{,}419 & 95.1 & 86.5 & 96.4 & 92.7 & 90.5 & 90.8 (3{,}348) & 83.2\\
+W2 & 7{,}151 & 94.4 & 86.2 & 97.6 & 92.7 & 90.3 & 83.7 (2{,}526) & 78.8\\
+W3 & 7{,}423 & 94.8 & 86.9 & 97.9 & 93.2 & 90.5 & 81.7 (2{,}236) & 77.9\\
+C1 r25 & 1{,}234 & 94.6 & 87.5 & 97.0 & 93.0 & 91.0 & 89.7 (474) & 77.8\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.93\linewidth}\footnotesize
+Percentages. ``Checked'': attempts with three readable steps. Steps 1--3 and pooled:
+agreement. ``Balanced'': mean of the share of reachable steps scored above 0 and the share
+of unreachable steps scored 0. A missing score counts as the 0 the authors' parser makes of it.
+\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Missing judge scores per position, those that hid a reachable step, and scores
+out of range.}\label{tab:missing}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & Step 1 & Step 2 & Step 3 & Answer & Missing but reachable (s1/s2/s3) & Out of range (steps/answer)\\
+\midrule
+C1 & 24.4 & 14.9 & 2.0 & 0.3 & 68 / 151 / 2 & 0 / 0\\
+C2 & 28.8 & 16.9 & 2.4 & 0.1 & 40 / 111 / 0 & 0 / 0\\
+C4 & 32.2 & 19.1 & 5.9 & 0.1 & 9 / 17 / 0 & 0 / 0\\
+C6 & 24.5 & 14.2 & 1.7 & 0.4 & 42 / 178 / 6 & 0 / 0\\
+C7 & 21.6 & 14.6 & 1.6 & 0.3 & 160 / 222 / 5 & 0 / 0\\
+W1 & 25.7 & 15.8 & 2.0 & 0.3 & 57 / 222 / 1 & 0 / 0\\
+W2 & 26.1 & 17.2 & 2.5 & 0.3 & 72 / 101 / 0 & 1 / 0\\
+W3 & 27.5 & 15.8 & 2.3 & 0.2 & 69 / 65 / 2 & 4 / 0\\
+C1 r25 & 26.6 & 14.2 & 1.9 & 0.2 & 1 / 22 / 0 & 0 / 0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.93\linewidth}\footnotesize
+Positions: percentage of attempts whose reply had no score. Over the 24 judged 50-round runs:
+27{,}136 of 240{,}000 replies without a score, 27{,}230 cut at 1024 tokens.
+\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Judge's answer score (10 or 0) against the exact check. No answer score other
+than 0 or 10 occurred.}\label{tab:answer}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Judge 10} & \multicolumn{2}{c}{Judge 0} & & & \multicolumn{2}{c}{Valid, not 24}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){8-9}
+Condition & solved & unsolved (valid; empty) & solved & unsolved & Precision & Recall & all & judged 10 (claims 24)\\
+\midrule
+C1 & 1{,}228 & 55 (3; 21) & 134 & 6{,}083 & 95.7 & 90.2 & 4{,}731 & 3 (1)\\
+C2 & 671 & 35 (2; 7) & 120 & 6{,}674 & 95.0 & 84.8 & 5{,}124 & 2 (1)\\
+C4 & 104 & 13 (0; 2) & 0 & 7{,}383 & 88.9 & 100.0 & 5{,}860 & 0 (0)\\
+C6 & 1{,}170 & 58 (17; 26) & 75 & 6{,}197 & 95.3 & 94.0 & 4{,}979 & 17 (6)\\
+C7 & 1{,}762 & 78 (4; 17) & 258 & 5{,}402 & 95.8 & 87.2 & 4{,}147 & 4 (0)\\
+W1 & 1{,}215 & 68 (32; 12) & 129 & 6{,}088 & 94.7 & 90.4 & 4{,}690 & 32 (7)\\
+W2 & 605 & 86 (4; 23) & 239 & 6{,}570 & 87.6 & 71.7 & 4{,}871 & 4 (2)\\
+W3 & 705 & 52 (2; 10) & 83 & 6{,}660 & 93.1 & 89.5 & 4{,}916 & 2 (0)\\
+C1 r25 & 165 & 7 (1; 4) & 17 & 1{,}061 & 95.9 & 90.7 & 824 & 1 (1)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.93\linewidth}\footnotesize
+``Unsolved (valid; empty)'': of the unsolved attempts judged 10, those with a valid expression
+whose value is not 24, and those with an empty answer; the rest are invalid. Precision and
+recall of ``judge 10'' for ``solved'', in percent. ``Valid, not 24'': only $+-\times/$, each
+input once, value not 24; ``claims 24'': the answer's own result after its last \code{=} is 24.
+Mean total of empty answers: C1 4.37, C2 6.31, C4 4.00, C6 4.88, C7 4.18, W1 3.80, W2 4.93,
+W3 3.51.
+\end{minipage}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact check against the authors' checker (\code{solved_authors_strict}), all 31 runs.}\label{tab:checker}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & Solved, exact & Solved, authors & Exact only / authors only & Decimal / other character\\
+\midrule
+C1 & 1{,}362 & 1{,}362 & 0 / 0 & 5 / 3\\
+C2 & 791 & 791 & 0 / 0 & 1 / 0\\
+C3 & 302 & 302 & 0 / 0 & 0 / 0\\
+C4 & 104 & 104 & 0 / 0 & 0 / 0\\
+C5 & 1{,}095 & 1{,}095 & 0 / 0 & 2 / 1\\
+C6 & 1{,}245 & 1{,}245 & 0 / 0 & 5 / 4\\
+C7 & 2{,}020 & 2{,}020 & 0 / 0 & 2 / 2\\
+W1 & 1{,}344 & 1{,}344 & 0 / 0 & 4 / 2\\
+W2 & 844 & 844 & 0 / 0 & 0 / 0\\
+W3 & 788 & 788 & 0 / 0 & 6 / 5\\
+C1 r25 & 182 & 182 & 0 / 0 & 4 / 3\\
+\midrule
+All & 10{,}077 & 10{,}077 & 0 / 0 & 29 attempts\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.93\linewidth}\footnotesize
+Counts of attempts (76{,}250 in all). Last column: expressions with a decimal, or with a
+character other than digits, spaces, $+-\times/$ and parentheses (an ``$\approx$'' sign,
+decimal constants such as 2.4); all 29 are wrong under both checkers.
+\end{minipage}
+\end{table}
+
+\clearpage
+%======================================================================
+\section{Issues mapped to tests and analyses}\label{sec:map}
+
+``Oracle'' is the analysis of Section~\ref{sec:measure}; ``r25/r50'' the comparison in
+\ilink{B05}; ``Attention'' the attention-heads job; ``Declared only'' means no test.
+Differences are at 25 rounds, condition minus C1 (minus W2 for W3), with 95\,\%
+bootstrap intervals in points (\path{tex/stats}).
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+ID & Issue & Addressed by & Outcome\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ilink{A01} & Answer reward 0/10, not a sum & C1 (kept); Oracle & Judge 10 has precision 87.6--95.8\,\%, recall 71.7--100\,\%\\
+\ilink{A02} & Answer judge ignores ``= 24'' & Oracle & 64 of 39{,}318 valid non-24 answers got 10\\
+\ilink{A03} & ``4 thinking steps'' & Declared only & Wording; no effect\\
+\ilink{A04} & Demos carry \code{Reward: 0} & C5, W1 & Changed only together with other rewards; not isolated\\
+\ilink{A05} & Total named Reward/Return; answer score hidden & W1 & Not isolated; W1 $-2.0$ [$-8.7$, $+4.0$]\\
+\ilink{A06} & Phase order & C7 & Order not tested; C7 $0.0$ [$-6.7$, $+6.7$]\\
+\ilink{A07} & Instruction texts vs Figs.~4--6 & W2, W3 & Paper wording not tested; W3 vs W2 $-0.7$ [$-8.0$, $+6.0$]\\
+\ilink{A08} & Prompt layout and order & C1 (byte-identical test) & Code reproduced, figures not\\
+\ilink{A09} & Judge prompts vs Fig.~12 & Oracle & Code's judge agrees 90.8--95.5\,\% on steps\\
+\ilink{A10} & Sampling not stated & Declared only & Code's values used\\
+\ilink{A11} & 51 rounds vs 50 & Our runs (50 rounds) & Avoided\\
+\ilink{A12} & Best-of-N drops instructions & C3 & Avoided: C3 is the ICRL path with no memory\\
+\ilink{A13} & \code{num_weak_demo = 0} & C2, C3 (hooks) & Avoided\\
+\ilink{A14} & Ablation flags remove rewards in part & C5 & Paper's ablations not rerun; C5 $-4.7$ [$-9.3$, $-0.7$]\\
+\ilink{A15} & Judge parser & Oracle & 5 out-of-range scores in 240{,}000; 11.3\,\% missing\\
+\ilink{A16} & Judge cut at 1024 tokens & Oracle & 11.3\,\% cut; 1{,}600 hid a reachable step\\
+\ilink{A17} & Empty answers judged & Oracle & 323 empty; 118 judged 10\\
+\ilink{A18} & Attempts rendered in part & Oracle & 0--144 per 7{,}500 attempts (W2 most)\\
+\ilink{A19} & Checker gaps, \code{eval} & Oracle; strict checker & 0 disagreements in 76{,}250 attempts\\
+\ilink{A20} & API path without sampling values & Declared only & Not applicable (vLLM)\\
+\ilink{A21} & Raw generations not saved & Our records & Avoided\\
+\ilink{A22} & No resume & W3 seed 2 resumed & Avoided; resume used once\\
+\ilink{A23} & API Best-of-N is another setup & Declared only & Not applicable\\
+\ilink{A24} & Qwen3-32B default, GPT-4.1 in paper & Declared only (\ilink{B01}) & Not tested on either model\\
+\ilink{A25} & Attention in 4-bit, unseeded & Attention & 44.1\,\% heads significant (null 5.0\,\%); paper 29.1\,\%\\
+\ilink{A26} & API keys & Copy scrubbed & Not applicable to results\\
+\ilink{A27} & Hard-coded paths, unpinned ToT & Wrapper, setup & Avoided\\
+\ilink{A28} & Row 999 is a demo & Batch A (even rows) & Avoided\\
+\ilink{A29} & Bands over tasks, no seeds & 3 seeds, bootstrap & Avoided in part; see \ilink{B05}\\
+\ilink{A30} & Best-of-N selected with r* & Declared only & Not applicable (no Best-of-N run)\\
+\ilink{A31} & Rebuttal label ablations & W1, W3 (related) & ``Score'' or no label not tested\\
+\midrule
+\ilink{B01} & Model 8B bf16 & All runs & Absolute rates not comparable (C1 40.7\,\% at 25)\\
+\ilink{B02} & Chat template, thinking off & Pilots (2026-11-02/03) & Raw prompts broke the judge; chat used\\
+\ilink{B03} & 50 even problems & Declared only & About $\pm 14$ points resolution\\
+\ilink{B04} & 50 rounds, 25 primary & All runs & Both horizons reported\\
+\ilink{B05} & Engine seed, not bit-exact & r25/r50 & Answers differ from round 2; judge differs on 3 of 50 identical inputs\\
+\ilink{B06} & Resumed runs, seed rule & W3 seed 2 & One resume, rule applied, same run code\\
+\ilink{B07} & Renku 8\,h limit & W3 seed 2 & Killed in round 49, resumed\\
+\ilink{B08} & SwitchDrive stale copy & \code{check_drive.py}; branches & No effect: all numbers from branches\\
+\ilink{B09} & C4 floor effect & Oracle (memory) & Memory empty in 93.6\,\%; C4 = C3 at 25 rounds ($-36.0$)\\
+\ilink{B10} & C6 status & C6 & Complete, 3 seeds; $-3.3$ [$-10.0$, $+2.7$]\\
+\ilink{B11} & Policy cut at 1000 tokens & Oracle & $\leq 0.5\,\%$ per condition\\
+\end{longtable}
+\normalsize
+
+%======================================================================
+\section{Corrections to earlier notes}\label{sec:corrections}
+
+The re-check changed these statements. Everything else checked in the checks note and the
+protocol was confirmed.
+
+\begin{enumerate}
+\item \textbf{Phase order} (checks note \S2, row d): ``the opposite order is commented out''
+is wrong. The commented block at \ic{210-213} explores on even rounds, as the active code
+does (\ilink{A06}).
+\item \textbf{Judge generous on solutions} (\path{JOURNAL.md} 2026-11-03; checks note \S2,
+item~1): ``10 for 32 attempts, 15 really solved'' came from 3 rounds of 8B-AWQ. With bf16
+over 50 rounds the answer score has precision 87.6--95.8\,\%, and only 64 of 39{,}318 valid
+non-24 answers got 10 (\ilink{A02}).
+\item \textbf{Decimals in the checker} (checks note \S2, item~12): ``\code{int()} fails on
+decimals, a false failure'' applies only to an input written as a decimal; none occurred,
+and the two checkers never disagree (\ilink{A19}).
+\item \textbf{Raw output} (checks note \S2, item~16): the saved \code{answer} and
+\code{generated_text} fields are always empty, not just overwritten (\ilink{A21}).
+\item \textbf{C4 memory} (protocol cost rule; C4 page): ``about 11\,\% of attempts kept''
+was about 8 times too high; C4 kept 1.4\,\% (\ilink{B09}).
+\item \textbf{Judge cuts and scores} (\path{JOURNAL.md} 2026-11-03: judge cut 4\,\%, gave a
+score 96\,\%; 8B-AWQ, 3 rounds): no longer representative. For the bf16 runs, 11.3\,\% of
+replies are cut and as many lack a score, up to 32\,\% at step 1 (\ilink{A16}).
+\item \textbf{Empty answers} (checks note \S2, item~11): 2 cases with mean return 6.5
+superseded by 323 cases, 118 judged 10 (\ilink{A17}).
+\item \textbf{API keys} (\path{JOURNAL.md} 2026-11-01): ``7 API keys'' are 7 occurrences of
+2 distinct keys (\ilink{A26}).
+\item \textbf{Problem file} (checks note \S2, row a): marked \INF{} because the file was
+not read; now read: the window, the sort order and row 999 are as the protocol says
+(\ilink{A28}, \ilink{B03}).
+\end{enumerate}
+
+%======================================================================
+\section{Issues that remain untested}\label{sec:untested}
+
+\begin{itemize}
+\item The paper's own setup: GPT-4.1 through the API with its default sampling
+(\ilink{A20}, \ilink{A24}), and Qwen3-32B on the Game of 24 (\ilink{A24}).
+\item The paper's answer reward as a sum of step rewards (\ilink{A01}), and an answer judge
+that requires 24 (\ilink{A02}; small in our data).
+\item The paper's prompt as drawn: instruction wording of Figs.~4--6 (\ilink{A07}), layout
+and order of Figs.~7 and 10 (\ilink{A08}), judge prompt of Fig.~12 (\ilink{A09}).
+\item The phase order with episodes counted from 1 (\ilink{A06}).
+\item The own effects of the demos' \code{Reward: 0} (\ilink{A04}) and of the answer
+score hidden in the total (\ilink{A05}).
+\item Other sampling settings (\ilink{A10}) and a judge without the 1024-token cut
+(\ilink{A16}).
+\item The paper's ablations through the authors' flags (\ilink{A14}); a Best-of-N baseline
+of either kind (\ilink{A23}, \ilink{A30}).
+\item The rebuttal's label variants: \code{**Score**}, no label, reward before the
+response (\ilink{A31}).
+\item Batch B (odd rows, including the leaked row 999; \ilink{A28}); raw prompts at scale
+(\ilink{B02}).
+\item ``Successes only'' with a non-empty memory: C4 cannot test it (\ilink{B09}).
+\end{itemize}
+
+\end{document}
