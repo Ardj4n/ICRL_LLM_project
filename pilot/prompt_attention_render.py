@@ -137,7 +137,18 @@ h1{{font-size:15px}} .note{{color:{MUTED};font-size:12px}}
     (out_dir / "prompt_attention.html").write_text(page)
 
 
+def describe(d, t):
+    a, b = d["offsets"][t]
+    before = d["text"][max(0, a - 18):a].replace("\n", "\\n")
+    return f"after '...{before}'" if t < len(d["values"]) - 1 else "the query, the last prompt token"
+
+
 def write_caption(d, out_dir, share, fake):
+    v = np.array(d["values"])
+    end = min((t for t in d["special"] if t > 0), default=len(v))       # the first special token after the start
+    tail = float(v[end:].sum())
+    order = [t for t in np.argsort(-v) if t not in {0, *d["special"]}][:3]
+    top = "; ".join(f"token {t} {d['tokens'][t]!r} ({describe(d, t)}) {100 * v[t]:.0f}%" for t in order)
     text = (f"The prompt Qwen3-8B saw in condition C1 (seed 0, problem {d['problem']}, {d['question']}) at round "
             f"{d['round']}, an exploit round with its 3 earlier attempts and their rewards in memory, rebuilt with "
             "C1's own code and identical to the stored prompt (sha " + d["prompt_sha"] + "); each token is coloured by "
@@ -147,7 +158,10 @@ def write_caption(d, out_dir, share, fake):
             f"round-{d['round']} answer is correct.\n\n"
             f"Notes: chat template as in the runs (thinking off); grey are the first token and the tokenizer's special "
             f"tokens, {100 * share:.1f}% of the attention together; <think> and </think> are not special tokens and "
-            f"are coloured. Rule as applied: {d['rule']}.\n")
+            f"are coloured. Rule as applied: {d['rule']}.\n"
+            f"Largest values (all at the top of the clipped scale): {top}. The last {len(d['values']) - end} tokens, "
+            f"from <|im_end|> on (the template's closing tokens, the query among them), take {100 * tail:.0f}% "
+            "of the attention.\n")
     (out_dir / "prompt_attention_caption.txt").write_text(("FAKE VALUES: a test of the rendering.\n\n" if fake else "") + text)
 
 
