@@ -1,0 +1,17 @@
+{
+  "run_id": "attention-minimal-pair_qwen3-8b-bf16_C1_even_s012",
+  "status": "completed",
+  "kind": "attention_minimal_pair",
+  "fake": false,
+  "started": "2026-12-10T19:21:06",
+  "argv": [
+    "/home/renku/work/ICRL_LLM_project/pilot/attention_minimal_pair.py",
+    "--model",
+    "/tmp/game24-models/qwen3-8b",
+    "--out",
+    "/home/renku/work/ICRL_LLM_project/pilot/results/attention-minimal-pair_qwen3-8b-bf16_C1_even_s012"
+  ],
+  "git_commit": "25cc13d13c14b884157d21db56d6c3f3b9df0049",
+  "git_dirty": false,
+  "finished": "2026-12-10T19:21:15"
+}
