@@ -1,0 +1,17 @@
+{
+  "run_id": "prompt-attention_qwen3-8b-bf16_C1_s0_p902",
+  "status": "completed",
+  "kind": "prompt_attention",
+  "fake": false,
+  "started": "2026-12-10T19:21:16",
+  "argv": [
+    "pilot/prompt_attention.py",
+    "--model",
+    "/tmp/game24-models/qwen3-8b",
+    "--out",
+    "pilot/results/prompt-attention_qwen3-8b-bf16_C1_s0_p902"
+  ],
+  "git_commit": "622a95b9a56dd67d24ca78bb4fa827cb41f30714",
+  "git_dirty": false,
+  "finished": "2026-12-10T19:21:26"
+}
