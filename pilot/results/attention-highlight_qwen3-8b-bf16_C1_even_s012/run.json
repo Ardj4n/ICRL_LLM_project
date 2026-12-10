@@ -1,0 +1,17 @@
+{
+  "run_id": "attention-highlight_qwen3-8b-bf16_C1_even_s012",
+  "status": "completed",
+  "kind": "attention_highlight",
+  "fake": false,
+  "started": "2026-12-10T18:35:43",
+  "argv": [
+    "/home/renku/work/ICRL_LLM_project/pilot/attention_highlight.py",
+    "--model",
+    "/tmp/game24-models/qwen3-8b",
+    "--out",
+    "/home/renku/work/ICRL_LLM_project/pilot/results/attention-highlight_qwen3-8b-bf16_C1_even_s012"
+  ],
+  "git_commit": "82d630813b73181fbfa63319805b93e8fce7b94f",
+  "git_dirty": false,
+  "finished": "2026-12-10T18:35:55"
+}
